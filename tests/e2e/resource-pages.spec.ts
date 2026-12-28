@@ -66,13 +66,13 @@ for (const path of collections) {
   test(`all collection cards have relevant working thumbnails and links: ${path}`, async ({ page, request }) => {
     await page.goto(path)
     const cards = page.locator('main article article')
-    await expect(cards).toHaveCount(5)
+    await expect(cards).toHaveCount(3)
     const sources = new Set<string>()
-    for (const [index, card] of (await cards.all()).entries()) {
+    for (const card of await cards.all()) {
       const image = card.locator('img')
       await image.scrollIntoViewIfNeeded()
       await expect.poll(() => image.evaluate((element: HTMLImageElement) => element.complete && element.naturalWidth > 0)).toBeTruthy()
-      await expect(image).toHaveAttribute('loading', index < (path === '/blog' ? 3 : 2) ? 'eager' : 'lazy')
+      await expect(image).toHaveAttribute('loading', 'lazy')
       await expect(image).toHaveAttribute('srcset', /\d+w/)
       const src = await image.evaluate((element: HTMLImageElement) => element.currentSrc)
       expect(decodeURIComponent(src)).toContain('-3d.webp')
@@ -84,9 +84,9 @@ for (const path of collections) {
       const href = await card.locator('a').getAttribute('href')
       expect((await request.get(href!)).status()).toBe(200)
     }
-    expect(sources.size).toBe(5)
+    expect(sources.size).toBe(3)
     const collection = await page.locator('main script[type="application/ld+json"]').evaluateAll((scripts) => scripts.map((script) => JSON.parse(script.textContent!)).find((schema) => schema['@type'] === 'CollectionPage'))
-    expect(collection.mainEntity.numberOfItems).toBe(5)
+    expect(collection.mainEntity.numberOfItems).toBe(3)
   })
 }
 

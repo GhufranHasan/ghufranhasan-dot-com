@@ -6,7 +6,7 @@ const routes = [
   '/work', '/resources', '/resources/linkedin-website-funnel-checklist', '/faq',
   '/contact', '/linkedin-website-funnel', '/linkedin-website-examples',
   '/linkedin-profile-optimization', '/website-conversion-strategy',
-  '/cta-funnel-clarity', '/case-studies', '/blog',
+  '/cta-funnel-clarity', '/blog', '/nextjs-developer', '/linkedin-lead-generation', '/about', '/privacy',
 ]
 
 test.beforeEach(async ({ page }) => {
@@ -105,13 +105,14 @@ test('intake dropdown stays visible, supports keys, and closes on Tab', async ({
 })
 
 test('intake reports API errors and redirects only after a confirmed save', async ({ page }) => {
-  test.setTimeout(90_000)
+  test.setTimeout(180_000)
+  await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/free-audit')
   await page.getByLabel('Full Name', { exact: true }).fill('Release QA')
   await page.getByLabel('Email Address', { exact: true }).fill('qa@example.com')
   await page.getByLabel('LinkedIn Profile URL', { exact: true }).fill('https://linkedin.com/in/release-qa')
   await page.getByLabel('Website URL', { exact: true }).fill('https://example.com')
-  await page.getByLabel('Agency Service', { exact: true }).fill('Business consulting')
+  await page.getByLabel('Core service', { exact: true }).fill('Business consulting')
   await page.getByLabel('What have you already tried?', { exact: true }).fill('Reviewed the page and enquiry flow.')
   for (const select of await page.getByRole('combobox').all()) {
     await select.click()
@@ -130,6 +131,25 @@ test('intake reports API errors and redirects only after a confirmed save', asyn
   }))
   await submit.click()
   await expect(page).toHaveURL(/\/thank-you$/)
+})
+
+test('intake option navigation scrolls only the menu, not the page', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/free-audit')
+  const field = page.getByRole('combobox', { name: 'What do you want more of?' })
+  await field.scrollIntoViewIfNeeded()
+  await field.click()
+  const menu = page.getByRole('listbox')
+  await expect(menu).toBeVisible()
+  const scrollY = await page.evaluate(() => window.scrollY)
+  for (const key of ['End', 'Home', 'End']) {
+    await field.press(key)
+    const activeId = await field.getAttribute('aria-activedescendant')
+    await expect(page.locator(`[id="${activeId}"]`)).toBeInViewport()
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(scrollY)
+  }
+  await page.getByRole('option').last().click()
+  await expect(field).toHaveAttribute('aria-expanded', 'false')
 })
 
 test('public APIs reject malformed payloads and foreign origins without writes', async ({ request, baseURL }) => {

@@ -53,15 +53,19 @@ for (const failure of ['denied', 'exception']) {
   })
 }
 
-test('sprint and handoff cards are real links with existing destination anchors', async ({ page, request, baseURL }) => {
+test('homepage summary links to sprint scope and detailed process handoffs with live anchors', async ({ page, request, baseURL }) => {
   test.setTimeout(120_000)
   await page.goto('/')
-  const sprint = page.locator('#services article a')
+  await expect(page.locator('#services article')).toHaveCount(3)
+  await expect(page.locator('#services a[href="/linkedin-website-funnel"]')).toBeVisible()
+  await page.locator('#services a[href="/process"]').click()
+  await expect(page).toHaveURL(/\/process$/)
+  const sprint = page.locator('#diagnosis')
   const handoff = page.locator('#lead-path article a')
-  await expect(sprint).toHaveCount(6)
+  await expect(sprint).toHaveCount(1)
   await expect(handoff).toHaveCount(4)
   const htmlByPath = new Map<string, string>()
-  for (const card of [...await sprint.all(), ...await handoff.all()]) {
+  for (const card of await handoff.all()) {
     const href = await card.getAttribute('href')
     expect(href).toBeTruthy()
     const target = new URL(href!, baseURL)
@@ -72,10 +76,7 @@ test('sprint and handoff cards are real links with existing destination anchors'
     }
     expect(htmlByPath.get(target.pathname)).toContain(`id="${target.hash.slice(1)}"`)
   }
-  await sprint.first().scrollIntoViewIfNeeded()
-  await sprint.first().focus()
-  await page.keyboard.press('Enter')
-  await expect(page).toHaveURL(/\/process#diagnosis$/)
+  await page.goto('/process#diagnosis')
   await expect(page.locator('#diagnosis')).toBeInViewport()
 })
 

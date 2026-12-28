@@ -3,7 +3,7 @@ import { readFileSync, readdirSync } from 'node:fs'
 import path from 'node:path'
 
 const publicRoutes = [
-  '/', '/services', '/process', '/pricing', '/proof', '/work', '/case-studies',
+  '/', '/services', '/nextjs-developer', '/linkedin-lead-generation', '/about', '/privacy', '/process', '/pricing', '/proof', '/work',
   '/free-audit', '/resources', '/resources/linkedin-website-funnel-checklist',
   '/faq', '/contact', '/linkedin-website-funnel', '/linkedin-website-examples',
   '/linkedin-profile-optimization', '/website-conversion-strategy', '/cta-funnel-clarity', '/blog',
@@ -37,26 +37,50 @@ test('hero text and actions are visible before JavaScript runs', async ({ browse
 })
 
 test('each public route has unique, complete social metadata and a matching canonical', async ({ page, request }) => {
-  test.setTimeout(120_000)
+  test.setTimeout(publicRoutes.length * 10_000)
+  // Check crawler-visible HTML without hydrating every route or decoding its media.
+  await page.route('**/*', (route) => ['script', 'image', 'font', 'media'].includes(route.request().resourceType()) ? route.abort() : route.continue())
   const titles = new Set<string>()
   const descriptions = new Set<string>()
   for (const path of publicRoutes) {
     await page.goto(path, { waitUntil: 'domcontentloaded' })
-    const title = await page.title()
+    const metadata = await page.evaluate(() => {
+      const readMeta = (key: string) => {
+        const nodes = document.querySelectorAll<HTMLMetaElement>(`meta[property="${key}"],meta[name="${key}"]`)
+        if (nodes.length !== 1) throw new Error(`Expected exactly one ${key} meta tag`)
+        return nodes[0].content
+      }
+      const canonicals = document.querySelectorAll<HTMLLinkElement>('link[rel="canonical"]')
+      if (canonicals.length !== 1) throw new Error('Expected exactly one canonical link')
+      return {
+        title: document.title,
+        description: readMeta('description'),
+        canonical: canonicals[0].getAttribute('href'),
+        ogTitle: readMeta('og:title'),
+        ogDescription: readMeta('og:description'),
+        ogUrl: readMeta('og:url'),
+        imageWidth: readMeta('og:image:width'),
+        imageHeight: readMeta('og:image:height'),
+        twitterTitle: readMeta('twitter:title'),
+        twitterDescription: readMeta('twitter:description'),
+      }
+    })
+    const { title, description } = metadata
+    expect(title, path).toBeTruthy()
+    expect(description, path).toBeTruthy()
     expect(titles.has(title), `${path}: duplicate title`).toBeFalsy()
     titles.add(title)
-    const description = await page.locator('meta[name="description"]').getAttribute('content')
-    expect(descriptions.has(description!), `${path}: duplicate description`).toBeFalsy()
-    descriptions.add(description!)
-    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://ghufranhasan.com${path === '/' ? '' : path}`)
-    await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', `https://ghufranhasan.com${path === '/' ? '' : path}`)
-    for (const property of ['og:title', 'twitter:title']) {
-      await expect(page.locator(`meta[${property.startsWith('og:') ? 'property' : 'name'}="${property}"]`)).toHaveAttribute('content', title)
-    }
-    await expect(page.locator('meta[property="og:description"]')).toHaveAttribute('content', description!)
-    await expect(page.locator('meta[name="twitter:description"]')).toHaveAttribute('content', description!)
-    await expect(page.locator('meta[property="og:image:width"]')).toHaveAttribute('content', '1200')
-    await expect(page.locator('meta[property="og:image:height"]')).toHaveAttribute('content', '630')
+    expect(descriptions.has(description), `${path}: duplicate description`).toBeFalsy()
+    descriptions.add(description)
+    const canonical = `https://ghufranhasan.com${path === '/' ? '' : path}`
+    expect(metadata.canonical, path).toBe(canonical)
+    expect(metadata.ogUrl, path).toBe(canonical)
+    expect(metadata.ogTitle, path).toBe(title)
+    expect(metadata.twitterTitle, path).toBe(title)
+    expect(metadata.ogDescription, path).toBe(description)
+    expect(metadata.twitterDescription, path).toBe(description)
+    expect(metadata.imageWidth, path).toBe('1200')
+    expect(metadata.imageHeight, path).toBe('630')
   }
   const image = await request.get('/social-preview')
   expect(image.status()).toBe(200)
@@ -97,14 +121,15 @@ test('www redirect preserves path and query without matching the canonical host'
 test('public navigation exposes interior pages as crawlable anchors', async ({ page }) => {
   for (const path of ['/', '/free-audit', '/resources']) {
     await page.goto(path, { waitUntil: 'domcontentloaded' })
-    for (const target of ['/services', '/process', '/work', '/case-studies']) {
+    for (const target of ['/services', '/process', '/work', '/nextjs-developer', '/linkedin-lead-generation']) {
       await expect(page.locator(`footer a[href="${target}"]`)).toBeVisible()
     }
   }
 })
 
 test('public pages have one screen heading and no heading-level jumps', async ({ page }) => {
-  test.setTimeout(120_000)
+  test.setTimeout(publicRoutes.length * 10_000)
+  await page.route('**/*', (route) => ['script', 'image', 'font', 'media'].includes(route.request().resourceType()) ? route.abort() : route.continue())
   for (const path of [...publicRoutes, '/thank-you']) {
     await page.goto(path, { waitUntil: 'domcontentloaded' })
     // Ignore print-only headings; check DOM structure without scroll-reveal opacity affecting it.
@@ -124,7 +149,8 @@ test('structured data models a stable person and service graph', async ({ page }
   await page.goto('/')
   const json = await page.locator('script[type="application/ld+json"]').first().textContent()
   expect(json).not.toContain('ProfessionalService')
-  const nodes = JSON.parse(json!)
+  const parsed = JSON.parse(json!)
+  const nodes = Array.isArray(parsed) ? parsed : parsed['@graph']
   const person = nodes.find((node: Record<string, string>) => node['@type'] === 'Person')
   const service = nodes.find((node: Record<string, string>) => node['@type'] === 'Service')
   expect(person['@id']).toBe('https://ghufranhasan.com/#person')
@@ -138,7 +164,7 @@ test('structured data models a stable person and service graph', async ({ page }
 })
 
 test('optional desktop scene renders nonblank pixels and animates after load', async ({ page }, testInfo) => {
-  test.setTimeout(120_000)
+  test.setTimeout(180_000)
   await page.emulateMedia({ reducedMotion: 'no-preference' })
   await page.addInitScript(() => {
     Object.defineProperty(navigator, 'hardwareConcurrency', { configurable: true, value: 8 })
@@ -147,7 +173,8 @@ test('optional desktop scene renders nonblank pixels and animates after load', a
   })
   await page.goto('/')
   const canvas = page.locator('[data-hero-3d]')
-  await expect(canvas.locator('..')).toHaveAttribute('data-webgl', 'ready', { timeout: 30_000 })
+  // Cold software-GPU initialization is separate from page-critical rendering.
+  await expect(canvas.locator('..')).toHaveAttribute('data-webgl', 'ready', { timeout: 90_000 })
   const nonblank = await canvas.evaluate((element) => new Promise<boolean>((resolve) => {
     requestAnimationFrame(() => {
       const canvas = element as HTMLCanvasElement
