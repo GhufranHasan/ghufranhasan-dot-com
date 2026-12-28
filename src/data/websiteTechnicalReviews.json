@@ -1,0 +1,415 @@
+{
+  "link-up": {
+    "checkedAt": "2026-12-27T20:42:04.044Z",
+    "sourceUrl": "https://www.linkupbyjasmin.com/",
+    "scope": "browser-homepage",
+    "httpStatus": 200,
+    "browserStatus": 200,
+    "seoScore": 10,
+    "headerScore": 6,
+    "seoChecks": {
+      "httpsResponse": true,
+      "title": true,
+      "description": true,
+      "canonical": true,
+      "singleH1": true,
+      "language": true,
+      "openGraphTitle": true,
+      "openGraphImage": true,
+      "structuredData": true,
+      "discoveryFiles": true
+    },
+    "securityChecks": {
+      "https": 2,
+      "hsts": 2,
+      "contentPolicy": 0,
+      "framing": 1,
+      "noSniff": 1,
+      "referrerPolicy": 0,
+      "permissionsPolicy": 0
+    },
+    "cookieStatus": "requests-before-choice",
+    "trackerHosts": [
+      "www.linkupbyjasmin.com",
+      "t.whop.tw"
+    ],
+    "trackerAttemptCount": 2,
+    "rejectControlObserved": false,
+    "privacyNoticeObserved": false,
+    "cookieNames": [
+      "crumb",
+      "__cf_bm",
+      "ss_cvr",
+      "ss_cvt",
+      "_wuid",
+      "_wuid_link"
+    ],
+    "discovery": {
+      "robots": true,
+      "sitemap": true
+    }
+  },
+  "mentoria": {
+    "checkedAt": "2026-12-27T20:42:19.103Z",
+    "sourceUrl": "https://www.mentoriadigitals.com/",
+    "scope": "browser-homepage",
+    "httpStatus": 200,
+    "browserStatus": 200,
+    "seoScore": 9,
+    "headerScore": 5,
+    "seoChecks": {
+      "httpsResponse": true,
+      "title": true,
+      "description": true,
+      "canonical": true,
+      "singleH1": true,
+      "language": true,
+      "openGraphTitle": true,
+      "openGraphImage": true,
+      "structuredData": false,
+      "discoveryFiles": true
+    },
+    "securityChecks": {
+      "https": 2,
+      "hsts": 2,
+      "contentPolicy": 0,
+      "framing": 0,
+      "noSniff": 1,
+      "referrerPolicy": 0,
+      "permissionsPolicy": 0
+    },
+    "cookieStatus": "requests-before-choice",
+    "trackerHosts": [
+      "www.clarity.ms",
+      "events.framer.com"
+    ],
+    "trackerAttemptCount": 2,
+    "rejectControlObserved": false,
+    "privacyNoticeObserved": false,
+    "cookieNames": [],
+    "discovery": {
+      "robots": true,
+      "sitemap": true
+    }
+  },
+  "ghufran": {
+    "checkedAt": "2026-12-27T20:42:26.901Z",
+    "sourceUrl": "https://ghufranhasan.com/",
+    "scope": "browser-homepage",
+    "httpStatus": 200,
+    "browserStatus": 200,
+    "seoScore": 10,
+    "headerScore": 10,
+    "seoChecks": {
+      "httpsResponse": true,
+      "title": true,
+      "description": true,
+      "canonical": true,
+      "singleH1": true,
+      "language": true,
+      "openGraphTitle": true,
+      "openGraphImage": true,
+      "structuredData": true,
+      "discoveryFiles": true
+    },
+    "securityChecks": {
+      "https": 2,
+      "hsts": 2,
+      "contentPolicy": 2,
+      "framing": 1,
+      "noSniff": 1,
+      "referrerPolicy": 1,
+      "permissionsPolicy": 1
+    },
+    "cookieStatus": "requests-before-choice",
+    "trackerHosts": [
+      "ghufranhasan.com",
+      "www.googletagmanager.com"
+    ],
+    "trackerAttemptCount": 2,
+    "rejectControlObserved": false,
+    "privacyNoticeObserved": false,
+    "cookieNames": [],
+    "discovery": {
+      "robots": true,
+      "sitemap": true
+    }
+  },
+  "webrahim": {
+    "checkedAt": "2026-12-27T20:42:35.378Z",
+    "sourceUrl": "https://webrahim.com/",
+    "scope": "browser-blocked",
+    "httpStatus": 403,
+    "browserStatus": 403,
+    "seoScore": null,
+    "headerScore": null,
+    "seoChecks": null,
+    "securityChecks": null,
+    "cookieStatus": "unverified",
+    "trackerHosts": [],
+    "trackerAttemptCount": 0,
+    "rejectControlObserved": false,
+    "privacyNoticeObserved": false,
+    "cookieNames": [],
+    "discovery": {
+      "robots": true,
+      "sitemap": true
+    }
+  },
+  "literally": {
+    "checkedAt": "2026-12-27T20:42:41.373Z",
+    "sourceUrl": "https://www.literallyacademy.com/",
+    "scope": "browser-homepage",
+    "httpStatus": 200,
+    "browserStatus": 200,
+    "seoScore": 6,
+    "headerScore": 5,
+    "seoChecks": {
+      "httpsResponse": true,
+      "title": true,
+      "description": true,
+      "canonical": false,
+      "singleH1": false,
+      "language": true,
+      "openGraphTitle": true,
+      "openGraphImage": true,
+      "structuredData": false,
+      "discoveryFiles": false
+    },
+    "securityChecks": {
+      "https": 2,
+      "hsts": 2,
+      "contentPolicy": 0,
+      "framing": 0,
+      "noSniff": 1,
+      "referrerPolicy": 0,
+      "permissionsPolicy": 0
+    },
+    "cookieStatus": "requests-before-choice",
+    "trackerHosts": [
+      "www.googletagmanager.com",
+      "connect.facebook.net",
+      "static.hotjar.com",
+      "snap.licdn.com",
+      "stats.g.doubleclick.net",
+      "customers.callix.io",
+      "fabulous-cobra-808.convex.site",
+      "app.callix.io",
+      "analytics.google.com",
+      "www.google.com",
+      "ad.doubleclick.net"
+    ],
+    "trackerAttemptCount": 13,
+    "rejectControlObserved": false,
+    "privacyNoticeObserved": true,
+    "cookieNames": [
+      "__cf_ob",
+      "_cfuvid",
+      "callix_sid",
+      "callix_sid_j57ddhbxg94gg3t0535w2qvj7h8j4ke3",
+      "_fbp",
+      "_gcl_au",
+      "_ga_28V50Z5VLX",
+      "_ga",
+      "__kla_id",
+      "test_cookie",
+      "__cf_bm"
+    ],
+    "discovery": {
+      "robots": false,
+      "sitemap": false
+    }
+  },
+  "nikolett": {
+    "checkedAt": "2026-12-27T20:42:48.122Z",
+    "sourceUrl": "https://www.nikolettjaksa.com/",
+    "scope": "browser-homepage",
+    "httpStatus": 200,
+    "browserStatus": 200,
+    "seoScore": 9,
+    "headerScore": 5,
+    "seoChecks": {
+      "httpsResponse": true,
+      "title": true,
+      "description": true,
+      "canonical": true,
+      "singleH1": true,
+      "language": true,
+      "openGraphTitle": true,
+      "openGraphImage": true,
+      "structuredData": false,
+      "discoveryFiles": true
+    },
+    "securityChecks": {
+      "https": 2,
+      "hsts": 2,
+      "contentPolicy": 0,
+      "framing": 0,
+      "noSniff": 1,
+      "referrerPolicy": 0,
+      "permissionsPolicy": 0
+    },
+    "cookieStatus": "requests-before-choice",
+    "trackerHosts": [
+      "www.clarity.ms",
+      "www.googletagmanager.com",
+      "events.framer.com"
+    ],
+    "trackerAttemptCount": 3,
+    "rejectControlObserved": true,
+    "privacyNoticeObserved": true,
+    "cookieNames": [
+      "cookieyes-consent"
+    ],
+    "discovery": {
+      "robots": true,
+      "sitemap": true
+    }
+  },
+  "hristo": {
+    "checkedAt": "2026-12-27T20:42:56.531Z",
+    "sourceUrl": "https://hristobutchvarov.vercel.app/",
+    "scope": "browser-homepage",
+    "httpStatus": 200,
+    "browserStatus": 200,
+    "seoScore": 7,
+    "headerScore": 4,
+    "seoChecks": {
+      "httpsResponse": true,
+      "title": true,
+      "description": true,
+      "canonical": false,
+      "singleH1": true,
+      "language": true,
+      "openGraphTitle": true,
+      "openGraphImage": true,
+      "structuredData": false,
+      "discoveryFiles": false
+    },
+    "securityChecks": {
+      "https": 2,
+      "hsts": 2,
+      "contentPolicy": 0,
+      "framing": 0,
+      "noSniff": 0,
+      "referrerPolicy": 0,
+      "permissionsPolicy": 0
+    },
+    "cookieStatus": "none-observed",
+    "trackerHosts": [],
+    "trackerAttemptCount": 0,
+    "rejectControlObserved": false,
+    "privacyNoticeObserved": false,
+    "cookieNames": [],
+    "discovery": {
+      "robots": false,
+      "sitemap": false
+    }
+  },
+  "muneeba": {
+    "checkedAt": "2026-12-27T20:43:03.885Z",
+    "sourceUrl": "https://leadwithmuneeba.com/",
+    "scope": "browser-blocked",
+    "httpStatus": 403,
+    "browserStatus": 403,
+    "seoScore": null,
+    "headerScore": null,
+    "seoChecks": null,
+    "securityChecks": null,
+    "cookieStatus": "unverified",
+    "trackerHosts": [],
+    "trackerAttemptCount": 0,
+    "rejectControlObserved": false,
+    "privacyNoticeObserved": false,
+    "cookieNames": [],
+    "discovery": {
+      "robots": true,
+      "sitemap": true
+    }
+  },
+  "nehal": {
+    "checkedAt": "2026-12-27T20:43:10.430Z",
+    "sourceUrl": "https://sites.google.com/view/nehal-anees/home?authuser=0",
+    "scope": "browser-homepage",
+    "httpStatus": 200,
+    "browserStatus": 200,
+    "seoScore": 5,
+    "headerScore": 7,
+    "seoChecks": {
+      "httpsResponse": true,
+      "title": true,
+      "description": false,
+      "canonical": false,
+      "singleH1": false,
+      "language": true,
+      "openGraphTitle": true,
+      "openGraphImage": true,
+      "structuredData": false,
+      "discoveryFiles": false
+    },
+    "securityChecks": {
+      "https": 2,
+      "hsts": 0,
+      "contentPolicy": 2,
+      "framing": 1,
+      "noSniff": 1,
+      "referrerPolicy": 1,
+      "permissionsPolicy": 0
+    },
+    "cookieStatus": "requests-before-choice",
+    "trackerHosts": [
+      "sites.google.com",
+      "play.google.com"
+    ],
+    "trackerAttemptCount": 2,
+    "rejectControlObserved": false,
+    "privacyNoticeObserved": false,
+    "cookieNames": [
+      "NID"
+    ],
+    "discovery": {
+      "robots": true,
+      "sitemap": false
+    }
+  },
+  "armish": {
+    "checkedAt": "2026-12-27T20:43:17.153Z",
+    "sourceUrl": "https://armishmodest.com/",
+    "scope": "static-html",
+    "httpStatus": 200,
+    "browserStatus": 403,
+    "seoScore": 5,
+    "headerScore": 2,
+    "seoChecks": {
+      "httpsResponse": true,
+      "title": true,
+      "description": true,
+      "canonical": false,
+      "singleH1": false,
+      "language": true,
+      "openGraphTitle": false,
+      "openGraphImage": false,
+      "structuredData": false,
+      "discoveryFiles": true
+    },
+    "securityChecks": {
+      "https": 2,
+      "hsts": 0,
+      "contentPolicy": 0,
+      "framing": 0,
+      "noSniff": 0,
+      "referrerPolicy": 0,
+      "permissionsPolicy": 0
+    },
+    "cookieStatus": "unverified",
+    "trackerHosts": [],
+    "trackerAttemptCount": 0,
+    "rejectControlObserved": false,
+    "privacyNoticeObserved": false,
+    "cookieNames": [],
+    "discovery": {
+      "robots": true,
+      "sitemap": true
+    }
+  }
+}

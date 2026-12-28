@@ -86,3 +86,9 @@ export const engagementIntents = [
   'Implementation sprint if there is a fit',
   'Not sure yet',
 ] as const
+
+export function budgetsForIntent(intent: 'review' | 'audit' | 'sprint'): readonly string[] {
+  if (intent === 'sprint') return implementationBudgets.slice(2, 4)
+  if (intent === 'audit') return implementationBudgets.slice(1, 4)
+  return implementationBudgets
+}

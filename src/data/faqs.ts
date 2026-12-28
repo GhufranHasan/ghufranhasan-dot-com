@@ -1,6 +1,4 @@
-export type FAQAnswerBlock =
-  | { kind: 'paragraph'; text: string }
-  | { kind: 'list'; items: string[] }
+export type FAQAnswerBlock = { kind: 'paragraph'; text: string } | { kind: 'list'; items: string[] }
 
 export type FAQItem = {
   category: string
@@ -8,14 +6,103 @@ export type FAQItem = {
   answer: FAQAnswerBlock[]
 }
 
+export const communityFaqs: FAQItem[] = [
+  {
+    category: 'Community',
+    question: 'Do I have to join or use Skool if I only want a website?',
+    answer: [
+      {
+        kind: 'paragraph',
+        text: 'No. The website conversion sprint stands on its own: one primary offer, one conversion page, and one clear enquiry path. Skool is an included bonus and support hub, not a platform you must use or maintain to get value from the website.',
+      },
+      {
+        kind: 'paragraph',
+        text: 'You can use the templates, feedback, and Q&A when they help, or simply focus on your website. Creating a community for your own business is optional and scoped separately if needed.',
+      },
+    ],
+  },
+  {
+    category: 'Buyer journey',
+    question: 'Why not just send people directly from LinkedIn to my website or booking page?',
+    answer: [
+      {
+        kind: 'paragraph',
+        text: 'You can, especially when a visitor already understands your offer and is ready to book. A focused website bridge page is useful when warm LinkedIn interest still needs context: it continues the same promise, explains the offer, presents relevant proof, and helps people decide whether to apply.',
+      },
+      {
+        kind: 'paragraph',
+        text: 'For interested visitors who are not ready for a call, an optional Skool path gives them a place to learn from teardowns and build trust over time. It is a parallel nurture option, not a compulsory detour before your application or booking page.',
+      },
+    ],
+  },
+  {
+    category: 'After launch',
+    question: 'Will this add extra work or overwhelm me after launch?',
+    answer: [
+      {
+        kind: 'paragraph',
+        text: 'The setup stays lightweight: one primary conversion path, with community support available when you want it. There is no bloated course portal to manage, no requirement to post constantly, and no extra platform you must build for the website to work.',
+      },
+      {
+        kind: 'paragraph',
+        text: 'The sprint includes full community access and ongoing post-launch feedback and Q&A. Support scope and response expectations are agreed before kickoff; ongoing implementation or a custom LinkedIn-to-Skool onboarding flow is scoped separately.',
+      },
+    ],
+  },
+]
+
+export const serviceFaqs: FAQItem[] = [
+  {
+    category: 'Development',
+    question: 'Can I hire you without an active LinkedIn profile?',
+    answer: [
+      {
+        kind: 'paragraph',
+        text: 'Yes. For a Next.js website, SaaS MVP or client portal, email ghufran@ghufranhasan.com with your goal, current build, deadline and budget range. You do not need a LinkedIn profile or existing website. The LinkedIn review intake is a separate service path.',
+      },
+    ],
+  },
+  {
+    category: 'Development',
+    question: 'When does a startup need Supabase?',
+    answer: [
+      {
+        kind: 'paragraph',
+        text: 'Supabase can be useful when the first release needs accounts, saved PostgreSQL data or file storage. A marketing page with a simple enquiry form may not need it. I first check the user journey and the tools you already use before adding a database or another platform.',
+      },
+    ],
+  },
+  {
+    category: 'LinkedIn',
+    question: 'Does your LinkedIn service include outbound outreach?',
+    answer: [
+      {
+        kind: 'paragraph',
+        text: 'No. The inbound service focuses on your profile, Featured link, website message and enquiry path. It does not include managed outbound messages, prospect lists, daily posting or guaranteed meetings. If relevant traffic is missing, a landing page alone will not solve that problem.',
+      },
+    ],
+  },
+  {
+    category: 'Audit',
+    question: 'What does the $300 Conversion Audit include?',
+    answer: [
+      {
+        kind: 'paragraph',
+        text: 'A recorded diagnosis, suggested copy and CTA changes, and a list of fixes in priority order, usually delivered in 2-3 business days after scope and inputs are confirmed. It is not a website build. The separate one-page conversion sprint starts from $1,200. Audit credit applies only when confirmed in the written scope.',
+      },
+    ],
+  },
+]
+
 export const faqs: FAQItem[] = [
+  ...serviceFaqs,
   {
     category: 'Audit',
     question: 'What is the difference between the Free Funnel Review and Conversion Audit?',
     answer: [
       {
         kind: 'paragraph',
-        text: 'The Free Funnel Review starts with a short application where you share your LinkedIn profile, website, service, lead source, traffic signal, desired action, average client value, budget range, and what you already tried. I use that context to spot one observable LinkedIn-to-website risk and recommend the right next step.',
+        text: 'The Free Funnel Review starts with a short application where you share your LinkedIn profile, website if available, service, lead source, traffic signal, desired action, average client value, budget range, and what you already tried. I use that context to spot one observable LinkedIn-to-website risk and recommend the right next step.',
       },
       {
         kind: 'paragraph',
@@ -79,7 +166,7 @@ export const faqs: FAQItem[] = [
     answer: [
       {
         kind: 'paragraph',
-        text: 'A focused LinkedIn-to-website implementation sprint is planned around 10 business days, depending on your content, feedback speed, access, and scope.',
+        text: 'A focused LinkedIn-to-website sprint covers one main offer, one conversion page, an enquiry flow and basic tracking. It starts from $1,200 and is planned around 10 business days after scope, access, materials and approvals are ready. Additional pages or custom software need a separate estimate.',
       },
       {
         kind: 'paragraph',
@@ -227,7 +314,7 @@ export const faqs: FAQItem[] = [
     answer: [
       {
         kind: 'paragraph',
-        text: 'The public positioning is focused on founder-led B2B agencies first, with consultants and coaches as a secondary fit when they use LinkedIn and sell a serious paid offer.',
+        text: 'The conversion service is best suited to founder-led B2B agencies. Consultants, coaches and fractional leaders can also be a fit when they use LinkedIn and have an established paid offer.',
       },
       {
         kind: 'paragraph',
@@ -235,6 +322,7 @@ export const faqs: FAQItem[] = [
       },
     ],
   },
+  ...communityFaqs,
 ]
 
 export const homepageFaqs: FAQItem[] = [
@@ -300,7 +388,7 @@ export const homepageFaqs: FAQItem[] = [
     answer: [
       {
         kind: 'paragraph',
-        text: 'I need your LinkedIn URL, website URL, core service, typical client value, current lead source, target action, budget range, and what you already tried. For implementation, I also need timely feedback, access, and approvals.',
+        text: 'I need your LinkedIn URL, website URL if available, core service, typical client value, current lead source, target action, budget range, and what you already tried. For implementation, I also need timely feedback, access, and approvals.',
       },
       {
         kind: 'paragraph',
@@ -308,6 +396,7 @@ export const homepageFaqs: FAQItem[] = [
       },
     ],
   },
+  ...communityFaqs,
 ]
 
 export function getFaqPlainAnswer(faq: FAQItem) {
