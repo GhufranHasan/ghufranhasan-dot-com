@@ -129,6 +129,37 @@ test('guards deny foreign origins, invalid keys, oversized or malformed bodies, 
   assert.equal(jobs.length, 0)
 })
 
+test('Supabase writes use the right server headers and never attempt anonymous access', async () => {
+  const requests = []
+  const legacy = (role) => 'test.' + Buffer.from(JSON.stringify({ role })).toString('base64url') + '.test'
+  const write = (key) => {
+    const admin = loadServerModule('src/lib/supabase/admin.ts', {
+      env: {
+        NEXT_PUBLIC_SUPABASE_URL: 'https://test-only.supabase.co',
+        SUPABASE_SERVICE_ROLE_KEY: key,
+      },
+      globals: {
+        fetch: async (_, options) => {
+          requests.push(options.headers)
+          return Response.json([])
+        },
+      },
+    })
+    return admin.supabaseAdminRequest('audit_requests', { method: 'POST', body: {} })
+  }
+  await write('sb_secret_test-only')
+  assert.equal(requests[0].apikey, 'sb_secret_test-only')
+  assert.equal(requests[0].Authorization, undefined)
+  const server = legacy('service_role')
+  await write(server)
+  assert.equal(requests[1].apikey, server)
+  assert.equal(requests[1].Authorization, 'Bearer ' + server)
+  for (const invalid of ['sb_publishable_test', legacy('anon'), legacy('authenticated'), 'x.y.z', ' ']) {
+    await assert.rejects(write(invalid), /Invalid Supabase admin configuration/)
+  }
+  assert.equal(requests.length, 2)
+})
+
 test('storage failures never signal success or start mail', async () => {
   const { jobs, submit } = setup(async () => {
     throw Error('unavailable')

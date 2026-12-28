@@ -210,7 +210,7 @@ test('admin view links preserve the selected period and unknown views cannot ope
 test('Supabase caching is opt-in for GET only; security requests remain no-store', async () => {
   const calls = []
   const admin = loadServerModule('src/lib/supabase/admin.ts', {
-    env: { NEXT_PUBLIC_SUPABASE_URL: 'https://test-only.supabase.co', SUPABASE_SERVICE_ROLE_KEY: 'test-only-key' },
+    env: { NEXT_PUBLIC_SUPABASE_URL: 'https://test-only.supabase.co', SUPABASE_SERVICE_ROLE_KEY: 'sb_secret_test-only-key' },
     globals: { fetch: async (url, options) => { calls.push(options); return new Response('[]', { status: 200 }) } },
   })
   await admin.supabaseAdminRequest('dashboard_sessions')

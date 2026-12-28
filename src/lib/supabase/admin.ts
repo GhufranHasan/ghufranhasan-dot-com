@@ -12,6 +12,26 @@ function normalizeEnvValue(value: string) {
   return value.trim().replace(/^['"]|['"]$/g, '')
 }
 
+function adminHeaders(key: string): Record<string, string> {
+  // Opaque secret keys are API keys, not bearer JWTs.
+  if (/^sb_secret_[^\s]+$/.test(key)) return { apikey: key }
+
+  // This is only a configuration check. Supabase verifies the legacy JWT.
+  const parts = key.split('.')
+  if (parts.length === 3) {
+    try {
+      const claims = JSON.parse(Buffer.from(parts[1], 'base64url').toString('utf8'))
+      if (claims?.role === 'service_role') {
+        return { apikey: key, Authorization: `Bearer ${key}` }
+      }
+    } catch {
+      // Do not expose any part of a malformed key in diagnostics.
+    }
+  }
+  console.error('Supabase admin configuration requires a secret key or legacy service_role key.')
+  throw new Error('Invalid Supabase admin configuration')
+}
+
 function getSupabaseRestUrl(table: string, query?: string) {
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
   const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY
@@ -43,7 +63,7 @@ function getSupabaseRestUrl(table: string, query?: string) {
 
   return {
     requestUrl,
-    serviceRoleKey: cleanServiceRoleKey,
+    headers: adminHeaders(cleanServiceRoleKey),
   }
 }
 
@@ -54,7 +74,7 @@ export async function supabaseAdminRequest<T>(
   if (options.cache && options.method && options.method !== 'GET') {
     throw new Error('Only read requests can use the Supabase response cache')
   }
-  const { requestUrl, serviceRoleKey } = getSupabaseRestUrl(table, options.query)
+  const { requestUrl, headers } = getSupabaseRestUrl(table, options.query)
 
   let response: Response
 
@@ -62,8 +82,7 @@ export async function supabaseAdminRequest<T>(
     response = await fetch(requestUrl, {
       method: options.method ?? 'GET',
       headers: {
-        apikey: serviceRoleKey,
-        Authorization: `Bearer ${serviceRoleKey}`,
+        ...headers,
         'Content-Type': 'application/json',
         ...(options.prefer ? { Prefer: options.prefer } : {}),
       },
@@ -80,6 +99,9 @@ export async function supabaseAdminRequest<T>(
   }
 
   if (!response.ok) {
+    if (response.status === 401 || response.status === 403) {
+      console.error('Supabase admin request denied:', response.status, table)
+    }
     const details = await response.text()
     throw new Error(`Supabase request failed (${response.status}): ${details}`)
   }
