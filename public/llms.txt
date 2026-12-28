@@ -1,0 +1,33 @@
+# Ghufran Hasan
+
+> Software engineer in Islamabad, Pakistan (UTC+5). Next.js and React development, with PostgreSQL and Supabase where needed; inbound LinkedIn and website conversion support for B2B agency founders.
+
+## Identity and services
+- [About Ghufran Hasan](https://ghufranhasan.com/about)
+- [Services](https://ghufranhasan.com/services)
+- [Next.js development and project brief](https://ghufranhasan.com/nextjs-developer)
+- [Inbound LinkedIn lead generation](https://ghufranhasan.com/linkedin-lead-generation)
+- [LinkedIn landing page sprint](https://ghufranhasan.com/linkedin-website-funnel)
+- [Pricing and scope](https://ghufranhasan.com/pricing)
+- [Free review, paid audit and sprint intake](https://ghufranhasan.com/free-audit)
+- [Contact](https://ghufranhasan.com/contact)
+
+## Inspectable work
+- [Work index](https://ghufranhasan.com/work)
+- [Personal website rebuild, not a client result](https://ghufranhasan.com/proof)
+- [Public website comparison and editorial limitations](https://ghufranhasan.com/linkedin-website-examples)
+
+## Guides and tools
+- [Dated guides](https://ghufranhasan.com/blog)
+- [Resource tools](https://ghufranhasan.com/resources)
+- [LinkedIn profile optimization](https://ghufranhasan.com/linkedin-profile-optimization)
+- [Website conversion strategy](https://ghufranhasan.com/website-conversion-strategy)
+- [CTA and enquiry clarity](https://ghufranhasan.com/cta-funnel-clarity)
+- [Interactive funnel checklist](https://ghufranhasan.com/resources/linkedin-website-funnel-checklist)
+- [Five-prompt MVP brief](https://ghufranhasan.com/nextjs-developer#mvp-brief)
+- [FAQ](https://ghufranhasan.com/faq)
+- [Skool access information](https://ghufranhasan.com/#skool-community)
+- [Privacy and data handling](https://ghufranhasan.com/privacy)
+
+## Scope
+The review is free. The recorded Conversion Audit is $300. The one-page Conversion Sprint starts from $1,200 and is planned around 10 business days once scope and inputs are ready. Custom software has a separate estimate. No managed outbound outreach or guaranteed leads or meetings are offered. Community participation is optional. Public work is labelled personal, independent research or sample; it is not fabricated client evidence.
