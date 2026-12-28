@@ -3,13 +3,15 @@ import Image from 'next/image'
 import heroPortrait from '../../../public/images/ghufran-portrait.png'
 
 import SectionBadge from '@/components/ui/SectionBadge'
+import SkoolLogo from '@/components/ui/SkoolLogo'
 
 import HeroJourneyScene from '@/components/visuals/HeroJourneyScene'
-import HeroAudience from './HeroAudience'
 
 import {
 
   ArrowRight,
+
+  ArrowDownRight,
 
   CheckCircle2,
 
@@ -18,6 +20,8 @@ import {
   Linkedin,
 
   MousePointerClick,
+
+  Route,
 
 } from 'lucide-react'
 
@@ -118,7 +122,7 @@ export default function Hero() {
 
             >
 
-              <span className="block">Your LinkedIn gets attention.</span>
+              <span className="block">Your LinkedIn gets attention.</span>{' '}
 
               <span className="hero-gradient-text block">Your website should turn it into enquiries.</span>
 
@@ -130,7 +134,7 @@ export default function Hero() {
 
             >
 
-              I help LinkedIn-active service businesses turn warm profile visits into clearer website trust, stronger CTA paths, and qualified enquiries.
+              I help B2B agency founders align their LinkedIn promise, website message and enquiry path so warm visitors understand the offer and take one clear next step.
 
             </p>
 
@@ -140,11 +144,7 @@ export default function Hero() {
 
             >
 
-              <span>Best for LinkedIn-active</span>
-
-              <span className="sr-only">B2B agency founders, consultants, coaches, and fractional leaders.</span>
-
-              <HeroAudience />
+              <span>For LinkedIn-active B2B agency founders</span>
 
             </div>
 
@@ -178,6 +178,13 @@ export default function Hero() {
 
             </p>
 
+            <a href="#skool-community" className="mt-3 inline-flex items-start gap-2 rounded-sm text-sm leading-relaxed text-white/68 transition-colors hover:text-orange-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-400">
+              <SkoolLogo compact decorative className="mt-0.5" />
+              <span>Implementation clients also get Skool community access for ongoing support, templates, and feedback.</span>
+            </a>
+
+            <a href="/nextjs-developer" className="mt-3 inline-flex min-h-11 max-w-full items-center gap-2 text-sm leading-6 text-orange-300 underline-offset-4 hover:underline">Building a product? Explore Next.js development <ArrowRight size={16} aria-hidden="true" className="shrink-0" /></a>
+
           </div>
 
           <div
@@ -204,7 +211,8 @@ export default function Hero() {
 
                   alt="Ghufran Hasan"
 
-                  priority
+                  loading="eager"
+                  fetchPriority="high"
 
                   sizes="(max-width: 639px) 72vw, 432px"
 
@@ -252,7 +260,7 @@ export default function Hero() {
 
                     </div>
 
-                    <p className="text-xs font-bold text-white sm:text-sm">{step.title}</p>
+                    <p className="wrap-break-word text-xs font-bold text-white sm:text-sm lg:text-xs xl:text-sm">{step.title}</p>
 
                     <p className="mt-1 text-[10px] leading-snug text-white/66 sm:text-xs">{step.text}</p>
 
@@ -260,6 +268,25 @@ export default function Hero() {
 
                 ))}
 
+              </div>
+
+              <div className="mt-3 border-t border-dashed border-orange-500/25 pt-3">
+                <a href="#skool-community" className="group flex min-h-11 items-center gap-3 rounded-lg px-1 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-400">
+                  <Route size={19} aria-hidden="true" className="shrink-0 text-orange-400" />
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-[11px] font-semibold text-orange-300">Optional nurture path</span>
+                    <span className="mt-1 flex flex-col gap-1 text-xs font-medium text-white/80 xl:flex-row xl:items-center xl:gap-2">
+                      <span>Website Bridge Page</span>
+                      <span className="inline-flex items-center gap-2">
+                        <ArrowDownRight size={13} aria-hidden="true" className="shrink-0 xl:hidden" />
+                        <ArrowRight size={13} aria-hidden="true" className="hidden shrink-0 xl:block" />
+                        Skool Community
+                      </span>
+                    </span>
+                    <span className="mt-1 block text-[11px] leading-relaxed text-white/66">For visitors who need more trust before applying.</span>
+                  </span>
+                  <ArrowRight size={16} aria-hidden="true" className="shrink-0 text-orange-400 transition-transform group-hover:translate-x-0.5 motion-reduce:transform-none" />
+                </a>
               </div>
 
             </div>

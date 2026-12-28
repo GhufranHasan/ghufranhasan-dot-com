@@ -122,7 +122,7 @@ export default function Newsletter() {
               </motion.div>
             ) : (
               <>
-                <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3">
+                <form onSubmit={handleSubmit} data-form-kind="newsletter" className="flex flex-col sm:flex-row gap-3">
                 <input
                   type="text"
                   name="website"

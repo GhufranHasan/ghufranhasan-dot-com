@@ -1,5 +1,6 @@
 import type { ResourceCard } from '@/data/resourceGuides'
 import { siteUrl } from '@/lib/seo/metadata'
+import JsonLd from '@/components/JsonLd'
 
 export default function ResourceCollectionSchema({ name, path, items }: { name: string; path: string; items: ResourceCard[] }) {
   const schema = {
@@ -19,5 +20,5 @@ export default function ResourceCollectionSchema({ name, path, items }: { name: 
       })),
     },
   }
-  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\\u003c') }} />
+  return <JsonLd data={schema} />
 }

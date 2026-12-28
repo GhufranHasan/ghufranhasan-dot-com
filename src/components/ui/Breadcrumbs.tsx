@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { ChevronRight, Home } from 'lucide-react'
+import JsonLd from '@/components/JsonLd'
 
 type BreadcrumbItem = {
   label: string
@@ -31,12 +32,7 @@ export default function Breadcrumbs({ items }: BreadcrumbsProps) {
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(breadcrumbSchema).replace(/</g, '\\u003c'),
-        }}
-      />
+      <JsonLd data={breadcrumbSchema} />
       <nav aria-label="Breadcrumb" className="mb-8">
         <ol className="flex flex-wrap items-center gap-x-2 gap-y-2 text-sm text-white/55">
           {items.map((item, index) => {

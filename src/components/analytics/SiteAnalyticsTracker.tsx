@@ -3,6 +3,7 @@
 import { useEffect } from 'react'
 import { usePathname } from 'next/navigation'
 import { trackSiteEvent } from '@/lib/siteEventClient'
+import { useActivity } from '@/components/ActivityTrackerProvider'
 
 function slugify(value: string) {
   return value
@@ -23,6 +24,7 @@ function getSectionLabel(section: Element, index: number) {
 }
 
 function shouldTrackClick(element: Element) {
+  if (element.closest('[data-no-track]')) return false
   if (element.hasAttribute('data-track-event')) return true
 
   if (element instanceof HTMLButtonElement) {
@@ -40,27 +42,22 @@ function shouldTrackClick(element: Element) {
     'calendly.com',
     'linkedin.com',
     'mailto:',
+    '/nextjs-developer',
+    '/linkedin-lead-generation',
+    '/linkedin-website-funnel',
+    '/pricing',
+    'skool',
     'wa.me',
   ].some((target) => href.includes(target))
 }
 
 export default function SiteAnalyticsTracker() {
   const pathname = usePathname()
+  const { consent } = useActivity()
+  const enabled = !!consent?.analytics
 
   useEffect(() => {
-    if (!pathname || pathname.startsWith('/dashboard')) return
-
-    trackSiteEvent({
-      eventType: 'page_view',
-      eventName: pathname === '/' ? 'Home page viewed' : `${pathname} viewed`,
-      metadata: {
-        title: document.title,
-      },
-    })
-  }, [pathname])
-
-  useEffect(() => {
-    if (!pathname || pathname.startsWith('/dashboard')) return
+    if (!enabled || !pathname || pathname.startsWith('/dashboard')) return
 
     const trackedSections = new Set<string>()
     const sections = Array.from(document.querySelectorAll('section, header'))
@@ -81,7 +78,7 @@ export default function SiteAnalyticsTracker() {
           trackedSections.add(trackingKey)
           trackSiteEvent({
             eventType: 'section_view',
-            eventName: label,
+            eventName: 'section_view',
             sectionId,
             metadata: {
               sectionIndex: index + 1,
@@ -95,10 +92,10 @@ export default function SiteAnalyticsTracker() {
     sections.forEach((section) => observer.observe(section))
 
     return () => observer.disconnect()
-  }, [pathname])
+  }, [pathname, enabled])
 
   useEffect(() => {
-    if (!pathname || pathname.startsWith('/dashboard')) return
+    if (!enabled || !pathname || pathname.startsWith('/dashboard')) return
 
     const handleClick = (event: MouseEvent) => {
       const target = event.target
@@ -108,26 +105,13 @@ export default function SiteAnalyticsTracker() {
       if (!clickable || !shouldTrackClick(clickable)) return
 
       const closestSection = clickable.closest('section,header')
-      const sectionLabel = closestSection
-        ? getSectionLabel(closestSection, 0)
-        : 'Global'
-      const label =
-        clickable.getAttribute('aria-label') ||
-        clickable.textContent?.replace(/\s+/g, ' ').trim() ||
-        clickable.getAttribute('href') ||
-        'CTA click'
-
+      const sectionLabel = closestSection ? getSectionLabel(closestSection, 0) : 'Global'
       trackSiteEvent({
         eventType: 'cta_click',
-        eventName: label.slice(0, 140),
-        sectionId:
-          closestSection?.id ||
-          (sectionLabel ? slugify(sectionLabel) : undefined),
+        eventName: 'cta_click',
+        sectionId: closestSection?.id || (sectionLabel ? slugify(sectionLabel) : undefined),
         metadata: {
-          href:
-            clickable instanceof HTMLAnchorElement
-              ? clickable.getAttribute('href')
-              : null,
+          href: clickable instanceof HTMLAnchorElement ? clickable.getAttribute('href') : null,
           section: sectionLabel,
         },
       })
@@ -136,7 +120,7 @@ export default function SiteAnalyticsTracker() {
     document.addEventListener('click', handleClick, { capture: true })
 
     return () => document.removeEventListener('click', handleClick, { capture: true })
-  }, [pathname])
+  }, [pathname, enabled])
 
   return null
 }

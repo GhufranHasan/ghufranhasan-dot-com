@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from 'react'
 import { useRouter } from 'next/navigation'
+import Image from 'next/image'
 import { ArrowLeft, LockKeyhole, LoaderCircle, MailCheck } from 'lucide-react'
 
 type LoginStep = 'password' | 'code'
@@ -19,7 +20,7 @@ export default function DashboardLoginForm({ available = true }: { available?: b
   const [password, setPassword] = useState('')
   const [code, setCode] = useState('')
   const [destination, setDestination] = useState('')
-  const [expiresInMinutes, setExpiresInMinutes] = useState(10)
+  const [expiresInMinutes, setExpiresInMinutes] = useState(5)
   const [error, setError] = useState('')
   const [isSubmitting, setIsSubmitting] = useState(false)
 
@@ -46,7 +47,7 @@ export default function DashboardLoginForm({ available = true }: { available?: b
         setPassword('')
         setCode('')
         setDestination(result.destination || 'your email')
-        setExpiresInMinutes(result.expiresInMinutes || 10)
+        setExpiresInMinutes(result.expiresInMinutes || 5)
         return
       }
 
@@ -61,10 +62,11 @@ export default function DashboardLoginForm({ available = true }: { available?: b
   return (
     <form
       onSubmit={handleSubmit}
-      className="mx-auto w-full max-w-md rounded-2xl border border-orange-500/25 bg-purple-950/70 p-6 shadow-glow backdrop-blur-md md:p-8"
+      className="mx-auto w-full max-w-md rounded-lg border border-orange-500/25 bg-[#121026] p-6 shadow-[0_24px_70px_rgba(0,0,0,0.3)] md:p-8"
     >
-      <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-xl bg-orange-500/10 text-orange-400 ring-1 ring-orange-500/25">
-        <LockKeyhole size={23} />
+      <div className="mb-7 flex items-center justify-between gap-4 border-b border-white/10 pb-5">
+        <span className="inline-flex items-center gap-3"><Image src="/images/brand-logo.png" alt="" width={36} height={36} className="h-9 w-9 rounded-full border border-orange-500/35" /><span className="text-xl font-bebas text-white">Ghufran<span className="text-orange-400">.</span></span></span>
+        <LockKeyhole size={20} className="text-orange-400" aria-hidden="true" />
       </div>
       <h1 className="text-3xl font-bebas text-white">Dashboard Access</h1>
       <p className="mt-3 text-sm leading-relaxed text-white/65">

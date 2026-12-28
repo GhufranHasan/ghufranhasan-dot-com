@@ -1,17 +1,21 @@
 import Link from 'next/link'
 import Image from 'next/image'
-import { Facebook, Instagram, Linkedin } from 'lucide-react'
 import LeadMagnet from '@/components/sections/LeadMagnet'
-import SocialLinksModal from '@/components/layout/SocialLinksModal'
+import SocialLinks from '@/components/layout/SocialLinks'
+import { getPublicSocialSettings } from '@/lib/supabase/socialSettings'
+import { SKOOL_COMMUNITY_URL } from '@/data/community'
+import { CookieSettingsButton } from '@/components/CookiePreferencesModal'
 
 const services = [
   { label: 'Problem', href: '/#problem' },
   { label: 'Sample Audit', href: '/#audit-examples' },
   { label: 'Proof', href: '/proof' },
   { label: 'Services', href: '/services' },
+  { label: 'Development', href: '/nextjs-developer' },
+  { label: 'LinkedIn Services', href: '/linkedin-lead-generation' },
   { label: 'Process', href: '/process' },
   { label: 'Work', href: '/work' },
-  { label: 'Case Studies', href: '/case-studies' },
+  { label: 'About', href: '/about' },
   { label: 'Pricing', href: '/pricing' },
   { label: 'FAQ', href: '/faq' },
   { label: 'Contact', href: '/contact' },
@@ -25,16 +29,12 @@ const resources = [
   { label: 'LinkedIn Profile Optimization', href: '/linkedin-profile-optimization' },
   { label: 'CTA Funnel Clarity', href: '/cta-funnel-clarity' },
   { label: 'Website Comparison Study', href: '/linkedin-website-examples' },
+  { label: 'Skool Community', href: SKOOL_COMMUNITY_URL },
   { label: 'Free Funnel Review', href: '/free-audit' },
 ]
 
-const socialLinks = [
-  { icon: Linkedin, href: 'https://linkedin.com/in/ghufranhasan', label: 'LinkedIn' },
-  { icon: Instagram, href: 'https://instagram.com/ghufranhasan_com', label: 'Instagram' },
-  { icon: Facebook, href: 'https://facebook.com/GhufranHasanDotCom', label: 'Facebook' },
-]
-
-export default function Footer() {
+export default async function Footer() {
+  const socialSettings = await getPublicSocialSettings()
   return (
     <footer className="site-footer texture-band neon-deep border-t border-orange-500/20 py-12">
       <div className="container-custom">
@@ -53,25 +53,7 @@ export default function Footer() {
             <p className="text-white/70 max-w-sm text-sm">
               I help LinkedIn-active service businesses turn profile visits into clearer website trust, stronger next steps, and qualified enquiries.
             </p>
-            <div className="flex gap-3 mt-6">
-              {socialLinks.map((social) => (
-                <a
-                  key={social.label}
-                  href={social.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-10 h-10 rounded-full bg-orange-500/10 border border-orange-500/30 flex items-center justify-center text-white hover:bg-orange-500 transition-all"
-                  aria-label={social.label}
-                >
-                  <social.icon size={18} />
-                </a>
-              ))}
-              <SocialLinksModal
-                label="All Links"
-                iconOnly
-                className="w-10 h-10 rounded-full bg-orange-500/10 border border-orange-500/30 flex items-center justify-center text-white hover:bg-orange-500 transition-all"
-              />
-            </div>
+            <SocialLinks settings={socialSettings} />
           </div>
 
           <div>
@@ -101,7 +83,8 @@ export default function Footer() {
 
         <div className="flex flex-col justify-between gap-3 border-t border-orange-500/20 pt-6 text-sm text-white/60 md:flex-row">
           <span>&copy; {new Date().getFullYear()} Ghufran Hasan. All rights reserved.</span>
-          <span>Profile promise. Website message. Proof. CTA.</span>
+          <span>Islamabad, Pakistan / UTC+5. <Link href="/privacy" prefetch={false} className="text-orange-300 hover:underline">Privacy and data handling</Link></span>
+          <CookieSettingsButton />
         </div>
       </div>
     </footer>

@@ -18,7 +18,7 @@ import SectionBadge from '@/components/ui/SectionBadge'
 
 const stats = [
 
-  { value: '23K+', label: 'LinkedIn followers', icon: TrendingUp },
+  { value: '24K+', label: 'LinkedIn followers', icon: TrendingUp },
 
   { value: '1', label: 'Specialist offer', icon: Target },
 

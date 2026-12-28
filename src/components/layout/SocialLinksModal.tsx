@@ -1,63 +1,19 @@
 'use client'
 
 import { useEffect, useId, useRef, useState } from 'react'
-import {
-  BookOpenText,
-  Grid3X3,
-  Mail,
-  Music2,
-  Newspaper,
-  Radio,
-  X as XIcon,
-} from 'lucide-react'
+import { Grid3X3, X as XIcon } from 'lucide-react'
 import { useModal } from '@/contexts/ModalContext'
-
-const extraLinks = [
-  {
-    label: 'Email',
-    description: 'Direct questions, collaborations, and project conversations',
-    href: 'mailto:ghufran@ghufranhasan.com',
-    icon: Mail,
-  },
-  {
-    label: 'X (Twitter)',
-    description: 'Quick thoughts on LinkedIn, funnels, and building online',
-    href: 'https://x.com/Ghufran_Hasan',
-    icon: XIcon,
-  },
-  {
-    label: 'Substack',
-    description: 'Newsletter-style ideas and longer notes',
-    href: 'https://ghufranhasan.substack.com',
-    icon: Newspaper,
-  },
-  {
-    label: 'TikTok',
-    description: 'Short-form lessons and creator experiments',
-    href: 'https://tiktok.com/@ghufranhasan_com',
-    icon: Music2,
-  },
-  {
-    label: 'Medium',
-    description: 'Articles, frameworks, and deeper breakdowns',
-    href: 'https://medium.com/@ghufranhasan',
-    icon: BookOpenText,
-  },
-  {
-    label: 'Threads',
-    description: 'Casual thoughts and personal brand updates',
-    href: 'https://threads.net/@ghufranhasan_com',
-    icon: Radio,
-  },
-]
+import type { socialLinks } from '@/data/socialLinks'
+import SocialIcon from '@/components/ui/SocialIcon'
 
 type SocialLinksModalProps = {
+  links: readonly (typeof socialLinks)[number][]
   className?: string
   label?: string
   iconOnly?: boolean
 }
 
-export default function SocialLinksModal({ className, label = 'Connect', iconOnly = false }: SocialLinksModalProps) {
+export default function SocialLinksModal({ links, className, label = 'Connect', iconOnly = false }: SocialLinksModalProps) {
   const [isOpen, setIsOpen] = useState(false)
   const titleId = useId()
   const dialogRef = useRef<HTMLDialogElement>(null)
@@ -151,7 +107,7 @@ export default function SocialLinksModal({ className, label = 'Connect', iconOnl
             </div>
 
             <div className="space-y-3">
-              {extraLinks.map((link) => (
+              {links.map((link) => (
                 <a
                   key={link.label}
                   href={link.href}
@@ -166,7 +122,7 @@ export default function SocialLinksModal({ className, label = 'Connect', iconOnl
                   className="flex items-center gap-4 rounded-xl border border-orange-500/20 bg-orange-500/5 p-4 text-left hover:border-orange-500 hover:bg-orange-500/10 transition-all"
                 >
                   <span className="w-11 h-11 rounded-xl bg-orange-500/10 flex items-center justify-center shrink-0">
-                    <link.icon size={21} className="text-orange-500" />
+                    <SocialIcon id={link.id} size={21} className="text-orange-500" />
                   </span>
                   <span>
                     <span className="block font-bold text-white">{link.label}</span>

@@ -24,8 +24,8 @@ const comparisonRows = [
   },
   {
     touchpoint: 'Recommendation',
-    before: 'Make secondary services compete with the main promise.',
-    after: 'Continue the demand-generation positioning in the hero and make secondary services subordinate.',
+    before: 'Several services compete with the main promise.',
+    after: 'Keep the core offer first. Move secondary services below the main call to action.',
   },
   {
     touchpoint: 'Evidence required',

@@ -10,6 +10,13 @@ import {
   type ResourceGuide,
 } from '@/data/resourceGuides'
 import { createPageMetadata, personId, siteUrl } from '@/lib/seo/metadata'
+import JsonLd from '@/components/JsonLd'
+
+const serviceLinks: Record<string, { href: string; label: string; description: string }> = {
+  '/linkedin-profile-optimization': { href: '/linkedin-lead-generation#profile', label: 'Get help with inbound LinkedIn leads', description: 'Profile, About, Featured link and website enquiry support. No managed outbound outreach or guaranteed meetings.' },
+  '/website-conversion-strategy': { href: '/linkedin-website-funnel', label: 'See the landing page sprint', description: 'One focused conversion page and enquiry flow, starting from $1,200. About 10 business days after the agreed inputs are ready.' },
+  '/cta-funnel-clarity': { href: '/pricing#audit', label: 'Compare audit options', description: 'Separate a free review of one visible obstacle from the $300 recorded diagnosis and the implementation sprint.' },
+}
 
 export function resourceGuideMetadata(guide: ResourceGuide) {
   return createPageMetadata({
@@ -39,7 +46,7 @@ export default function ResourceGuidePage({ guide }: { guide: ResourceGuide }) {
     url: articleUrl,
     mainEntityOfPage: { '@type': 'WebPage', '@id': articleUrl },
     dateModified: `${resourceUpdatedDate}T00:00:00+05:00`,
-    author: { '@type': 'Person', '@id': personId, name: 'Ghufran Hasan', url: siteUrl },
+    author: { '@type': 'Person', '@id': personId, name: 'Ghufran Hasan', url: `${siteUrl}/about` },
     publisher: { '@id': personId },
     image: { '@type': 'ImageObject', url: `${siteUrl}${guideSocialImage(guide).url}`, width: 1200, height: 630 },
     inLanguage: 'en',
@@ -47,10 +54,11 @@ export default function ResourceGuidePage({ guide }: { guide: ResourceGuide }) {
     wordCount: words,
   }
   const related = guide.related.flatMap((href) => resourceGuides.filter((item) => item.href === href))
+  const service = serviceLinks[guide.href] ?? { href: '/services', label: 'Explore implementation options', description: 'Choose the service path that fits the project you need help with.' }
 
   return (
     <article className="pt-20">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\\u003c') }} />
+      <JsonLd data={schema} />
       <ResourcePageHeader
         title={guide.headline}
         description={guide.intro}
@@ -58,7 +66,7 @@ export default function ResourceGuidePage({ guide }: { guide: ResourceGuide }) {
         icon={guide.icon}
         breadcrumbs={[
           { label: 'Home', href: '/' },
-          { label: 'Resources', href: '/resources' },
+          { label: 'Blog', href: '/blog' },
           { label: guide.title, href: guide.href },
         ]}
         image={guide.headerImage}
@@ -66,7 +74,7 @@ export default function ResourceGuidePage({ guide }: { guide: ResourceGuide }) {
         caption={guide.caption}
       >
             <div className="flex flex-wrap items-center gap-x-5 gap-y-3 text-sm text-white/60">
-              <Link href="/" rel="author" className="font-medium text-white/85 underline decoration-orange-500/50 underline-offset-4 hover:text-orange-300">By Ghufran Hasan</Link>
+              <Link href="/about" rel="author" className="font-medium text-white/85 underline decoration-orange-500/50 underline-offset-4 hover:text-orange-300">By Ghufran Hasan</Link>
               <span>Updated <time dateTime={resourceUpdatedDate}>{resourceUpdatedLabel}</time></span>
               <span className="inline-flex items-center gap-1.5"><Clock3 size={15} aria-hidden="true" />{readingMinutes} min read</span>
             </div>
@@ -143,10 +151,10 @@ export default function ResourceGuidePage({ guide }: { guide: ResourceGuide }) {
           <div className="max-w-2xl">
             <p className="text-sm font-semibold text-orange-300">Apply it to your own business</p>
             <h2 className="mt-3 text-2xl font-medium text-white md:text-3xl">Where is your visitor journey losing clarity?</h2>
-            <p className="mt-3 leading-7 text-white/70">Share your LinkedIn profile and website for a focused review. One application, one clear next step. No pressure.</p>
+            <p className="mt-3 leading-7 text-white/70">{service.description}</p>
           </div>
-          <Link href="/free-audit" className="inline-flex min-h-12 shrink-0 items-center justify-center gap-3 self-start rounded-lg bg-orange-500 px-6 py-3 text-center font-semibold text-purple-950 transition-colors hover:bg-orange-600 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-300">
-            Request Free Review <ArrowRight size={18} aria-hidden="true" />
+          <Link href={service.href} prefetch={false} className="inline-flex min-h-12 shrink-0 items-center justify-center gap-3 self-start rounded-lg bg-orange-500 px-6 py-3 text-center font-semibold text-purple-950 transition-colors hover:bg-orange-600 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-300">
+            {service.label} <ArrowRight size={18} aria-hidden="true" />
           </Link>
         </div>
       </section>

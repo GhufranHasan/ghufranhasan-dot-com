@@ -1,11 +1,8 @@
-'use client'
-
-import { motion } from 'framer-motion'
 import { ClipboardCheck, Linkedin, Route, TimerReset } from 'lucide-react'
 
 const proofSignals = [
   {
-    value: '23K+',
+    value: '24K+',
     label: 'LinkedIn audience',
     icon: Linkedin,
   },
@@ -15,8 +12,8 @@ const proofSignals = [
     icon: ClipboardCheck,
   },
   {
-    value: '10 days',
-    label: 'Focused sprint',
+    value: '~10 business days',
+    label: 'Sprint, after inputs are ready',
     icon: TimerReset,
   },
   {
@@ -30,13 +27,7 @@ export default function CredibilityRibbon() {
   return (
     <section className="texture-band neon-deep border-y border-orange-500/20">
       <div className="container-custom">
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.5 }}
-          transition={{ duration: 0.45, ease: 'easeOut' }}
-          className="grid sm:grid-cols-2 lg:grid-cols-4"
-        >
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4">
           {proofSignals.map((signal, index) => (
             <div
               key={signal.label}
@@ -47,12 +38,25 @@ export default function CredibilityRibbon() {
               </div>
               <div>
                 <p className="text-2xl font-bebas text-white">{signal.value}</p>
-                <p className="mt-1 text-xs leading-snug text-white/64">{signal.label}</p>
+                <p className="mt-1 text-xs leading-snug text-white/64">
+                  {signal.label === 'LinkedIn audience' ? (
+                    <a
+                      href="https://linkedin.com/in/ghufranhasan"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline decoration-orange-500/50 underline-offset-4"
+                    >
+                      {signal.label} / view current profile
+                    </a>
+                  ) : (
+                    signal.label
+                  )}
+                </p>
               </div>
               <span className="sr-only">Proof signal {index + 1}</span>
             </div>
           ))}
-        </motion.div>
+        </div>
       </div>
     </section>
   )

@@ -1,28 +1,25 @@
 'use client'
 
-import { useEffect, useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import {
   Activity,
+  ArrowLeft,
+  ArrowRight,
   ArrowUpRight,
   BarChart3,
-  CheckCircle2,
-  Clock3,
+  ChevronDown,
   Database,
   Download,
   ExternalLink,
   FileText,
-  Gauge,
   Inbox,
   LineChart,
-  LogOut,
   Mail,
   MousePointerClick,
   PieChart,
-  RefreshCw,
-  ServerCrash,
-  ShieldCheck,
+  Search,
   Trash2,
   Users,
 } from 'lucide-react'
@@ -32,8 +29,8 @@ import type {
   LeadStatusGroup,
   TimeSeriesPoint,
 } from '@/lib/supabase/dashboard'
-
-const dashboardPeriodOptions = [1, 7, 14, 30, 90, 180, 365] as const
+import { dashboardHref, type DashboardViewName } from '@/lib/dashboard/navigation'
+import { useDashboardSession } from '@/components/dashboard/DashboardSession'
 
 type AuditRequest = DashboardData['auditRequests'][number]
 type NewsletterSubscriber = DashboardData['newsletterSubscribers'][number]
@@ -62,15 +59,6 @@ const statusLabels: Record<string, string> = {
   bounced: 'Bounced',
 }
 
-const sidebarItems = [
-  { label: 'Overview', href: '#overview', icon: Gauge },
-  { label: 'Analytics', href: '#analytics', icon: LineChart },
-  { label: 'Leads', href: '#leads', icon: Inbox },
-  { label: 'Subscribers', href: '#subscribers', icon: Mail },
-  { label: 'Events', href: '#events', icon: Activity },
-  { label: 'Database', href: '#database', icon: Database },
-]
-
 const metricIcons = [
   Activity,
   Users,
@@ -91,6 +79,8 @@ function formatDate(value?: string | null) {
     day: 'numeric',
     hour: 'numeric',
     minute: '2-digit',
+    timeZone: 'UTC',
+    timeZoneName: 'short',
   }).format(new Date(value))
 }
 
@@ -101,6 +91,8 @@ function formatFullDate(value: string) {
     year: 'numeric',
     hour: 'numeric',
     minute: '2-digit',
+    timeZone: 'UTC',
+    timeZoneName: 'short',
   }).format(new Date(value))
 }
 
@@ -131,7 +123,7 @@ function getMetricValue(data: DashboardData, label: string) {
 
 function EmptyState({ title, text }: { title: string; text: string }) {
   return (
-    <div className="rounded-xl border border-dashed border-orange-500/25 bg-purple-950/30 p-5 text-sm text-white/60">
+    <div className="flex min-h-32 flex-col justify-center px-2 py-6 text-sm text-white/55">
       <p className="font-semibold text-white">{title}</p>
       <p className="mt-2 leading-relaxed">{text}</p>
     </div>
@@ -150,39 +142,19 @@ function MetricCard({
   icon: typeof Activity
 }) {
   return (
-    <div className="rounded-2xl border border-orange-500/20 bg-background-card p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]">
+    <div className="rounded-lg border border-white/10 bg-[#121026] p-5">
       <div className="flex items-start justify-between gap-4">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wider text-white/48">
+          <p className="text-xs font-medium text-white/55">
             {label}
           </p>
-          <p className="mt-3 text-3xl font-bebas text-white md:text-4xl">{value}</p>
+          <p className="mt-3 text-3xl font-semibold tabular-nums text-white">{value.toLocaleString()}</p>
         </div>
-        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-orange-500/10 text-orange-300 ring-1 ring-orange-500/25">
+        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-orange-500/8 text-orange-300">
           <Icon size={21} />
         </div>
       </div>
       <p className="mt-4 text-xs leading-relaxed text-white/55">{note}</p>
-    </div>
-  )
-}
-
-function PeriodSelector({ currentPeriod }: { currentPeriod: number }) {
-  return (
-    <div className="flex flex-wrap gap-2">
-      {dashboardPeriodOptions.map((period) => (
-        <Link
-          key={period}
-          href={`/dashboard?period=${period}`}
-          className={`rounded-lg border px-3 py-2 text-xs font-semibold transition-colors ${
-            currentPeriod === period
-              ? 'border-orange-500 bg-orange-500 text-white'
-              : 'border-orange-500/20 bg-purple-950/45 text-white/68 hover:border-orange-500/50 hover:text-white'
-          }`}
-        >
-          {period === 1 ? '1 day' : `${period} days`}
-        </Link>
-      ))}
     </div>
   )
 }
@@ -461,20 +433,20 @@ function DataGroupList({
   emptyText: string
 }) {
   return (
-    <section className="rounded-2xl border border-orange-500/20 bg-purple-950/45 p-5 backdrop-blur-md">
+    <section className="rounded-lg border border-white/10 bg-[#121026] p-5">
       <div className="mb-5 flex items-center gap-3">
         <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-orange-500/10 text-orange-300 ring-1 ring-orange-500/25">
           <Icon size={19} />
         </div>
-        <h2 className="text-xl font-bebas text-white">{title}</h2>
+        <h3 className="text-base font-semibold text-white">{title}</h3>
       </div>
 
       {rows.length ? (
-        <div className="space-y-3">
+        <div className="divide-y divide-white/8">
           {rows.slice(0, 8).map((row) => (
             <div
               key={row.label}
-              className="grid gap-3 rounded-xl border border-white/10 bg-white/5 p-4 sm:grid-cols-[1fr_auto]"
+              className="grid gap-3 py-4 sm:grid-cols-[1fr_auto]"
             >
               <div className="min-w-0">
                 <p className="truncate text-sm font-semibold text-white">{row.label}</p>
@@ -532,16 +504,16 @@ function AuditRequestCard({
   onDelete: (request: AuditRequest) => void
 }) {
   return (
-    <article className="rounded-2xl border border-orange-500/18 bg-white/5 p-5">
+    <article className="rounded-lg border border-white/10 bg-white/3 p-5">
       <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-3">
-            <h3 className="text-xl font-bebas text-white">{request.name}</h3>
+            <h3 className="wrap-anywhere text-base font-semibold text-white">{request.name}</h3>
             <span className={`rounded-full border px-3 py-1 text-xs font-semibold ${statusClass(request.status)}`}>
               {statusLabels[request.status] || request.status}
             </span>
           </div>
-          <p className="mt-2 text-sm text-white/55">{request.email}</p>
+          <p className="mt-2 wrap-anywhere text-sm text-white/55">{request.email}</p>
           <p className="mt-3 max-w-3xl text-sm leading-relaxed text-white/70">
             {request.agency_service || 'No service description provided.'}
           </p>
@@ -564,7 +536,9 @@ function AuditRequestCard({
         </label>
       </div>
 
-      <div className="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      <details className="group mt-5 border-t border-white/10 pt-4">
+        <summary className="flex min-h-8 cursor-pointer list-none items-center justify-between gap-3 text-sm text-orange-200 [&::-webkit-details-marker]:hidden">Application details<ChevronDown size={16} className="transition-transform group-open:rotate-180" /></summary>
+      <dl className="mt-3 grid gap-x-5 sm:grid-cols-2 xl:grid-cols-4">
         {[
           ['Problem', request.main_problem],
           ['Outcome', request.desired_outcome],
@@ -577,17 +551,17 @@ function AuditRequestCard({
           ['Intent', request.engagement_intent || 'Not provided'],
           ['Submitted', formatFullDate(request.created_at)],
         ].map(([label, value]) => (
-          <div key={label} className="rounded-xl border border-white/10 bg-purple-950/35 p-3">
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-white/38">
+          <div key={label} className="border-b border-white/8 py-3">
+            <dt className="text-[11px] font-semibold uppercase text-white/45">
               {label}
-            </p>
-            <p className="mt-1 text-sm text-white/72">{value}</p>
+            </dt>
+            <dd className="mt-1 wrap-anywhere text-sm text-white/72">{value}</dd>
           </div>
         ))}
-      </div>
+      </dl>
 
       {request.what_tried && (
-        <div className="mt-4 rounded-xl border border-orange-500/15 bg-orange-500/6 p-4">
+        <div className="mt-4 border-l-2 border-orange-500/30 pl-4">
           <p className="text-[11px] font-semibold uppercase tracking-wider text-orange-300/75">
             Already tried
           </p>
@@ -596,6 +570,7 @@ function AuditRequestCard({
           </p>
         </div>
       )}
+      </details>
 
       <div className="mt-4 flex flex-wrap gap-3">
         <a
@@ -606,14 +581,14 @@ function AuditRequestCard({
         >
           LinkedIn <ExternalLink size={13} />
         </a>
-        <a
+        {request.website_url && <a
           href={request.website_url}
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center gap-2 rounded-lg border border-orange-500/25 bg-orange-500/8 px-3 py-2 text-xs font-semibold text-orange-200 hover:border-orange-500/50"
         >
           Website <ExternalLink size={13} />
-        </a>
+        </a>}
         <a
           href={`mailto:${request.email}`}
           className="inline-flex items-center gap-2 rounded-lg border border-white/12 bg-white/5 px-3 py-2 text-xs font-semibold text-white/70 hover:border-orange-500/35"
@@ -621,7 +596,7 @@ function AuditRequestCard({
           Email lead <Mail size={13} />
         </a>
         <DeleteButton
-          label="Delete test lead"
+          label="Delete lead"
           disabled={isUpdating}
           onClick={() => onDelete(request)}
         />
@@ -630,51 +605,29 @@ function AuditRequestCard({
   )
 }
 
-export default function DashboardView({ data }: { data: DashboardData }) {
+export default function DashboardView({ data, view }: { data: DashboardData; view: Exclude<DashboardViewName, 'settings'> }) {
   const router = useRouter()
-  const [isLocked, setIsLocked] = useState(false)
+  const { request: dashboardFetch } = useDashboardSession()
   const [auditRequests, setAuditRequests] = useState(data.auditRequests)
   const [subscribers, setSubscribers] = useState(data.newsletterSubscribers)
   const [recentEvents, setRecentEvents] = useState(data.recentEvents)
   const [updatingId, setUpdatingId] = useState('')
   const [notice, setNotice] = useState('')
   const [error, setError] = useState('')
-
-  useEffect(() => {
-    const idleMs = 30 * 60_000
-    let lastActivity = Date.now()
-    let locked = false
-    let idleTimer: ReturnType<typeof setTimeout>
-    const lock = () => {
-      if (locked) return
-      locked = true
-      setIsLocked(true)
-      void fetch('/api/dashboard/logout', { method: 'POST' })
-        .catch(() => undefined).finally(() => router.refresh())
-    }
-    const onActivity = () => {
-      if (locked) return
-      lastActivity = Date.now()
-      clearTimeout(idleTimer)
-      idleTimer = setTimeout(lock, idleMs)
-    }
-    const onReturn = () => {
-      if (Date.now() - lastActivity >= idleMs) lock()
-    }
-    const events = ['pointerdown', 'keydown', 'scroll'] as const
-    events.forEach((name) => window.addEventListener(name, onActivity, { passive: true }))
-    document.addEventListener('visibilitychange', onReturn)
-    window.addEventListener('pageshow', onReturn)
-    const absoluteTimer = setTimeout(lock, 2 * 60 * 60_000)
-    onActivity()
-    return () => {
-      clearTimeout(idleTimer)
-      clearTimeout(absoluteTimer)
-      events.forEach((name) => window.removeEventListener(name, onActivity))
-      document.removeEventListener('visibilitychange', onReturn)
-      window.removeEventListener('pageshow', onReturn)
-    }
-  }, [router])
+  const [query, setQuery] = useState('')
+  const [statusFilter, setStatusFilter] = useState('all')
+  const [page, setPage] = useState(1)
+  const normalizedQuery = query.trim().toLowerCase()
+  const matchingAudits = auditRequests.filter((row) => (statusFilter === 'all' || row.status === statusFilter)
+    && (!normalizedQuery || [row.name, row.email, row.agency_service, row.website_url].join(' ').toLowerCase().includes(normalizedQuery)))
+  const matchingSubscribers = subscribers.filter((row) => (statusFilter === 'all' || row.status === statusFilter)
+    && (!normalizedQuery || [row.email, row.name, row.source].join(' ').toLowerCase().includes(normalizedQuery)))
+  const matchingEvents = recentEvents.filter((row) => !normalizedQuery
+    || [row.event_name, row.event_type, row.path, row.section_id].join(' ').toLowerCase().includes(normalizedQuery))
+  const recordCount = view === 'leads' ? matchingAudits.length : view === 'subscribers' ? matchingSubscribers.length : matchingEvents.length
+  const pageCount = Math.max(1, Math.ceil(recordCount / 25))
+  const currentPage = Math.min(page, pageCount)
+  const pageOffset = (currentPage - 1) * 25
 
   const funnelStats = useMemo(
     () => ({
@@ -685,16 +638,6 @@ export default function DashboardView({ data }: { data: DashboardData }) {
     }),
     [auditRequests.length, data]
   )
-
-  const dashboardFetch = async (url: string, options: RequestInit) => {
-    const response = await fetch(url, options)
-    if (response.status === 401) {
-      setIsLocked(true)
-      router.refresh()
-      throw new Error('Your dashboard session expired. Sign in again.')
-    }
-    return response
-  }
 
   const runAction = async (
     action: () => Promise<void>,
@@ -873,123 +816,12 @@ export default function DashboardView({ data }: { data: DashboardData }) {
     setUpdatingId('')
   }
 
-  const handleLogout = async () => {
-    setIsLocked(true)
-    try {
-      await fetch('/api/dashboard/logout', { method: 'POST' })
-    } finally {
-      router.refresh()
-    }
-  }
-
-  if (isLocked) return (
-    <main className="flex min-h-screen items-center justify-center px-4 text-center">
-      <div>
-        <h1 className="text-3xl font-bebas text-white">Dashboard locked</h1>
-        <Link href="/dashboard" className="mt-5 inline-flex rounded-lg border border-orange-500 px-6 py-3 text-white">Sign in again</Link>
-      </div>
-    </main>
-  )
-
   return (
-    <main className="min-h-screen lg:grid lg:grid-cols-[17rem_1fr]">
-      <aside className="border-b border-orange-500/20 bg-purple-950/88 p-4 backdrop-blur-md lg:sticky lg:top-0 lg:h-screen lg:border-b-0 lg:border-r lg:p-5">
-        <Link href="/" className="inline-flex items-center gap-2 text-2xl font-bebas text-white">
-          Ghufran<span className="text-orange-500">.</span>
-        </Link>
-        <p className="mt-2 text-xs leading-relaxed text-white/48">
-          Private website operations, analytics, and data handling.
-        </p>
-
-        <nav className="mt-6 flex gap-2 overflow-x-auto lg:flex-col lg:overflow-visible">
-          {sidebarItems.map((item) => (
-            <a
-              key={item.label}
-              href={item.href}
-              className="inline-flex shrink-0 items-center gap-3 rounded-xl border border-white/8 bg-white/5 px-4 py-3 text-sm font-semibold text-white/68 transition-colors hover:border-orange-500/35 hover:bg-orange-500/10 hover:text-white"
-            >
-              <item.icon size={17} className="text-orange-300" />
-              {item.label}
-            </a>
-          ))}
-        </nav>
-
-        <div className="mt-6 hidden rounded-2xl border border-orange-500/18 bg-orange-500/8 p-4 text-xs leading-relaxed text-white/58 lg:block">
-          Delete actions are permanent. Use them for test data cleanup only.
-        </div>
-      </aside>
-
-      <div className="min-w-0">
-        <section
-          id="overview"
-          className="relative overflow-hidden border-b border-orange-500/20 px-4 py-8 md:px-8 md:py-10"
-        >
-          <div className="hero-premium-bg" aria-hidden="true">
-            <div className="hero-silk" />
-            <div className="hero-vignette" />
-          </div>
-          <div className="relative z-10 mx-auto max-w-7xl">
-            <div className="flex flex-col gap-5 xl:flex-row xl:items-start xl:justify-between">
-              <div>
-                <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-orange-500/25 bg-orange-500/10 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-orange-200">
-                  <ShieldCheck size={15} />
-                  Private Admin Dashboard
-                </div>
-                <h1 className="text-4xl font-bebas text-white md:text-6xl">
-                  Website Intelligence Dashboard
-                </h1>
-                <p className="mt-3 max-w-2xl text-sm leading-relaxed text-white/62">
-                  Track visits, section attention, CTA clicks, downloads,
-                  subscribers, Funnel Review applications, and database status from one
-                  private admin surface.
-                </p>
-              </div>
-
-              <div className="space-y-4">
-                <PeriodSelector currentPeriod={data.periodDays} />
-                <div className="flex flex-wrap gap-3">
-                  <Link
-                    href="/"
-                    className="inline-flex items-center justify-center gap-2 rounded-lg border border-orange-500/25 bg-purple-950/50 px-4 py-3 text-sm font-semibold text-white hover:border-orange-500/50"
-                  >
-                    View site <ArrowUpRight size={16} />
-                  </Link>
-                  <button
-                    type="button"
-                    onClick={() => router.refresh()}
-                    className="inline-flex items-center justify-center gap-2 rounded-lg border border-orange-500/25 bg-purple-950/50 px-4 py-3 text-sm font-semibold text-white hover:border-orange-500/50"
-                  >
-                    Refresh <RefreshCw size={16} />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={handleLogout}
-                    className="inline-flex items-center justify-center gap-2 rounded-lg bg-linear-to-r from-orange-500 to-orange-600 px-4 py-3 text-sm font-bold text-white hover:shadow-glow-hover"
-                  >
-                    Lock <LogOut size={16} />
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            <div className="mt-6 flex flex-wrap gap-3 text-xs text-white/48">
-              <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-2">
-                <Clock3 size={14} className="text-orange-300" />
-                Updated {formatFullDate(data.lastUpdated)}
-              </span>
-              <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-2">
-                <Activity size={14} className="text-orange-300" />
-                {data.windowLabel}
-              </span>
-            </div>
-          </div>
-        </section>
-
-        <section className="px-4 py-8 md:px-8">
-          <div className="mx-auto max-w-7xl space-y-8">
+    <div className="space-y-6">
             {(notice || error) && (
               <div
-                className={`rounded-xl border px-4 py-3 text-sm ${
+                role={error ? 'alert' : 'status'}
+                className={`rounded-lg border px-4 py-3 text-sm ${
                   error
                     ? 'border-red-500/30 bg-red-500/10 text-red-200'
                     : 'border-emerald-400/25 bg-emerald-400/10 text-emerald-200'
@@ -999,7 +831,7 @@ export default function DashboardView({ data }: { data: DashboardData }) {
               </div>
             )}
 
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
+            {(view === 'overview' || view === 'analytics') && <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
               {data.metrics.map((metric, index) => (
                 <MetricCard
                   key={metric.label}
@@ -1007,44 +839,61 @@ export default function DashboardView({ data }: { data: DashboardData }) {
                   icon={metricIcons[index] || Activity}
                 />
               ))}
-            </div>
+            </div>}
 
-            <section id="analytics" className="scroll-mt-8 space-y-5">
+            {view === 'overview' && <>
+              <div className="grid gap-5 xl:grid-cols-[1.35fr_1fr]">
+                <section className="rounded-lg border border-white/10 bg-[#121026] p-5"><h2 className="mb-5 text-base font-semibold text-white">Traffic and actions</h2><TrendChart points={data.timeSeries} bucketLabel={data.bucketLabel} /></section>
+                <section className="rounded-lg border border-white/10 bg-[#121026] p-5"><h2 className="mb-5 text-base font-semibold text-white">Conversion path</h2><FunnelChart data={data} /></section>
+              </div>
+              <section aria-labelledby="recent-applications-title" className="border-t border-white/10 pt-6">
+                <div className="mb-4 flex items-center justify-between gap-3"><h2 id="recent-applications-title" className="text-base font-semibold text-white">Recent applications</h2><Link href={dashboardHref('leads', data.periodDays)} className="inline-flex min-h-11 items-center gap-2 text-sm text-orange-300">View leads<ArrowUpRight size={15} /></Link></div>
+                {auditRequests.length ? <ul className="divide-y divide-white/8">{auditRequests.slice(0, 4).map((lead) => <li key={lead.id} className="flex flex-wrap items-center justify-between gap-3 py-4"><div className="min-w-0"><p className="wrap-anywhere text-sm font-medium text-white">{lead.name}</p><p className="mt-1 wrap-anywhere text-xs text-white/50">{lead.email}</p></div><span className={`rounded-md border px-2.5 py-1 text-xs ${statusClass(lead.status)}`}>{statusLabels[lead.status] || lead.status}</span></li>)}</ul> : <EmptyState title="No applications in this period" text="New Funnel Review applications will appear here." />}
+              </section>
+            </>}
+
+            {(view === 'leads' || view === 'subscribers' || view === 'events') && <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+              <label className="flex min-h-11 flex-1 items-center gap-3 rounded-lg border border-white/15 bg-[#121026] px-3 text-white/55"><Search size={17} aria-hidden="true" /><span className="sr-only">Search {view}</span><input type="search" value={query} onChange={(event) => { setQuery(event.target.value); setPage(1) }} placeholder={`Search ${view}`} className="min-w-0 flex-1 bg-transparent py-3 text-sm text-white outline-none placeholder:text-white/40" /></label>
+              {view !== 'events' && <label className="inline-flex min-h-11 items-center rounded-lg border border-white/15 bg-[#121026] px-3"><span className="sr-only">Filter by status</span><select value={statusFilter} onChange={(event) => { setStatusFilter(event.target.value); setPage(1) }} className="bg-transparent py-3 text-sm text-white/75 outline-none [color-scheme:dark]"><option value="all" className="bg-[#121026]">All statuses</option>{(view === 'leads' ? statusOptions : subscriberStatusOptions).map((status) => <option key={status} value={status} className="bg-[#121026]">{statusLabels[status]}</option>)}</select></label>}
+              <span className="text-xs tabular-nums text-white/45">{view === 'leads' ? matchingAudits.length : view === 'subscribers' ? matchingSubscribers.length : matchingEvents.length} records</span>
+            </div>}
+
+            {view === 'analytics' && <section id="analytics" className="space-y-5">
               <div className="flex items-center gap-3">
                 <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-orange-500/10 text-orange-300 ring-1 ring-orange-500/25">
                   <BarChart3 size={19} />
                 </div>
                 <div>
-                  <h2 className="text-2xl font-bebas text-white">Data Visualization</h2>
+                  <h2 className="text-lg font-semibold text-white">Traffic and conversion</h2>
                   <p className="text-sm text-white/48">
-                    Graphs use real tracked events for the selected time period.
+                    {data.bucketLabel} / {data.windowLabel}
                   </p>
                 </div>
               </div>
 
               <div className="grid gap-5 xl:grid-cols-[1.35fr_0.65fr]">
-                <section className="rounded-2xl border border-orange-500/20 bg-purple-950/45 p-5 backdrop-blur-md">
+                <section className="rounded-lg border border-white/10 bg-[#121026] p-5">
                   <div className="mb-5 flex items-center gap-3">
                     <LineChart size={20} className="text-orange-300" />
-                    <h3 className="text-xl font-bebas text-white">Traffic and Action Trend</h3>
+                    <h3 className="text-base font-semibold text-white">Traffic and action trend</h3>
                   </div>
                   <TrendChart points={data.timeSeries} bucketLabel={data.bucketLabel} />
                 </section>
 
-                <section className="rounded-2xl border border-orange-500/20 bg-purple-950/45 p-5 backdrop-blur-md">
+                <section className="rounded-lg border border-white/10 bg-[#121026] p-5">
                   <div className="mb-5 flex items-center gap-3">
                     <PieChart size={20} className="text-orange-300" />
-                    <h3 className="text-xl font-bebas text-white">Lead Status Mix</h3>
+                    <h3 className="text-base font-semibold text-white">Lead status mix</h3>
                   </div>
                   <DonutChart rows={data.leadStatuses} />
                 </section>
               </div>
 
               <div className="grid gap-5 xl:grid-cols-2">
-                <section className="rounded-2xl border border-orange-500/20 bg-purple-950/45 p-5 backdrop-blur-md">
+                <section className="rounded-lg border border-white/10 bg-[#121026] p-5">
                   <div className="mb-5 flex items-center gap-3">
                     <MousePointerClick size={20} className="text-orange-300" />
-                    <h3 className="text-xl font-bebas text-white">Visitor Action Funnel</h3>
+                    <h3 className="text-base font-semibold text-white">Visitor action funnel</h3>
                   </div>
                   <FunnelChart data={data} />
                   <p className="mt-4 text-xs text-white/45">
@@ -1052,10 +901,10 @@ export default function DashboardView({ data }: { data: DashboardData }) {
                   </p>
                 </section>
 
-                <section className="rounded-2xl border border-orange-500/20 bg-purple-950/45 p-5 backdrop-blur-md">
+                <section className="rounded-lg border border-white/10 bg-[#121026] p-5">
                   <div className="mb-5 flex items-center gap-3">
                     <BarChart3 size={20} className="text-orange-300" />
-                    <h3 className="text-xl font-bebas text-white">Top Pages</h3>
+                    <h3 className="text-base font-semibold text-white">Top pages</h3>
                   </div>
                   <HorizontalBarChart
                     rows={data.topPages}
@@ -1080,9 +929,11 @@ export default function DashboardView({ data }: { data: DashboardData }) {
                   emptyText="Clicks to audit, booking, email, LinkedIn, WhatsApp, and key resources will appear here."
                 />
               </div>
-            </section>
+              <DataGroupList title="Downloads" icon={Download} rows={data.downloads}
+                emptyTitle="No downloads in this period" emptyText="Checklist print and save actions will appear here." />
+            </section>}
 
-            <section id="leads" className="scroll-mt-8 rounded-2xl border border-orange-500/20 bg-purple-950/45 p-5 backdrop-blur-md">
+            {view === 'leads' && <section id="leads" className="space-y-5">
               <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex items-center gap-3">
                   <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-orange-500/10 text-orange-300 ring-1 ring-orange-500/25">
@@ -1091,7 +942,7 @@ export default function DashboardView({ data }: { data: DashboardData }) {
                   <div>
                     <h2 className="text-xl font-bebas text-white">Funnel Review Applications</h2>
                     <p className="text-xs text-white/45">
-                      Read, update, and delete test lead records.
+                      Applications in the selected period.
                     </p>
                   </div>
                 </div>
@@ -1103,9 +954,9 @@ export default function DashboardView({ data }: { data: DashboardData }) {
                 </Link>
               </div>
 
-              {auditRequests.length ? (
+              {matchingAudits.length ? (
                 <div className="space-y-4">
-                  {auditRequests.map((request) => (
+                  {matchingAudits.slice(pageOffset, pageOffset + 25).map((request) => (
                     <AuditRequestCard
                       key={request.id}
                       request={request}
@@ -1118,12 +969,12 @@ export default function DashboardView({ data }: { data: DashboardData }) {
               ) : (
                 <EmptyState
                   title="No audit applications in this period"
-                  text="Use the period filter or submit a test application through the free Funnel Review form."
+                  text="No applications match the selected period and filters."
                 />
               )}
-            </section>
+            </section>}
 
-            <section id="subscribers" className="scroll-mt-8 rounded-2xl border border-orange-500/20 bg-purple-950/45 p-5 backdrop-blur-md">
+            {view === 'subscribers' && <section id="subscribers" className="rounded-lg border border-white/10 bg-[#121026] p-5">
               <div className="mb-5 flex items-center gap-3">
                 <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-orange-500/10 text-orange-300 ring-1 ring-orange-500/25">
                   <Mail size={19} />
@@ -1131,12 +982,12 @@ export default function DashboardView({ data }: { data: DashboardData }) {
                 <div>
                   <h2 className="text-xl font-bebas text-white">Newsletter Subscribers</h2>
                   <p className="text-xs text-white/45">
-                    Read subscribers, update status, and delete test signups.
+                    Subscriber records in the selected period.
                   </p>
                 </div>
               </div>
 
-              {subscribers.length ? (
+              {matchingSubscribers.length ? (
                 <div className="overflow-x-auto">
                   <table className="w-full min-w-[760px] border-separate border-spacing-y-3 text-left">
                     <thead>
@@ -1149,7 +1000,7 @@ export default function DashboardView({ data }: { data: DashboardData }) {
                       </tr>
                     </thead>
                     <tbody>
-                      {subscribers.map((subscriber) => (
+                      {matchingSubscribers.slice(pageOffset, pageOffset + 25).map((subscriber) => (
                         <tr key={subscriber.id} className="bg-white/5 text-sm text-white/72">
                           <td className="rounded-l-xl border-y border-l border-white/10 px-3 py-4 font-semibold text-white">
                             {subscriber.email}
@@ -1162,6 +1013,7 @@ export default function DashboardView({ data }: { data: DashboardData }) {
                           </td>
                           <td className="border-y border-white/10 px-3 py-4">
                             <select
+                              aria-label={`Status for ${subscriber.email}`}
                               value={subscriber.status}
                               disabled={updatingId === subscriber.id}
                               onChange={(event) =>
@@ -1191,21 +1043,21 @@ export default function DashboardView({ data }: { data: DashboardData }) {
               ) : (
                 <EmptyState
                   title="No subscribers in this period"
-                  text="Newsletter records saved to Supabase will appear here."
+                  text="No subscribers match the selected period and filters."
                 />
               )}
-            </section>
+            </section>}
 
-            <section id="events" className="scroll-mt-8 rounded-2xl border border-orange-500/20 bg-purple-950/45 p-5 backdrop-blur-md">
+            {view === 'events' && <section id="events" className="space-y-5">
               <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex items-center gap-3">
                   <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-orange-500/10 text-orange-300 ring-1 ring-orange-500/25">
-                    <ServerCrash size={19} />
+                    <Activity size={19} />
                   </div>
                   <div>
                     <h2 className="text-xl font-bebas text-white">Website Events</h2>
                     <p className="text-xs text-white/45">
-                      Delete individual test events or clear the selected period.
+                      Tracked activity in the selected period.
                     </p>
                   </div>
                 </div>
@@ -1220,9 +1072,9 @@ export default function DashboardView({ data }: { data: DashboardData }) {
                 </button>
               </div>
 
-              {recentEvents.length ? (
+              {matchingEvents.length ? (
                 <div className="space-y-3">
-                  {recentEvents.map((event) => (
+                  {matchingEvents.slice(pageOffset, pageOffset + 25).map((event) => (
                     <div
                       key={event.id}
                       className="grid gap-3 rounded-xl border border-white/10 bg-white/5 p-4 lg:grid-cols-[1fr_auto_auto]"
@@ -1254,12 +1106,14 @@ export default function DashboardView({ data }: { data: DashboardData }) {
               ) : (
                 <EmptyState
                   title="No website events in this period"
-                  text="The tracker records visits, sections, CTA clicks, downloads, and form submissions from public pages."
+                  text="No events match the selected period and filters."
                 />
               )}
-            </section>
+            </section>}
 
-            <section id="database" className="scroll-mt-8 rounded-2xl border border-orange-500/20 bg-purple-950/45 p-5 backdrop-blur-md">
+            {(view === 'leads' || view === 'subscribers' || view === 'events') && recordCount > 25 && <nav aria-label="Records pagination" className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4"><p className="text-xs tabular-nums text-white/50">{pageOffset + 1}-{Math.min(pageOffset + 25, recordCount)} of {recordCount}</p><div className="flex items-center gap-2"><button type="button" aria-label="Previous page" title="Previous page" disabled={currentPage === 1} onClick={() => setPage(currentPage - 1)} className="flex h-11 w-11 items-center justify-center rounded-lg border border-white/15 text-white/70 disabled:opacity-30"><ArrowLeft size={17} /></button><span className="px-2 text-xs tabular-nums text-white/60">{currentPage} / {pageCount}</span><button type="button" aria-label="Next page" title="Next page" disabled={currentPage === pageCount} onClick={() => setPage(currentPage + 1)} className="flex h-11 w-11 items-center justify-center rounded-lg border border-white/15 text-white/70 disabled:opacity-30"><ArrowRight size={17} /></button></div></nav>}
+
+            {view === 'database' && <section id="database" className="space-y-5">
               <div className="mb-5 flex items-center gap-3">
                 <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-orange-500/10 text-orange-300 ring-1 ring-orange-500/25">
                   <Database size={19} />
@@ -1276,7 +1130,7 @@ export default function DashboardView({ data }: { data: DashboardData }) {
                 {data.databaseStatus.map((item) => (
                   <div
                     key={item.label}
-                    className="rounded-xl border border-white/10 bg-white/5 p-4"
+                    className="rounded-lg border border-white/10 bg-[#121026] p-5"
                   >
                     <div className="flex items-center justify-between gap-3">
                       <p className="text-sm font-semibold text-white">{item.label}</p>
@@ -1290,24 +1144,7 @@ export default function DashboardView({ data }: { data: DashboardData }) {
                   </div>
                 ))}
               </div>
-            </section>
-
-            <section className="rounded-2xl border border-orange-500/20 bg-orange-500/8 p-5">
-              <div className="flex items-start gap-3">
-                <CheckCircle2 size={20} className="mt-0.5 shrink-0 text-orange-300" />
-                <div>
-                  <h2 className="font-bold text-white">No mock data is used</h2>
-                  <p className="mt-2 text-sm leading-relaxed text-white/62">
-                    Empty panels are intentional until Supabase receives real
-                    events, form submissions, downloads, or newsletter signups.
-                    Delete actions are available for cleaning test records only.
-                  </p>
-                </div>
-              </div>
-            </section>
-          </div>
-        </section>
-      </div>
-    </main>
+            </section>}
+    </div>
   )
 }

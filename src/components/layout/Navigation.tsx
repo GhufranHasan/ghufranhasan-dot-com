@@ -9,13 +9,14 @@ import { Menu, X } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import { useModal } from '@/contexts/ModalContext'
 
-const navItems = [
+const navItems: { name: string; href: string; sectionId?: string }[] = [
   { name: 'Problem', href: '/#problem', sectionId: 'problem' },
   { name: 'Sample Audit', href: '/#audit-examples', sectionId: 'audit-examples' },
-  { name: 'Proof', href: '/#proof', sectionId: 'proof' },
-  { name: 'Sprint', href: '/#services', sectionId: 'services' },
-  { name: 'Process', href: '/#process', sectionId: 'process' },
-  { name: 'Pricing', href: '/#packages', sectionId: 'packages' },
+  { name: 'Development', href: '/nextjs-developer' },
+  { name: 'LinkedIn', href: '/linkedin-lead-generation' },
+  { name: 'Work', href: '/work' },
+  { name: 'Pricing', href: '/pricing' },
+  { name: 'Community', href: '/#skool-community', sectionId: 'skool-community' },
 ]
 
 export default function Navigation() {
@@ -52,7 +53,7 @@ export default function Navigation() {
       return
     }
 
-    const sections = ['home', ...navItems.map((item) => item.sectionId)]
+    const sections = ['home', ...navItems.flatMap((item) => item.sectionId ? [item.sectionId] : [])]
       .map((id) => document.getElementById(id))
       .filter((section): section is HTMLElement => Boolean(section))
 
@@ -92,21 +93,21 @@ export default function Navigation() {
               alt="Ghufran Hasan logo"
               width={38}
               height={38}
-              priority
               className="h-9 w-9 rounded-full border border-orange-500/40 object-cover"
             />
             <span>Ghufran<span className="text-orange-500">.</span></span>
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden items-center gap-5 lg:flex">
+          <div className="hidden items-center gap-3 xl:flex 2xl:gap-5">
             {navItems.map((item) => (
               <Link
                 key={item.name}
                 href={item.href}
-                aria-current={visibleActiveSection === item.sectionId ? 'location' : undefined}
+                prefetch={false}
+                aria-current={pathname === item.href ? 'page' : item.sectionId && visibleActiveSection === item.sectionId ? 'location' : undefined}
                 className={`relative rounded-md px-1.5 py-1 text-sm transition-colors after:absolute after:-bottom-1 after:left-1/2 after:h-px after:-translate-x-1/2 after:bg-orange-500 after:transition-all ${
-                  visibleActiveSection === item.sectionId
+                  pathname === item.href || (item.sectionId && visibleActiveSection === item.sectionId)
                     ? 'bg-orange-500/10 text-orange-200 after:w-[calc(100%-0.75rem)]'
                     : 'text-white/68 after:w-0 hover:text-white hover:after:w-[calc(100%-0.75rem)]'
                 }`}
@@ -122,7 +123,7 @@ export default function Navigation() {
             ref={menuButtonRef}
             type="button"
             onClick={() => setIsOpen(!isOpen)}
-            className="rounded-lg p-2 text-white transition-colors hover:bg-white/8 lg:hidden"
+            className="rounded-lg p-2 text-white transition-colors hover:bg-white/8 xl:hidden"
             aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={isOpen}
             aria-controls="mobile-navigation"
@@ -140,17 +141,18 @@ export default function Navigation() {
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
               transition={{ duration: 0.3 }}
-              className="overflow-hidden lg:hidden"
+              className="overflow-hidden xl:hidden"
             >
-              <div className="mt-2 flex flex-col gap-2 rounded-xl border border-orange-500/20 bg-purple-950/95 p-4 shadow-[0_20px_60px_rgba(0,0,0,0.42)] backdrop-blur-xl">
+              <div className="mt-2 flex max-h-[calc(100svh-6.5rem)] flex-col gap-2 overflow-y-auto overscroll-contain rounded-xl border border-orange-500/20 bg-purple-950/95 p-4 shadow-[0_20px_60px_rgba(0,0,0,0.42)] backdrop-blur-xl">
                 {navItems.map((item) => (
                   <Link
                     key={item.name}
                     href={item.href}
+                    prefetch={false}
                     onClick={() => setIsOpen(false)}
-                    aria-current={visibleActiveSection === item.sectionId ? 'location' : undefined}
+                    aria-current={pathname === item.href ? 'page' : item.sectionId && visibleActiveSection === item.sectionId ? 'location' : undefined}
                     className={`rounded-lg px-3 py-2.5 transition-colors ${
-                      visibleActiveSection === item.sectionId
+                      pathname === item.href || (item.sectionId && visibleActiveSection === item.sectionId)
                         ? 'bg-orange-500/12 text-orange-200'
                         : 'text-white/80 hover:bg-orange-500/10 hover:text-orange-300'
                     }`}

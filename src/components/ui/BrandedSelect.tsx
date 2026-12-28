@@ -32,6 +32,7 @@ export default function BrandedSelect({
   const listboxId = `${selectId}-listbox`
   const rootRef = useRef<HTMLDivElement>(null)
   const buttonRef = useRef<HTMLButtonElement>(null)
+  const listboxRef = useRef<HTMLUListElement>(null)
   const [isOpen, setIsOpen] = useState(false)
   const [value, setValue] = useState('')
   const [activeIndex, setActiveIndex] = useState(0)
@@ -83,8 +84,17 @@ export default function BrandedSelect({
   }, [isOpen, updateMenuPlacement])
 
   useEffect(() => {
-    if (isOpen) {
-      document.getElementById(`${selectId}-option-${activeIndex}`)?.scrollIntoView({ block: 'nearest' })
+    if (!isOpen) return
+    const listbox = listboxRef.current
+    const option = document.getElementById(`${selectId}-option-${activeIndex}`)
+    if (!listbox || !option) return
+
+    // Keep navigation inside the menu without scrolling or repositioning the page.
+    const top = option.offsetTop
+    const bottom = top + option.offsetHeight
+    if (top < listbox.scrollTop) listbox.scrollTop = top
+    else if (bottom > listbox.scrollTop + listbox.clientHeight) {
+      listbox.scrollTop = bottom - listbox.clientHeight
     }
   }, [activeIndex, isOpen, selectId])
 
@@ -205,6 +215,7 @@ export default function BrandedSelect({
       <AnimatePresence>
         {isOpen && (
           <motion.ul
+            ref={listboxRef}
             id={listboxId}
             role="listbox"
             aria-labelledby={labelId}

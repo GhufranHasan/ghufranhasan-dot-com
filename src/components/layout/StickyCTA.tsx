@@ -4,9 +4,11 @@ import { useState, useEffect } from 'react'
 import { usePathname } from 'next/navigation'
 import { ClipboardCheck, X } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
+import { useActivity } from '@/components/ActivityTrackerProvider'
 
 export default function StickyCTA() {
   const pathname = usePathname()
+  const { consent, ready, preferencesOpen } = useActivity()
   const [isVisible, setIsVisible] = useState(true)
   const [isMobile, setIsMobile] = useState(false)
   const [hasLeftHero, setHasLeftHero] = useState(false)
@@ -43,12 +45,13 @@ export default function StickyCTA() {
   }, [pathname])
 
   if (
-    !isMobile ||
+    !ready || !consent || consent.analytics || preferencesOpen || !isMobile ||
     !isVisible ||
     !hasLeftHero ||
     (pathname === '/' && isContactVisible) ||
-    pathname === '/free-audit' ||
-    pathname === '/thank-you'
+    ['/free-audit', '/thank-you', '/nextjs-developer', '/contact', '/pricing', '/privacy'].includes(
+      pathname
+    )
   ) {
     return null
   }
@@ -57,7 +60,11 @@ export default function StickyCTA() {
     <div className="site-sticky-cta fixed bottom-4 left-4 right-4 z-50 md:hidden">
       <div className="bg-linear-to-r from-purple-900 to-purple-950 border border-orange-500/30 rounded-xl p-3 shadow-glow backdrop-blur-sm">
         <div className="flex items-center gap-2">
-          <Button href="/free-audit#request-audit" variant="primary" className="flex-1 whitespace-nowrap">
+          <Button
+            href="/free-audit#request-audit"
+            variant="primary"
+            className="flex-1 whitespace-nowrap"
+          >
             <ClipboardCheck size={16} />
             Request Free Review
           </Button>

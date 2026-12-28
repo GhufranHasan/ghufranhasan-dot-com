@@ -2,8 +2,9 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
 import type { ResourceCard } from '@/data/resourceGuides'
+import { resourceUpdatedDate, resourceUpdatedLabel } from '@/data/resourceGuides'
 
-export default function ResourceCards({ items, eagerImages = 0 }: { items: ResourceCard[]; eagerImages?: number }) {
+export default function ResourceCards({ items, eagerImages = 0, showDates = false }: { items: ResourceCard[]; eagerImages?: number; showDates?: boolean }) {
   return (
     <div className={`grid gap-6 ${items.length === 2 ? 'md:grid-cols-2' : 'md:grid-cols-2 xl:grid-cols-3'}`}>
       {items.map((item, index) => (
@@ -24,6 +25,7 @@ export default function ResourceCards({ items, eagerImages = 0 }: { items: Resou
             </div>
             <div className="flex flex-1 flex-col p-6">
               <p className="text-xs font-semibold text-orange-300">{item.category}</p>
+              {showDates && <p className="mt-2 text-xs leading-6 text-white/60">Updated <time dateTime={resourceUpdatedDate}>{resourceUpdatedLabel}</time></p>}
               <h3 className="mt-3 text-2xl font-medium leading-snug text-white">{item.title}</h3>
               <p className="mt-3 flex-1 text-sm leading-7 text-white/70">{item.description}</p>
               <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-orange-300">

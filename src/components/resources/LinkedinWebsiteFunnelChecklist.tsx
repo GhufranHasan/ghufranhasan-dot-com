@@ -1,6 +1,7 @@
 'use client'
 
-import { useMemo, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
+import { trackSiteEvent } from '@/lib/siteEventClient'
 import { CheckCircle2, Circle, Printer, RotateCcw } from 'lucide-react'
 import { linkedinWebsiteFunnelChecklist } from '@/data/linkedinWebsiteFunnelChecklist'
 
@@ -42,6 +43,15 @@ const getScoreValue = (status: Status | undefined) =>
 
 export default function LinkedinWebsiteFunnelChecklist() {
   const [answers, setAnswers] = useState<Record<number, Status>>({})
+  const completionTracked = useRef(false)
+  const answerQuestion = (index: number, status: Status) => {
+    const next = { ...answers, [index]: status }
+    setAnswers(next)
+    if (Object.keys(next).length === linkedinWebsiteFunnelChecklist.length && !completionTracked.current) {
+      completionTracked.current = true
+      trackSiteEvent({ eventType: 'system', eventName: 'checklist_completed', resourceSlug: 'linkedin-website-funnel-checklist' })
+    }
+  }
 
   const score = useMemo(
     () =>
@@ -53,11 +63,12 @@ export default function LinkedinWebsiteFunnelChecklist() {
   )
 
   const answeredCount = Object.keys(answers).length
+  const isComplete = answeredCount === linkedinWebsiteFunnelChecklist.length
   const interpretation =
     scoreCopy.find((item) => score >= item.min && score <= item.max) ??
     scoreCopy[0]
 
-  const resetChecklist = () => setAnswers({})
+  const resetChecklist = () => { setAnswers({}); completionTracked.current = false }
   const printChecklist = () => window.print()
 
   return (
@@ -74,6 +85,7 @@ export default function LinkedinWebsiteFunnelChecklist() {
             Find where your LinkedIn profile, website, and CTA may be losing
             warm visitors before they take a qualified next step.
           </p>
+          <p className="mt-3 text-sm text-orange-300">Ghufran Hasan / ghufranhasan.com</p>
         </div>
 
         <div className="grid gap-8 lg:grid-cols-[1fr_340px] lg:items-start">
@@ -148,12 +160,7 @@ export default function LinkedinWebsiteFunnelChecklist() {
                                 key={option.value}
                                 type="button"
                                 aria-pressed={isSelected}
-                                onClick={() =>
-                                  setAnswers((current) => ({
-                                    ...current,
-                                    [index]: option.value,
-                                  }))
-                                }
+                                onClick={() => answerQuestion(index, option.value)}
                                 className={`inline-flex items-center justify-center gap-2 rounded-lg border px-4 py-3 text-sm font-semibold transition-all ${
                                   isSelected
                                     ? 'border-orange-500 bg-orange-500 text-white shadow-glow-hover'
@@ -176,26 +183,27 @@ export default function LinkedinWebsiteFunnelChecklist() {
 
           <aside className="sticky top-24 rounded-2xl border border-orange-500/25 bg-purple-950/80 p-6 shadow-glow backdrop-blur-md print:static">
             <p className="text-xs font-semibold uppercase tracking-wider text-orange-300">
-              Live score
+              {isComplete ? 'Your score' : 'Checklist progress'}
             </p>
-            <div className="mt-4 flex items-end gap-2">
+            {isComplete && <div className="mt-4 flex items-end gap-2">
               <span className="text-6xl font-bold text-white">
                 {score}
               </span>
               <span className="pb-2 text-lg font-semibold text-white/55">
                 / 20
               </span>
-            </div>
+            </div>}
             <p className="mt-2 text-sm text-white/55">
               {answeredCount} of {linkedinWebsiteFunnelChecklist.length} checked
             </p>
 
-            <div className="mt-6 rounded-xl border border-orange-500/20 bg-orange-500/10 p-4">
+            <progress className="mt-4 h-2 w-full accent-orange-500" value={answeredCount} max={linkedinWebsiteFunnelChecklist.length} aria-label="Checklist completion" />
+            <div aria-live="polite" aria-atomic="true" className="mt-6 rounded-xl border border-orange-500/20 bg-orange-500/10 p-4">
               <p className="font-bold text-white">
-                {interpretation.label}
+                {isComplete ? interpretation.label : 'Answer all 10 questions to see your score.'}
               </p>
               <p className="mt-2 text-sm leading-relaxed text-white/66">
-                {interpretation.text}
+                {isComplete ? interpretation.text : 'Your progress is saved in this page while it is open. An incomplete checklist is not a negative assessment.'}
               </p>
             </div>
 
