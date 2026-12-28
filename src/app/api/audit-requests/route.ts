@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import {
   averageClientValues,
+  budgetsForIntent,
   businessTypes,
   currentLeadSources,
   desiredOutcomes,
@@ -12,6 +13,8 @@ import {
   trafficSnapshots,
 } from '@/data/auditOptions'
 import { createAuditRequest } from '@/lib/supabase/auditRequests'
+import { enquiryOptions } from '@/data/enquiries'
+import { buildLeadContext } from '@/lib/lead-scoring'
 import {
   getClientIp,
   readJsonObject,
@@ -40,10 +43,12 @@ const validMainProblems = new Set<string>(mainProblems)
 const validDesiredOutcomes = new Set<string>(desiredOutcomes)
 const validTimelines = new Set<string>(improvementTimelines)
 const validImplementationBudgets = new Set<string>(implementationBudgets)
-const validEngagementIntents = new Set<string>(engagementIntents)
+const validEngagementIntents = new Set<string>([
+  ...engagementIntents,
+  ...enquiryOptions.map((option) => option.label),
+])
 
-const isValidEmail = (email: string) =>
-  /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
+const isValidEmail = (email: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
 
 const isRateLimited = (key: string) => {
   const now = Date.now()
@@ -62,8 +67,7 @@ const isRateLimited = (key: string) => {
 const cleanText = (value: unknown, maxLength: number) =>
   typeof value === 'string' ? value.trim().slice(0, maxLength) : ''
 
-const cleanEnvValue = (value: string | undefined) =>
-  value?.trim().replace(/^['"]|['"]$/g, '') || ''
+const cleanEnvValue = (value: string | undefined) => value?.trim().replace(/^['"]|['"]$/g, '') || ''
 
 const parseHttpUrl = (value: string) => {
   try {
@@ -87,12 +91,7 @@ const escapeHtml = (value: string) =>
       })[character] ?? character
   )
 
-async function sendEmail(payload: {
-  from: string
-  to: string
-  subject: string
-  html: string
-}) {
+async function sendEmail(payload: { from: string; to: string; subject: string; html: string }) {
   const apiKey = cleanEnvValue(process.env.RESEND_API_KEY)
   if (!apiKey) return false
 
@@ -145,13 +144,13 @@ export async function POST(request: NextRequest) {
     }
 
     if (!hasJsonContentType(request) || isPayloadTooLarge(request, 16_384)) {
-      return NextResponse.json({ error: 'Invalid Funnel Review request.' }, { status: 400 })
+      return NextResponse.json({ error: 'Invalid enquiry request.' }, { status: 400 })
     }
 
     const ip = getClientIp(request)
     if (isRateLimited(ip)) {
       return NextResponse.json(
-        { error: 'Too many Funnel Review applications. Please wait a minute and try again.' },
+        { error: 'Too many applications. Please wait a minute and try again.' },
         { status: 429 }
       )
     }
@@ -161,11 +160,11 @@ export async function POST(request: NextRequest) {
     try {
       const parsedBody = await readJsonObject(request, 16_384)
       if (!parsedBody) {
-        return NextResponse.json({ error: 'Invalid Funnel Review request.' }, { status: 400 })
+        return NextResponse.json({ error: 'Invalid enquiry request.' }, { status: 400 })
       }
       body = parsedBody
     } catch {
-      return NextResponse.json({ error: 'Invalid Funnel Review request.' }, { status: 400 })
+      return NextResponse.json({ error: 'Invalid enquiry request.' }, { status: 400 })
     }
 
     const honeypot = cleanText(body.company, 200)
@@ -177,7 +176,7 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    const name = cleanText(body.name, 100)
+    const name = cleanText(body.name, 100).replace(/\s+/g, ' ')
     const email = cleanText(body.email, 254).toLowerCase()
     const linkedinUrl = cleanText(body.linkedinUrl, 500)
     const websiteUrl = cleanText(body.websiteUrl, 500)
@@ -198,7 +197,6 @@ export async function POST(request: NextRequest) {
       !name ||
       !isValidEmail(email) ||
       !linkedinUrl ||
-      !websiteUrl ||
       !agencyService ||
       !validBusinessTypes.has(businessType) ||
       !validAverageClientValues.has(averageClientValue) ||
@@ -213,7 +211,7 @@ export async function POST(request: NextRequest) {
       !whatTried
     ) {
       return NextResponse.json(
-        { error: 'Please complete every field with valid information.' },
+        { error: 'Please complete the required fields with valid information.' },
         { status: 400 }
       )
     }
@@ -225,10 +223,7 @@ export async function POST(request: NextRequest) {
     if (
       !parsedLinkedinUrl ||
       !linkedinHostname ||
-      !(
-        linkedinHostname === 'linkedin.com' ||
-        linkedinHostname.endsWith('.linkedin.com')
-      )
+      !(linkedinHostname === 'linkedin.com' || linkedinHostname.endsWith('.linkedin.com'))
     ) {
       return NextResponse.json(
         { error: 'Please provide a valid LinkedIn profile URL.' },
@@ -236,9 +231,20 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    if (!parsedWebsiteUrl) {
+    if (websiteUrl && !parsedWebsiteUrl) {
       return NextResponse.json(
         { error: 'Please provide a valid website URL, including https://.' },
+        { status: 400 }
+      )
+    }
+
+    const explicitOffer = enquiryOptions.find((option) => option.label === engagementIntent)
+    if (explicitOffer && !budgetsForIntent(explicitOffer.value).includes(implementationBudget)) {
+      return NextResponse.json(
+        {
+          error:
+            'Choose a budget matching the selected paid service, or switch to the Free Funnel Review.',
+        },
         { status: 400 }
       )
     }
@@ -247,7 +253,7 @@ export async function POST(request: NextRequest) {
       name,
       email,
       linkedinUrl: parsedLinkedinUrl.toString(),
-      websiteUrl: parsedWebsiteUrl.toString(),
+      websiteUrl: parsedWebsiteUrl?.toString() ?? '',
       agencyService,
       businessType,
       averageClientValue,
@@ -262,6 +268,9 @@ export async function POST(request: NextRequest) {
       whatTried,
     })
 
+    const requestedOffer =
+      enquiryOptions.find((option) => option.label === engagementIntent) ?? enquiryOptions[0]
+    const leadContext = buildLeadContext(body.signals, request.headers)
     const fromEmail = cleanEnvValue(process.env.RESEND_FROM_EMAIL)
     let emailsSent = false
 
@@ -269,7 +278,10 @@ export async function POST(request: NextRequest) {
       const safeName = escapeHtml(name)
       const safeEmail = escapeHtml(email)
       const safeLinkedinUrl = escapeHtml(parsedLinkedinUrl.toString())
-      const safeWebsiteUrl = escapeHtml(parsedWebsiteUrl.toString())
+      const safeWebsiteUrl = parsedWebsiteUrl ? escapeHtml(parsedWebsiteUrl.toString()) : ''
+      const websiteHtml = safeWebsiteUrl
+        ? `<a href="${safeWebsiteUrl}">${safeWebsiteUrl}</a>`
+        : 'Not provided (profile-only request)'
       const safeAgencyService = escapeHtml(agencyService)
       const safeBusinessType = escapeHtml(businessType)
       const safeAverageClientValue = escapeHtml(averageClientValue)
@@ -289,14 +301,14 @@ export async function POST(request: NextRequest) {
         sendEmail({
           from: fromEmail,
           to: notificationEmail,
-          subject: `New Funnel Review application from ${name}`,
+          subject: `New ${requestedOffer.label} request from ${name}`,
           html: `
-            <h1>New LinkedIn-to-Website Funnel Review Application</h1>
+            <h1>New ${requestedOffer.label} request</h1>
             <p><strong>Name:</strong> ${safeName}</p>
             <p><strong>Email:</strong> <a href="mailto:${safeEmail}">${safeEmail}</a></p>
             <p><strong>LinkedIn:</strong> <a href="${safeLinkedinUrl}">${safeLinkedinUrl}</a></p>
-            <p><strong>Website:</strong> <a href="${safeWebsiteUrl}">${safeWebsiteUrl}</a></p>
-            <p><strong>Agency service:</strong> ${safeAgencyService}</p>
+            <p><strong>Website:</strong> ${websiteHtml}</p>
+            <p><strong>Core service:</strong> ${safeAgencyService}</p>
             <p><strong>Business type:</strong> ${safeBusinessType}</p>
             <p><strong>Average client value:</strong> ${safeAverageClientValue}</p>
             <p><strong>Current lead source:</strong> ${safeCurrentLeadSource}</p>
@@ -309,18 +321,19 @@ export async function POST(request: NextRequest) {
             <p><strong>Intent:</strong> ${safeEngagementIntent}</p>
             <p><strong>Already tried:</strong> ${safeWhatTried}</p>
             <p><strong>Request ID:</strong> ${escapeHtml(savedRequest.id)}</p>
+            ${leadContext ? `<h2>Optional consented browser context</h2><p>Self-reported interest only; not verified lead qualification.</p><pre>${escapeHtml(JSON.stringify(leadContext, null, 2))}</pre>` : ''}
           `,
         }),
         sendEmail({
           from: fromEmail,
           to: email,
-          subject: 'Your Funnel Review application has been received',
+          subject: `Your ${requestedOffer.label} request has been received`,
           html: `
-            <h1>Your Funnel Review application is in, ${safeName}.</h1>
-            <p>Thank you for sharing your LinkedIn profile and website.</p>
-            <p>I will review your profile, website, and CTA flow, then identify the most important clarity and conversion fixes.</p>
+            <h1>Your ${requestedOffer.label} request is in, ${safeName}.</h1>
+            <p>Thank you for sharing your LinkedIn profile and business context.</p>
+            <p>${requestedOffer.value === 'review' ? 'I will review the context you supplied and recommend a practical next step.' : 'I will confirm scope, availability and payment arrangements with you before paid work begins.'}</p>
             <p>No generic advice. No pressure. Just clear conversion feedback.</p>
-            <p><a href="https://calendly.com/ghufranhasan/1-1-consultation-call">Book a free clarity call</a> if you would like to discuss the audit live.</p>
+            <p><a href="https://calendly.com/ghufranhasan/1-1-consultation-call">Book an optional free clarity call</a> if you would like to discuss your request.</p>
             <p>Ghufran Hasan<br><a href="https://ghufranhasan.com">ghufranhasan.com</a></p>
           `,
         }),
@@ -333,7 +346,7 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json(
       {
-        message: 'Your Funnel Review application has been received.',
+        message: `Your ${requestedOffer.label} request has been received.`,
         id: savedRequest.id,
         emailsSent,
       },
@@ -344,9 +357,10 @@ export async function POST(request: NextRequest) {
     const isDevelopment = process.env.NODE_ENV !== 'production'
     return NextResponse.json(
       {
-        error: isDevelopment && error instanceof Error
-          ? error.message
-          : 'The Funnel Review application could not be saved right now. Please try again in a moment.',
+        error:
+          isDevelopment && error instanceof Error
+            ? error.message
+            : 'Your request could not be saved right now. Please try again in a moment.',
       },
       { status: 500 }
     )
