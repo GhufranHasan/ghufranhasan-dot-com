@@ -1,13 +1,11 @@
 'use client'
 
+import { currentConsent } from '@/lib/consent'
+import { ACTIVITY_EVENT, emptySignal, readSignal, saveSignal } from '@/lib/activity-tracker'
+import { eventCategories, sanitizeTrackingEvent, type TrackingName } from '@/lib/tracking-events'
+
 export type SiteEventPayload = {
-  eventType:
-    | 'page_view'
-    | 'section_view'
-    | 'cta_click'
-    | 'download'
-    | 'form_submission'
-    | 'system'
+  eventType: 'page_view' | 'section_view' | 'cta_click' | 'download' | 'form_submission' | 'system'
   eventName: string
   path?: string
   sectionId?: string
@@ -15,67 +13,69 @@ export type SiteEventPayload = {
   metadata?: Record<string, string | number | boolean | null | undefined>
 }
 
-const visitorKey = 'gh_site_visitor_id'
-const sessionKey = 'gh_site_session_id'
-
-function createId(prefix: string) {
-  if (typeof crypto !== 'undefined' && 'randomUUID' in crypto) {
-    return `${prefix}_${crypto.randomUUID()}`
-  }
-
-  return `${prefix}_${Date.now()}_${Math.random().toString(16).slice(2)}`
-}
-
-function getStorageId(storage: Storage, key: string, prefix: string) {
-  const existing = storage.getItem(key)
-  if (existing) return existing
-
-  const created = createId(prefix)
-  storage.setItem(key, created)
-  return created
-}
-
-function getVisitorId() {
-  try {
-    return getStorageId(window.localStorage, visitorKey, 'visitor')
-  } catch {
-    return ''
-  }
-}
-
-function getSessionId() {
-  try {
-    return getStorageId(window.sessionStorage, sessionKey, 'session')
-  } catch {
-    return ''
-  }
-}
-
 export function trackSiteEvent(payload: SiteEventPayload) {
-  if (typeof window === 'undefined') return
-  if (window.location.pathname.startsWith('/dashboard')) return
-
-  const eventPayload = {
+  if (
+    typeof window === 'undefined' ||
+    !currentConsent()?.analytics ||
+    window.location.pathname.startsWith('/dashboard')
+  )
+    return
+  const legacyNames: Record<string, TrackingName> = {
+    page_view: 'page_view',
+    section_view: 'section_view',
+    cta_click: 'cta_click',
+    download: 'download',
+    form_submission: 'generate_lead',
+  }
+  const eventName = Object.hasOwn(eventCategories, payload.eventName)
+    ? (payload.eventName as TrackingName)
+    : legacyNames[payload.eventType]
+  if (!eventName) return
+  let profile = readSignal()
+  if (!profile && typeof crypto.randomUUID === 'function') {
+    profile = emptySignal(`visitor_${crypto.randomUUID()}`)
+    saveSignal(profile)
+  }
+  let sessionId = ''
+  try {
+    sessionId = sessionStorage.getItem('gh_site_session_id') || `session_${crypto.randomUUID()}`
+    sessionStorage.setItem('gh_site_session_id', sessionId)
+  } catch {
+    /* Storage is optional. */
+  }
+  const rawHref = payload.metadata?.href
+  let intent = payload.metadata?.intent
+  if (!intent && typeof rawHref === 'string' && rawHref.startsWith('/free-audit')) {
+    const value = new URL(rawHref, location.origin).searchParams.get('intent')
+    intent = value && ['review', 'audit', 'sprint', 'dev'].includes(value) ? value : 'review'
+  }
+  const safe = sanitizeTrackingEvent({
     ...payload,
-    path: payload.path || `${window.location.pathname}${window.location.search}`,
-    visitorId: getVisitorId(),
-    sessionId: getSessionId(),
-    referrer: document.referrer || '',
-  }
-
-  const body = JSON.stringify(eventPayload)
-
-  if ('sendBeacon' in navigator) {
-    const blob = new Blob([body], { type: 'application/json' })
-    if (navigator.sendBeacon('/api/site-events', blob)) return
-  }
-
+    metadata: { ...payload.metadata, intent },
+    eventName,
+    path: payload.path || window.location.pathname,
+    visitorId: profile?.visitorId,
+    sessionId,
+  })
+  if (!safe) return
+  window.dispatchEvent(
+    new CustomEvent(ACTIVITY_EVENT, {
+      detail: {
+        eventName,
+        href: payload.metadata?.href || '',
+      },
+    })
+  )
+  window.dispatchEvent(new CustomEvent('gh:analytics-event', { detail: safe }))
+  const attribution = currentConsent()?.marketing ? profile?.attribution : undefined
   void fetch('/api/site-events', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body,
+    body: JSON.stringify({ ...safe, ...(attribution ? { attribution } : {}) }),
     keepalive: true,
+    referrerPolicy: 'no-referrer',
+    credentials: 'same-origin',
   }).catch(() => {
-    // Analytics must not interrupt navigation or form interactions.
+    // Analytics never interrupts an enquiry or navigation. No retry queue is retained.
   })
 }

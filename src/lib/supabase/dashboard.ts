@@ -9,6 +9,7 @@ import type { NewsletterSubscriberRecord } from '@/lib/supabase/newsletterSubscr
 import type { SiteEventRecord, SiteEventType } from '@/lib/supabase/siteEvents'
 
 import { supabaseAdminRequest } from '@/lib/supabase/admin'
+import { getSocialSettingsState } from '@/lib/supabase/socialSettings'
 
 import {
 
@@ -596,13 +597,14 @@ export async function getDashboardData(
     `select=id,email,name,source,resource_slug,status,created_at,updated_at&created_at=gte.${since.toISOString()}&order=created_at.desc&limit=200`
   const eventsQuery = `select=id,event_type,event_name,path,section_id,resource_slug,visitor_id,session_id,referrer,user_agent,metadata,created_at&created_at=gte.${since.toISOString()}&order=created_at.desc&limit=1500`
 
-  const [initialAuditResult, subscribersResult, eventsResult] = await Promise.all([
+  const [initialAuditResult, subscribersResult, eventsResult, socialSettingsState] = await Promise.all([
     safeSupabaseQuery<AuditRequestRecord>('audit_requests', auditQueryFull),
     safeSupabaseQuery<NewsletterSubscriberRecord>(
       'newsletter_subscribers',
       subscribersQuery
     ),
     safeSupabaseQuery<SiteEventRecord>('site_events', eventsQuery),
+    getSocialSettingsState(),
   ])
 
   let auditResult = initialAuditResult
@@ -806,6 +808,11 @@ export async function getDashboardData(
       makeDatabaseStatus('Newsletter subscribers table', subscribersResult),
 
       makeDatabaseStatus('Site events table', eventsResult),
+      {
+        label: 'Website social settings',
+        status: socialSettingsState.available ? 'connected' : 'needs_setup',
+        message: socialSettingsState.available ? 'Saved social visibility preferences are readable.' : 'Settings storage is unavailable. Check the connection and apply migration 20261226000000_add_site_social_settings.sql.',
+      },
 
     ],
 

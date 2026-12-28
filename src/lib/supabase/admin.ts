@@ -5,6 +5,7 @@ type SupabaseAdminRequestOptions = {
   body?: unknown
   query?: string
   prefer?: string
+  cache?: { revalidate: number; tags: string[] }
 }
 
 function normalizeEnvValue(value: string) {
@@ -50,6 +51,9 @@ export async function supabaseAdminRequest<T>(
   table: string,
   options: SupabaseAdminRequestOptions = {}
 ): Promise<T> {
+  if (options.cache && options.method && options.method !== 'GET') {
+    throw new Error('Only read requests can use the Supabase response cache')
+  }
   const { requestUrl, serviceRoleKey } = getSupabaseRestUrl(table, options.query)
 
   let response: Response
@@ -64,7 +68,8 @@ export async function supabaseAdminRequest<T>(
         ...(options.prefer ? { Prefer: options.prefer } : {}),
       },
       body: options.body === undefined ? undefined : JSON.stringify(options.body),
-      cache: 'no-store',
+      cache: options.cache ? 'force-cache' : 'no-store',
+      ...(options.cache ? { next: options.cache } : {}),
       signal: AbortSignal.timeout(10_000),
     })
   } catch (error) {
