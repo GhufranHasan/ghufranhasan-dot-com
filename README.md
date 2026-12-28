@@ -1,6 +1,6 @@
 # Ghufran Hasan Personal Brand Website
 
-Last updated: October 28, 2026
+Last updated: December 27, 2026
 
 This is the production website for Ghufran Hasan. The site positions Ghufran as a LinkedIn-to-website conversion specialist for LinkedIn-active service businesses, with founder-led B2B agencies as the primary niche and consultants, coaches, and fractional leaders as adjacent fit.
 
@@ -35,8 +35,8 @@ Current pricing model:
 
 ## Tech Stack
 
-- Next.js 16 App Router
-- React 19
+- Next.js 16.5.3 App Router
+- React 19.2.4
 - TypeScript
 - Tailwind CSS 4
 - Framer Motion
@@ -47,6 +47,11 @@ Current pricing model:
 - First-party Supabase event tracking for the private dashboard
 
 Before editing Next.js code, read the local guidance in `AGENTS.md` and the relevant docs under `node_modules/next/dist/docs/` because this project uses a newer Next.js version with breaking changes.
+
+Next.js and `eslint-config-next` are pinned to matching versions. The December
+2026 upgrade also refreshes compatible transitive security patches in
+`package-lock.json`. Use `npm ci` to reproduce the locked dependency tree; retain
+Node.js 20.9 or newer (the local runtime is Node.js 22).
 
 ## Main Routes
 
@@ -167,11 +172,16 @@ DASHBOARD_SESSION_SECRET=
 DASHBOARD_2FA_EMAIL=
 ```
 
-Recommended for audit request emails:
+Required for dashboard verification codes and audit request emails:
 
 ```bash
 RESEND_API_KEY=
 RESEND_FROM_EMAIL=
+```
+
+Optional audit notification recipient override:
+
+```bash
 AUDIT_NOTIFICATION_EMAIL=
 ```
 
@@ -322,18 +332,61 @@ The public `/dashboard` URL can display a login screen, but the server checks th
 owner session before returning dashboard records or permitting any admin mutation.
 Knowing the URL does not grant access. This is not a guarantee against every attack.
 
-Activation steps:
+### One-Time Dashboard Setup
 
 1. Run `supabase/migrations/20261027000000_harden_dashboard_auth.sql` in the
    Supabase SQL Editor. It creates three isolated auth tables and service-only
    functions without changing application, subscriber, or analytics records.
-2. Set `DASHBOARD_2FA_EMAIL` to your owner inbox. The local owner inbox is configured;
-   add the same variable separately to the Vercel environment.
+2. Confirm `NEXT_PUBLIC_SUPABASE_URL` and the server-only
+   `SUPABASE_SERVICE_ROLE_KEY` point to that same Supabase project. Set
+   `DASHBOARD_2FA_EMAIL` to your private owner inbox; Gmail is supported as a
+   recipient. Keep this address in environment configuration, not public code.
 3. Replace `DASHBOARD_PASSWORD` with a unique password of at least 16 characters.
    Keep a separate randomly generated `DASHBOARD_SESSION_SECRET` of at least 32 characters.
-4. Verify `RESEND_FROM_EMAIL`'s sending domain in Resend. Codes cannot be delivered
-   from an unverified sender; failures never unlock the dashboard.
-5. Restart development or redeploy Vercel, then test the complete password/code/login/logout flow.
+4. Set `RESEND_API_KEY` and `RESEND_FROM_EMAIL`, using a sender such as
+   `Ghufran Hasan <ghufran@ghufranhasan.com>`. Verify the sender's domain in
+   Resend; a Gmail recipient does not make Gmail a valid sending domain.
+5. Store these variables in `.env.local` for local development. For the live site,
+   configure them separately in the Vercel environment used by that deployment.
+   Restart the local server or redeploy after configuration changes.
+
+The dashboard security migration only needs to be applied once per Supabase
+project. Do not recreate tables or reset records to sign in.
+
+### Open the Admin Dashboard
+
+1. Open `http://localhost:3000/dashboard` while the local server is running, or
+   `https://ghufranhasan.com/dashboard` for the deployed site.
+2. Enter the private password configured as `DASHBOARD_PASSWORD`. This is not your
+   Supabase, Gmail, or Vercel password. Never share it in chat or commit it to Git.
+3. Select **Send verification code**. The server sends a six-digit code only to
+   the inbox configured by `DASHBOARD_2FA_EMAIL`.
+4. Check that inbox, including Spam/Junk, and enter the code in the same browser
+   and on the same hostname where you started signing in. Codes expire after five
+   minutes and can only be used once.
+5. Select **Verify and open dashboard**. Both the correct password and a valid
+   code are required before records or admin controls are returned.
+6. Select **Lock dashboard** to sign out when finished. Expired sessions require the same two-step
+   sign-in again.
+
+If a code expires, select **Start again** and request a fresh one. Do not repeatedly
+request codes: login is rate-limited, including requests that successfully send a code.
+
+### Dashboard Sign-In Troubleshooting
+
+- **Dashboard Setup Needed** locally, or **Secure sign-in is unavailable** in
+  production: check all required variables above, then restart or redeploy.
+- **A verification code could not be delivered**: check the server log and Resend
+  delivery logs for the specific failure. Confirm the sender is verified, the API
+  key has permission to send, and the Supabase security migration and service-role
+  privileges are in place. Do not disable email verification to bypass this error.
+- **Code incorrect or expired**: start again and use the newest code without
+  switching between localhost, a Vercel preview hostname, and the custom domain.
+- **Too many attempts**: stop retrying and allow the 15-minute rate-limit window
+  to expire. The API returns a `Retry-After` header; limits are persistent in Supabase.
+
+No dashboard access check should automatically send an email or use real owner
+credentials without the owner's explicit approval.
 
 Security policy:
 
@@ -381,6 +434,80 @@ they do not send owner codes or modify the live database.
   Supabase write and does not silently accept a lead into temporary server files.
 - Supabase and transactional-email network requests have bounded timeouts.
 - Keep `data/*.json` private; never commit populated development lead files.
+
+## Dashboard Workspace and Social Settings
+
+The dashboard now has focused sidebar views instead of one long scrolling page:
+Overview, Analytics, Leads, Subscribers, Events, Database, and Settings. Links use
+`/dashboard?view=settings&period=30` and retain the selected reporting period.
+The compact layout is inspired by the grouped administration navigation in
+[WordPress](https://wordpress.org/documentation/article/administration-screens/)
+and [Shopify](https://changelog.shopify.com/posts/see-the-shopify-admin-s-new-look),
+while retaining the existing navy, magenta, orange, and typography.
+
+To manage public social icons:
+
+1. Apply `supabase/migrations/20261226000000_add_site_social_settings.sql` once in
+   the existing Supabase project. It creates a singleton preferences row without
+   changing any lead, subscriber, event, or authentication records. Existing links
+   start enabled; rerunning the migration does not reset saved choices.
+2. Sign in at `/dashboard`, select **Settings**, and adjust the switches under
+   **Social links**. The master switch hides the complete footer row without
+   resetting individual choices. The All Links switch controls the additional
+   destinations menu; an empty menu is hidden automatically.
+3. Inspect the draft footer preview, then select **Save changes**. Changes are not
+   published just by toggling. **Discard changes** restores the last saved values.
+   Navigation and browser-exit warnings protect unsaved changes.
+4. Refresh an already-open public page to see the published visibility. The live
+   domain needs this code deployed before it can use these stored preferences.
+
+The scope is the footer icon row and All Links modal. Contact-page actions,
+contextual LinkedIn icons, and identity structured data are not removed. No
+GitHub link is introduced. The existing profile URLs are centralized in
+`src/data/socialLinks.ts`; this setting does not edit URLs or provision accounts.
+
+Persistence uses `site_social_settings` with RLS and no anonymous or ordinary-user
+grants. Only the server role has SELECT/UPDATE privileges. The private
+`/api/dashboard/settings/social` GET/PATCH handlers require the existing owner
+session. Saves additionally validate origin, JSON size, the complete boolean
+allowlist, and the expected record version. Concurrent edits return 409 rather
+than silently overwriting another tab. Database errors preserve the local draft.
+No extra credential or environment variable is required.
+
+Public rendering uses an explicitly tagged, five-minute Next.js fetch cache;
+successful saves expire that tag and the root layout. There is no public settings
+API or additional browser fetch. Admin and authentication requests remain
+uncached. Disabled links are omitted from server HTML, not merely hidden by CSS.
+Before the migration, the existing links remain enabled. Other cold-cache database
+failures hide the social row without breaking the public page. Failed publication
+is reported separately from a successful database save.
+
+The existing status updates, delete confirmations, and date ranges remain. Leads,
+subscribers, and events have search and 25-record pagination; leads/subscribers
+also have status filtering. Application details expand on demand. Existing backend
+snapshot limits (200 applications/subscribers and 1,500 events per period) are
+explicitly flagged when reached; these are not claims of full-site lifetime totals.
+The shared workspace retains the inactivity and absolute-session locking behavior
+across its views. No demo records or invented metrics are seeded.
+
+`npm test` includes isolated PostgreSQL settings constraints, permissions,
+idempotency, concurrent saves, API authorization, validation, publication, and
+public-markup checks, alongside the existing auth/security regressions. Tests do
+not send owner verification codes or change live preferences or customer records.
+
+For interactive UI-only checks, run:
+
+```bash
+node node_modules/@playwright/test/cli.js test --config playwright.dashboard.config.ts
+```
+
+This starts a separate, loopback-only test app from `tests/fixtures/dashboard-ui`
+using the real components and empty records. Test saves are intercepted in the
+browser; the fixture has no dashboard API handlers, owner credentials, or live
+database connection. It is not a route in the deployed application. The suite
+checks switches, drafts, save/error states, navigation, mobile layouts, and
+accessibility without changing the owner's preferences. Dashboard timestamps use
+UTC so server and browser rendering remain consistent across time zones.
 
 ## Illustrated Resource Library
 
@@ -477,7 +604,72 @@ addition to existing server/security regressions. The focused browser suite is
 loading, working anchors, compact footer, responsive headers, and accessibility.
 Use `--reporter=list` for a quick local check without generating an HTML report.
 
+## Skool Community Integration
+
+Skool's original full-colour wordmark appears in the community heading and the
+hero support note. `SkoolLogo.tsx` preserves the mark's proportions and colours on
+a light backing; adjacent text supplies its accessible name. The SVG is local,
+small, and script-free, with no third-party request, embed, or animation. Source and
+checksum are recorded in `public/images/brands/README.md`; the refresh script is
+`scripts/prepare-skool-logo.mjs`. This identifies the platform without claiming
+an official partnership or changing the website's primary brand.
+
+The homepage keeps its primary headline and review/sample-audit CTAs. Community
+access is a secondary support benefit, not a replacement for the website sprint or
+a mandatory step before an application. The visitor-path diagram shows a separate
+optional website-bridge-to-Skool path.
+
+Reduced-motion visitors get immediate anchor navigation. The mobile menu can
+scroll within short viewports so every link remains reachable.
+
+- `src/data/community.ts` is the single source for `SKOOL_COMMUNITY_URL` and the
+  free, starter-resource, full-community, and optional-bridge descriptions.
+- Replace `SKOOL_COMMUNITY_URL` with the full HTTPS URL for your Skool community
+  once it is ready. Until then, links use `/#skool-community-link`, a real access
+  information anchor with an email enquiry to `ghufran@ghufranhasan.com`.
+- `SkoolCommunity.tsx` is a server-rendered value stack directly after packages on
+  the homepage and pricing page. It adds no embeds, external scripts, new runtime
+  dependencies, or account synchronization.
+- The review remains free, the recorded audit is $300 with 2-3 business-day
+  delivery, and the roughly 10-business-day sprint starts from $1,200 once inputs
+  are ready. Skool bridge pages
+  and LinkedIn-to-Skool onboarding flows are optional scoped add-ons.
+- `communityFaqs` is reused by the eight-item homepage FAQ and the full FAQ page;
+  their existing JSON-LD automatically stays aligned with the displayed answers.
+  Accordion answers use native visibility states, named regions, and heading-wrapped
+  buttons, so opening an answer does not depend on an animation finishing.
+- Existing analytics automatically observes the new section and link clicks. No
+  changes were made to the intake, database, dashboard authentication, or emails.
+
+Before inviting members, set up the actual Skool community, resources, and package
+access permissions. Website copy does not provision memberships or enforce Skool
+access levels. Agree post-launch support scope and response expectations before
+kickoff; community feedback does not imply unlimited implementation work.
+
+After a production build, run `npm run test:e2e -- tests/e2e/skool-community.spec.ts`
+for navigation, working fallback links, package consistency, FAQ/schema parity,
+mobile/tablet layouts, keyboard access, and accessibility checks. QA analytics are
+intercepted; these checks do not send emails or create records.
+
 ## Important Files
+
+The dated [website comparison update](docs/website-comparison-2026-12-27.md) adds
+public SEO, security-header and cookie evidence plus Armish Modest as an ecommerce
+reference. Historical conversion scores are not mixed with technical coverage or
+treated as independently verified results.
+
+Consent choices, activity scoring, adaptive recommendations, privacy limitations
+and verification are documented in [Consent and Conversion Tracking](docs/consent-and-conversion-tracking.md).
+Public analytics now require explicit analytics permission; marketing attribution
+requires both analytics and marketing permission. The footer's Cookie settings
+control supports withdrawal. No new database migration or secret is needed.
+
+The 27 December 2026 version-sixteen SEO implementation, route changes, enquiry
+intent handling, verification results and outstanding owner actions are documented
+in [the SEO implementation report](docs/seo-implementation-2026-12-27.md). New
+public routes are `/nextjs-developer`, `/linkedin-lead-generation`, `/about` and
+`/privacy`; `/case-studies` redirects to `/work`. Existing guides, community content
+and owner-only dashboard access are retained.
 
 - `src/app/page.tsx` - homepage composition and homepage structured data.
 - `src/components/sections/Hero.tsx` - homepage hero and primary CTA.

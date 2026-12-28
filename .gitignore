@@ -14,6 +14,9 @@
 /coverage
 /playwright-report/
 /test-results/
+/tests/fixtures/dashboard-ui/.next/
+/tests/fixtures/dashboard-ui/public/
+/tests/fixtures/dashboard-ui/AGENTS.md
 /data/*.json
 /data/*.tmp.*
 

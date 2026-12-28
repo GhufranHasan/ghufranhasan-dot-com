@@ -10,13 +10,13 @@
     "lint:fix": "eslint --fix",
     "test:e2e": "playwright test",
     "test:e2e:report": "playwright show-report",
-    "test": "node --test tests/server-regressions.test.mjs tests/dashboard-security.test.mjs"
+    "test": "node --test tests/server-regressions.test.mjs tests/dashboard-security.test.mjs tests/social-settings.test.mjs tests/seo-audit.test.mjs tests/consent-tracking.test.mjs tests/comparison-study.test.mjs"
   },
   "dependencies": {
     "clsx": "^2.1.1",
     "framer-motion": "^12.38.0",
     "lucide-react": "^0.577.0",
-    "next": "16.4.3",
+    "next": "16.5.3",
     "react": "19.2.4",
     "react-dom": "19.2.4",
     "tailwind-merge": "^3.5.0",
@@ -32,7 +32,7 @@
     "@types/react-dom": "^19",
     "@types/three": "^0.186.0",
     "eslint": "^9",
-    "eslint-config-next": "16.4.3",
+    "eslint-config-next": "16.5.3",
     "tailwindcss": "^4",
     "typescript": "^5"
   }

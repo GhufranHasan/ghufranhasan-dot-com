@@ -48,8 +48,17 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [{
       source: '/:path*',
+      has: [{ type: 'host', value: 'ghufranhasan-dot-com\\.vercel\\.app' }],
+      destination: 'https://ghufranhasan.com/:path*',
+      permanent: true,
+    }, {
+      source: '/:path*',
       has: [{ type: 'host', value: 'www\\.ghufranhasan\\.com' }],
       destination: 'https://ghufranhasan.com/:path*',
+      permanent: true,
+    }, {
+      source: '/case-studies',
+      destination: '/work',
       permanent: true,
     }]
   },
