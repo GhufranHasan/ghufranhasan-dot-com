@@ -4,11 +4,11 @@ import LeadMagnet from '@/components/sections/LeadMagnet'
 import SocialLinks from '@/components/layout/SocialLinks'
 import { getPublicSocialSettings } from '@/lib/supabase/socialSettings'
 import { SKOOL_COMMUNITY_URL } from '@/data/community'
-import { CookieSettingsButton } from '@/components/CookiePreferencesModal'
+import { CookieSettingsButton } from '@/components/CookieBanner'
 
 const services = [
   { label: 'Problem', href: '/#problem' },
-  { label: 'Sample Audit', href: '/#audit-examples' },
+  { label: 'Sample review', href: '/#audit-examples' },
   { label: 'Proof', href: '/proof' },
   { label: 'Services', href: '/services' },
   { label: 'Development', href: '/nextjs-developer' },

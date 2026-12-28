@@ -50,10 +50,10 @@ const banner = (page: Page) => page.getByRole('complementary', { name: 'Cookie c
 const profile = (page: Page) =>
   page.evaluate(() => JSON.parse(localStorage.getItem('gh_visitor_signal') || 'null'))
 async function acceptAnalytics(page: Page) {
-  await banner(page).getByRole('button', { name: 'Customize Preferences' }).click()
-  const modal = page.getByRole('dialog', { name: 'Cookie preferences' })
+  await banner(page).getByRole('button', { name: 'Customize' }).click()
+  const modal = page.getByRole('group', { name: 'Cookie preferences' })
   await modal.getByRole('checkbox', { name: /^Analytics/ }).check()
-  await modal.getByRole('button', { name: 'Save Preferences' }).click()
+  await modal.getByRole('button', { name: 'Save choices' }).click()
   await expect(banner(page)).toHaveCount(0)
   await expect.poll(() => profile(page)).not.toBeNull()
 }
@@ -61,7 +61,7 @@ async function settings(page: Page) {
   const dismiss = page.getByRole('button', { name: 'Dismiss suggested next step' })
   if (await dismiss.count()) await dismiss.click()
   await page.getByRole('button', { name: 'Cookie settings', exact: true }).click()
-  return page.getByRole('dialog', { name: 'Cookie preferences' })
+  return page.getByRole('group', { name: 'Cookie preferences' })
 }
 
 test('before a choice no events, Google requests, profile or tracking identifiers exist', async ({
@@ -95,13 +95,13 @@ test('essential-only persists and enquiry controls work without optional trackin
 }) => {
   const tracked = await intercept(page)
   await page.goto('/free-audit?intent=audit')
-  await banner(page).getByRole('button', { name: 'Essential Only', exact: true }).click()
+  await banner(page).getByRole('button', { name: 'Reject', exact: true }).click()
   await expect(banner(page)).toHaveCount(0)
   await page.getByLabel('Full Name', { exact: true }).fill('Private QA Name')
   await page.getByLabel('Email Address', { exact: true }).fill('private@example.test')
   await page.reload()
   await expect(banner(page)).toHaveCount(0)
-  await expect(page.getByRole('radio', { name: /Conversion Audit/ })).toBeChecked()
+  await expect(page.locator('[data-mode=audit]')).toHaveAttribute('aria-current', 'page')
   expect(tracked.events).toEqual([])
   expect(tracked.google).toEqual([])
   expect(await profile(page)).toBeNull()
@@ -148,7 +148,7 @@ test('analytics-only records capped interest, no attribution or PII, and recomme
     tracked.events.every((event) => !event.path.includes('?') && !event.attribution)
   ).toBeTruthy()
   await page.goto('/free-audit')
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Send a Next.js project brief')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Request a free review')
 })
 
 test('marketing can be revoked independently, then full withdrawal stops requests and clears signals', async ({
@@ -159,15 +159,15 @@ test('marketing can be revoked independently, then full withdrawal stops request
   await page.goto(
     '/pricing?utm_source=linkedin&utm_medium=social&utm_campaign=audit-2026&email=private@example.test'
   )
-  await banner(page).getByRole('button', { name: 'Accept All', exact: true }).click()
+  await banner(page).getByRole('button', { name: 'Accept', exact: true }).click()
   await expect.poll(async () => (await profile(page))?.attribution?.utm_source).toBe('linkedin')
   expect(JSON.stringify(await profile(page))).not.toContain('private@example.test')
   let modal = await settings(page)
   await modal.getByRole('checkbox', { name: /^Marketing/ }).uncheck()
-  await modal.getByRole('button', { name: 'Save Preferences' }).click()
+  await modal.getByRole('button', { name: 'Save choices' }).click()
   await expect.poll(async () => (await profile(page))?.attribution).toBeUndefined()
   modal = await settings(page)
-  await modal.getByRole('button', { name: 'Essential Only', exact: true }).click()
+  await banner(page).getByRole('button', { name: 'Reject', exact: true }).click()
   await expect.poll(() => profile(page)).toBeNull()
   expect(await page.evaluate(() => sessionStorage.getItem('gh_site_session_id'))).toBeNull()
   const eventCount = tracked.events.length
@@ -199,11 +199,11 @@ for (const mode of ['GPC', 'DNT']) {
     )
     await page.goto('/')
     await expect(
-      banner(page).getByRole('button', { name: 'Accept All', exact: true })
+      banner(page).getByRole('button', { name: 'Accept', exact: true })
     ).toBeDisabled()
-    await banner(page).getByRole('button', { name: 'Customize Preferences' }).click()
+    await banner(page).getByRole('button', { name: 'Customize' }).click()
     await expect(page.getByRole('checkbox', { name: /^Analytics/ })).toBeDisabled()
-    await page.getByRole('button', { name: 'Save Preferences' }).click()
+    await page.getByRole('button', { name: 'Save choices' }).click()
     await page.context().addCookies([
       {
         name: 'gh_consent',
@@ -252,11 +252,10 @@ test('completed checklist recommends the paid audit, without storing answers or 
   expect(tracked.events.some((event) => event.eventName === 'qualified_lead')).toBeFalsy()
   expect((await profile(page)).answers).toBeUndefined()
   await page.goto('/free-audit')
-  await expect(page.getByRole('radio', { name: /Conversion Audit/ })).toBeChecked()
-  await page.getByRole('radio', { name: /Free Funnel Review/ }).check()
-  await page.getByLabel('Full Name', { exact: true }).fill('Private Name')
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Request a Free Funnel Review')
-  expect(JSON.stringify(await profile(page))).not.toContain('Private Name')
+  await expect(page.locator('[data-mode=review]')).toHaveAttribute('aria-current', 'page')
+  await page.getByLabel('Email address', { exact: true }).fill('private@example.test')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Request a free review')
+  expect(JSON.stringify(await profile(page))).not.toContain('private@example.test')
   await expect(page.getByRole('complementary', { name: 'Suggested next step' })).toHaveCount(0)
 })
 
@@ -266,29 +265,28 @@ test('explicit development, audit and sprint queries win and retain the clean ca
   test.setTimeout(120_000)
   await intercept(page)
   for (const [intent, heading] of [
-    ['dev', 'Send a Next.js project brief'],
-    ['audit', 'Request a $300 Conversion Audit'],
-    ['sprint', 'Plan Your Conversion Sprint'],
+    ['free', 'Request a free review'],
+    ['audit', 'Request a $300 conversion audit'],
+    ['sprint', 'Plan your conversion sprint'],
   ]) {
     await page.goto(`/free-audit?intent=${intent}`)
     if (await banner(page).count())
-      await banner(page).getByRole('button', { name: 'Essential Only', exact: true }).click()
+      await banner(page).getByRole('button', { name: 'Reject', exact: true }).click()
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(heading)
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
       'href',
       'https://ghufranhasan.com/free-audit'
     )
-    if (intent === 'dev') {
-      await expect(page.getByLabel('LinkedIn Profile URL', { exact: true })).toHaveCount(0)
-      await expect(page.locator('#mvp-brief textarea')).toHaveCount(5)
-      await page.getByRole('radio', { name: /Conversion Audit/ }).check()
-      await expect(page.getByLabel('LinkedIn Profile URL', { exact: true })).toBeVisible()
-    }
+    await expect(page.locator('input[type=radio]')).toHaveCount(0)
   }
+  await page.goto('/free-audit?intent=dev')
+  await expect(page).toHaveURL(/\/contact#development$/)
+  await expect(page.locator('#development')).toBeVisible()
+  await expect(page.locator('main form')).toHaveCount(0)
 })
 
 for (const width of [360, 390, 412, 1440]) {
-  test(`banner and preference dialog fit and remain keyboard accessible at ${width}px`, async ({
+  test(`banner and inline preferences fit and remain keyboard accessible at ${width}px`, async ({
     page,
   }, info) => {
     test.setTimeout(120_000)
@@ -301,9 +299,9 @@ for (const width of [360, 390, 412, 1440]) {
     expect(box.y).toBeGreaterThanOrEqual(0)
     expect(box.x + box.width).toBeLessThanOrEqual(width)
     await page.screenshot({ path: info.outputPath(`consent-${width}.png`) })
-    const trigger = banner(page).getByRole('button', { name: 'Customize Preferences' })
+    const trigger = banner(page).getByRole('button', { name: 'Customize' })
     await trigger.click()
-    const modal = page.getByRole('dialog', { name: 'Cookie preferences' })
+    const modal = page.getByRole('group', { name: 'Cookie preferences' })
     await expect(modal).toBeVisible()
     expect((await modal.boundingBox())!.width).toBeLessThanOrEqual(width)
     const result = await new AxeBuilder({ page })
@@ -395,8 +393,8 @@ test('withdrawal is broadcast to another open tab', async ({ page, context }) =>
   const tracked = await intercept(second)
   await second.goto('/nextjs-developer')
   await expect.poll(() => profile(second)).not.toBeNull()
-  const modal = await settings(page)
-  await modal.getByRole('button', { name: 'Essential Only', exact: true }).click()
+  await settings(page)
+  await banner(page).getByRole('button', { name: 'Reject', exact: true }).click()
   await expect.poll(() => profile(second)).toBeNull()
   const count = tracked.events.length
   await second.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight))
@@ -448,6 +446,7 @@ test('a honeypot-style receipt without a saved ID is never counted as a generate
     })
   )
   await page.getByRole('button', { name: 'Request My Conversion Audit', exact: true }).click()
-  await expect(page).toHaveURL(/\/thank-you\?intent=audit$/, { timeout: 20_000 })
+  await expect(page.locator('form [role="alert"]')).toBeVisible()
+  await expect(page).toHaveURL(/\/free-audit\?intent=audit$/)
   expect(tracked.events.some((event) => event.eventName === 'generate_lead')).toBeFalsy()
 })

@@ -6,7 +6,7 @@ const outputs = [
   'One conversion page, enquiry flow, tracking and handover',
 ]
 const timings = [
-  'Fit-based response after the application',
+  'By email after your request. No call required.',
   'Usually 2-3 business days after inputs are confirmed',
   'About 10 business days after scope, access and materials are ready',
 ]
@@ -42,7 +42,7 @@ export default function OfferComparison() {
             </tr>
           </thead>
           <tbody role="rowgroup" className="block md:table-row-group">
-            {conversionOffers.slice(0, 3).map((offer, i) => (
+            {conversionOffers.map((offer, i) => (
               <tr
                 key={offer.id}
                 role="row"

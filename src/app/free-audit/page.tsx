@@ -1,21 +1,27 @@
+import Link from 'next/link'
+import { redirect } from 'next/navigation'
+import CookieBanner from '@/components/CookieBanner'
+import FreeReviewForm from '@/components/audit/FreeReviewForm'
 import JsonLd from '@/components/JsonLd'
 import Breadcrumbs from '@/components/ui/Breadcrumbs'
 import AuditIntakeForm from '@/components/audit/AuditIntakeForm'
-import { enquiryOptions, getEnquiryIntent } from '@/data/enquiries'
+import { enquiryOptions, intakeIntent } from '@/data/enquiries'
+import { intake } from '@/data/conversion'
+import { conversionOffers } from '@/data/offers'
 import { createPageMetadata, personId, siteUrl } from '@/lib/seo/metadata'
-import { explicitIntent } from '@/lib/conversion-engine'
 
 export const metadata = createPageMetadata({
   title: 'Funnel Review, Audit & Sprint Intake',
   description:
-    'Request a free LinkedIn funnel review, a $300 recorded audit or a conversion sprint from $1,200. Choose your service and share your project context.',
+    'Get one fix by email with a free LinkedIn profile review. Website optional. Also request a $300 recorded audit or a conversion sprint from $1,200.',
   path: '/free-audit',
 })
 
 type Props = { searchParams: Promise<Record<string, string | string[] | undefined>> }
 export default async function FreeAuditPage({ searchParams }: Props) {
-  const queryIntent = (await searchParams).intent
-  const intent = getEnquiryIntent(queryIntent)
+  const intent = intakeIntent((await searchParams).intent)
+  if (intent === 'dev') redirect('/contact#development')
+  const offer = enquiryOptions.find((option) => option.value === intent)
   const services = enquiryOptions.map((option) => ({
     '@type': 'Service',
     '@id':
@@ -44,16 +50,64 @@ export default async function FreeAuditPage({ searchParams }: Props) {
       <JsonLd data={{ '@context': 'https://schema.org', '@graph': services }} />
       <section
         id="request-audit"
-        className="texture-grid neon-deep scroll-mt-24 border-b border-white/10 py-10 md:py-14"
+        className="texture-grid neon-deep scroll-mt-20 border-b border-white/10 pb-10 pt-4 md:pt-12"
       >
-        <div className="container-custom max-w-5xl">
+        <div className="container-custom max-w-5xl [&>nav[aria-label=Breadcrumb]]:mb-2">
           <Breadcrumbs
             items={[
               { label: 'Home', href: '/' },
               { label: 'Enquiry intake', href: '/free-audit' },
             ]}
           />
-          <AuditIntakeForm key={explicitIntent(queryIntent) ?? intent} initialIntent={intent} requestedIntent={explicitIntent(queryIntent)} />
+          <div
+            className={
+              intent === 'review'
+                ? 'grid items-start gap-3 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12'
+                : 'space-y-6'
+            }
+          >
+            <header className="max-w-2xl">
+              <h1 className="text-3xl font-bebas leading-tight text-white md:text-5xl">
+                {offer?.heading ?? 'Choose your request'}
+              </h1>
+              <p className="mt-2 leading-6 text-white/80 md:mt-4 md:text-lg">
+                {intent === 'review' ? intake.intro : (offer?.description ?? intake.unknown)}
+              </p>
+              {offer && intent !== 'review' && (
+                <p className="mt-3 text-sm leading-6 text-white/75">
+                  <strong className="text-orange-300">{offer.price}.</strong> {intake.paid}
+                </p>
+              )}
+            </header>
+            {intent === 'review' && <FreeReviewForm />}
+            {(intent === 'audit' || intent === 'sprint') && (
+              <AuditIntakeForm key={intent} intent={intent} />
+            )}
+          </div>
+          <CookieBanner contained />
+          <nav
+            aria-label="Request type"
+            className="mt-6 flex flex-wrap items-center gap-x-5 border-t border-white/15 pt-4 text-sm"
+          >
+            {offer && <span className="basis-full text-white/75">{intake.switch}</span>}
+            {conversionOffers.map((option) => (
+              <Link
+                key={option.id}
+                data-mode={option.id}
+                href={option.href}
+                aria-current={option.id === intent ? 'page' : undefined}
+                className="inline-flex min-h-11 items-center text-orange-300 underline-offset-4 hover:underline aria-current:font-semibold aria-current:text-white aria-current:underline"
+              >
+                {option.tab}
+              </Link>
+            ))}
+            <Link
+              href="/contact#development"
+              className="inline-flex min-h-11 items-center text-orange-300 hover:underline"
+            >
+              Send a Next.js brief
+            </Link>
+          </nav>
         </div>
       </section>
     </article>

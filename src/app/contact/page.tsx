@@ -69,7 +69,7 @@ export default function ContactPage() {
                 Request a free LinkedIn funnel review
               </h3>
               <p className="mt-4 leading-7 text-white/70">
-                Share your profile, your website if you have one, and business context. The intake
+                Share your email and LinkedIn profile. Your website is optional. The intake
                 also lets you request the $300 recorded audit or a sprint starting from $1,200.
               </p>
               <Link

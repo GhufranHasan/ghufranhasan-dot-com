@@ -24,7 +24,7 @@ export default function AdaptiveConversionPrompt() {
     <aside
       aria-label="Suggested next step"
       data-adaptive-segment={action.segment}
-      className="site-adaptive-prompt fixed bottom-4 left-4 right-4 z-[55] rounded-lg border border-orange-400/35 bg-purple-950 p-5 shadow-2xl sm:left-auto sm:w-96 print:hidden"
+      className="site-adaptive-prompt container-custom my-6 max-w-2xl border-l-2 border-orange-400 bg-purple-950 p-5 print:hidden"
     >
       <div className="flex items-start justify-between gap-4">
         <p className="text-xs font-semibold text-orange-300">Suggested next step</p>

@@ -11,8 +11,7 @@ The main business goal is simple: turn warm LinkedIn profile visits into clearer
 Primary public message:
 
 ```text
-Your LinkedIn gets attention.
-Your website should turn it into enquiries.
+Turn LinkedIn visits into qualified agency enquiries.
 ```
 
 Core offer path:
@@ -21,14 +20,14 @@ Core offer path:
 LinkedIn profile
 -> website
 -> free Funnel Review page
--> audit intake form
--> thank-you page
--> optional clarity call
+-> email and LinkedIn profile (website optional)
+-> inline receipt after a confirmed save
+-> one observation and one fix by email
 ```
 
 Current pricing model:
 
-- Free Funnel Review: free application-based review.
+- Free Funnel Review: email review, no call required.
 - Conversion Audit: $300 deeper diagnosis.
 - LinkedIn-to-Website Conversion Sprint: starts from $1,200.
 - Optional add-ons: custom lead magnet, capture, form, confirmation, and follow-up setup.
@@ -56,8 +55,8 @@ Node.js 20.9 or newer (the local runtime is Node.js 22).
 ## Main Routes
 
 - `/` - homepage and primary brand overview.
-- `/free-audit` - short Funnel Review landing page and audit intake form.
-- `/thank-you` - confirmation page after audit request submission.
+- `/free-audit` - free review by default; audit and sprint links open the matching paid form.
+- `/thank-you` - confirmation page for qualified paid enquiries, not a payment receipt.
 - `/services` - service explanation.
 - `/process` - process details.
 - `/pricing` - pricing ladder.
@@ -86,8 +85,12 @@ replacement; missing pages must not return a successful response.
 
 ## API Routes
 
+- `POST /api/reviews/free`
+  - Idempotent free requests in Supabase and two transactional messages via Resend.
+  - Before deploying, follow the [migration and verification steps](docs/conversion-intake.md).
+
 - `POST /api/audit-requests`
-  - Stores Funnel Review applications in Supabase.
+  - Stores paid and legacy applications in Supabase.
   - Sends an admin notification email and applicant confirmation email when Resend is configured.
   - Validates origin, payload size, email, LinkedIn URL, website URL, and all select field values.
   - Applies a lightweight in-memory rate limit.

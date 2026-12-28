@@ -36,28 +36,29 @@ test('new service and identity pages render their headings without JavaScript', 
   }
   await page.goto('/free-audit?intent=audit', { waitUntil: 'domcontentloaded' })
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(
-    'Request a $300 Conversion Audit'
+    'Request a $300 conversion audit'
   )
-  await expect(page.getByRole('radio', { name: /Conversion Audit/ })).toBeChecked()
+  await expect(page.locator('[data-mode=audit]')).toHaveAttribute('aria-current','page')
   await context.close()
 })
 
 test('navigation exposes the real routes and hero audience is stable', async ({ page }) => {
   await page.goto('/')
   const nav = page.locator('.site-navigation')
+  await nav.getByRole('button', { name: 'Open navigation menu' }).click()
   for (const [name, href] of [
     ['Development', '/nextjs-developer'],
-    ['LinkedIn', '/linkedin-lead-generation'],
+    ['LinkedIn services', '/linkedin-lead-generation'],
     ['Work', '/work'],
     ['Pricing', '/pricing'],
   ]) {
     await expect(nav.getByRole('link', { name, exact: true })).toHaveAttribute('href', href)
   }
-  await expect(page.locator('#home')).toContainText('B2B agency founders')
+  await expect(page.locator('#home')).toContainText('For founder-led B2B agencies')
   await expect(page.locator('#home h1')).toHaveText(
-    'Your LinkedIn gets attention. Your website should turn it into enquiries.'
+    'Turn LinkedIn visits into qualified agency enquiries.'
   )
-  await expect(page.locator('#home a[href="/nextjs-developer"]')).toBeVisible()
+  await expect(page.locator('#home a[href="/#audit-examples"]')).toBeVisible()
   await expect(page.locator('main a[href="/work"]')).toBeVisible()
   await expect(page.locator('main a[href="/proof"]').first()).toBeVisible()
   await expect(page.locator('main a[href="/pricing"]').first()).toBeVisible()
@@ -74,20 +75,20 @@ test('paid CTAs preselect the offer, keep a clean canonical and allow manual swi
   await expect(page.locator('#audit')).toContainText('$300')
   await expect(page.getByRole('table', { name: 'Conversion offer comparison' })).toHaveCount(1)
   await expect(
-    page.getByRole('link', { name: 'Start With Paid Audit', exact: true })
+    page.getByRole('link', { name: 'Request the $300 audit', exact: true })
   ).toHaveAttribute('href', '/free-audit?intent=audit#request-audit')
-  await page.getByRole('link', { name: 'Plan My Sprint', exact: true }).click()
+  await page.getByRole('link', { name: 'Plan my sprint', exact: true }).click()
   await expect(page).toHaveURL(/\/free-audit\?intent=sprint$/)
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Plan Your Conversion Sprint')
-  await expect(page.getByRole('radio', { name: /Conversion Sprint/ })).toBeChecked()
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Plan your conversion sprint')
+  await expect(page.locator('[data-mode=sprint]')).toHaveAttribute('aria-current','page')
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
     'href',
     'https://ghufranhasan.com/free-audit'
   )
-  await page.getByRole('radio', { name: /Free Funnel Review/ }).check()
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Request a Free Funnel Review')
+  await page.locator('[data-mode=review]').click()
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Request a free review')
   await expect(
-    page.getByRole('button', { name: 'Request My Free Review', exact: true })
+    page.getByRole('button', { name: 'Request my review', exact: true })
   ).toBeVisible()
 })
 

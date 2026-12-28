@@ -25,7 +25,7 @@ for (const width of [360, 390, 412, 1440]) {
     for (const path of ['/', '/pricing']) {
       await page.goto(path)
       const marks = page.locator('img[src="/images/brands/skool-logo.svg"]')
-      await expect(marks).toHaveCount(path === '/' ? 2 : 1)
+      await expect(marks).toHaveCount(1)
       for (const mark of await marks.all()) {
         await mark.scrollIntoViewIfNeeded()
         await expect.poll(() => mark.evaluate((element: HTMLImageElement) => element.complete && element.naturalWidth > 0)).toBe(true)
@@ -37,7 +37,7 @@ for (const width of [360, 390, 412, 1440]) {
       }
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
       await expect(page.locator('#skool-community')).toContainText('Why Skool is included')
-      if (path === '/') await expect(page.locator('#home').getByRole('link', { name: /Implementation clients also get Skool/ })).toHaveAttribute('href', '#skool-community')
+      await expect(page.locator('#packages #addons')).toContainText('Full Skool community access')
       if (path === '/' && [390, 1440].includes(width)) await page.locator('#skool-community').screenshot({ path: testInfo.outputPath(`skool-community-${width}.png`), style: '.site-navigation, .site-sticky-cta, nextjs-portal { visibility: hidden !important; }' })
     }
   })

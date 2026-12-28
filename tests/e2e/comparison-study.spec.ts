@@ -46,7 +46,7 @@ test('technical disclosures work by keyboard and do not invent unavailable score
 }) => {
   await page.goto('/linkedin-website-examples')
   const cookie = page.getByRole('complementary', { name: 'Cookie consent' })
-  await cookie.getByRole('button', { name: 'Essential Only', exact: true }).click()
+  await cookie.getByRole('button', { name: 'Reject', exact: true }).click()
   for (const id of ['armish', 'ghufran', 'webrahim', 'nikolett']) {
     const details = page.locator(`[data-technical-review="${id}"]`)
     const summary = details.locator('summary')
@@ -73,7 +73,7 @@ for (const width of [360, 390, 412, 820, 1440]) {
     await page.goto('/linkedin-website-examples')
     await page
       .getByRole('complementary', { name: 'Cookie consent' })
-      .getByRole('button', { name: 'Essential Only', exact: true })
+      .getByRole('button', { name: 'Reject', exact: true })
       .click()
     await page.locator('main table').scrollIntoViewIfNeeded()
     expect(await page.locator('main table').evaluate((node) => node.scrollWidth <= node.clientWidth + 1)).toBeTruthy()

@@ -102,7 +102,7 @@ export const faqs: FAQItem[] = [
     answer: [
       {
         kind: 'paragraph',
-        text: 'The Free Funnel Review starts with a short application where you share your LinkedIn profile, website if available, service, lead source, traffic signal, desired action, average client value, budget range, and what you already tried. I use that context to spot one observable LinkedIn-to-website risk and recommend the right next step.',
+        text: 'The Free Funnel Review needs only your email and LinkedIn profile. Share a website if you have one. I’ll email one observation and one fix you can try.',
       },
       {
         kind: 'paragraph',
@@ -180,7 +180,7 @@ export const faqs: FAQItem[] = [
     answer: [
       {
         kind: 'paragraph',
-        text: 'You need to share your LinkedIn profile, current website if you have one, target audience, offer details, and the main action you want visitors to take.',
+        text: 'For a free review, I need your email and LinkedIn profile. A website is optional. For paid work, share your target audience, offer details and the main action you want visitors to take.',
       },
       {
         kind: 'paragraph',
@@ -300,11 +300,11 @@ export const faqs: FAQItem[] = [
     answer: [
       {
         kind: 'paragraph',
-        text: 'After you submit the Funnel Review application, I review your LinkedIn profile, website, and CTA path using the context you provided.',
+        text: 'I review your LinkedIn profile and, if supplied, the page you send visitors to.',
       },
       {
         kind: 'paragraph',
-        text: 'You then reach a thank-you page where booking a short clarity call is optional. I identify your biggest conversion leak and suggest the next practical step. If the issue is small, you may only need copy or CTA changes. If it is deeper, I may recommend the paid Conversion Audit or Conversion Sprint.',
+        text: 'I’ll email you one point of friction and a practical fix. No call is required. You can decide whether you need a more detailed audit or help implementing changes.',
       },
     ],
   },
@@ -388,7 +388,7 @@ export const homepageFaqs: FAQItem[] = [
     answer: [
       {
         kind: 'paragraph',
-        text: 'I need your LinkedIn URL, website URL if available, core service, typical client value, current lead source, target action, budget range, and what you already tried. For implementation, I also need timely feedback, access, and approvals.',
+        text: 'For the free review, share your email and LinkedIn URL. A website is optional. For paid work, I also need your core service, typical client value, current lead source, target action, budget range, and what you already tried. For implementation, I also need timely feedback, access, and approvals.',
       },
       {
         kind: 'paragraph',

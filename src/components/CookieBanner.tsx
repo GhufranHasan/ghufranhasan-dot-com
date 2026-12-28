@@ -1,65 +1,210 @@
 'use client'
 
+import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
-import { SlidersHorizontal } from 'lucide-react'
 import { useActivity } from '@/components/ActivityTrackerProvider'
 import { saveConsent } from '@/lib/consent'
+import { privacy } from '@/data/conversion'
 
-export default function CookieBanner() {
-  const { ready, consent, restricted, openPreferences } = useActivity()
-  if (!ready || consent) return null
+const choiceClass =
+  'min-h-11 rounded-md border border-orange-400/60 px-3 py-2 text-sm font-semibold text-orange-200 hover:bg-orange-500/10 disabled:opacity-50'
+const off = { analytics: false, marketing: false }
+
+export default function CookieBanner({ contained = false }: { contained?: boolean }) {
+  const { ready, consent, restricted, preferencesOpen, openPreferences, closePreferences } =
+    useActivity()
+  const [failed, setFailed] = useState(false)
+  const preferences = useRef<HTMLFieldSetElement>(null)
+  const opener = useRef<HTMLElement | null>(null)
+
+  useEffect(() => {
+    if (!preferencesOpen) return
+    opener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null
+    const panel = preferences.current
+    panel?.focus({ preventScroll: true })
+    panel?.scrollIntoView({ block: 'center' })
+  }, [preferencesOpen])
+
+  function close() {
+    closePreferences()
+    setFailed(false)
+    if (opener.current?.isConnected) opener.current.focus()
+  }
+
+  function save(choices: typeof off) {
+    try {
+      saveConsent(choices)
+      setFailed(false)
+      if (preferencesOpen) close()
+    } catch {
+      setFailed(true)
+    }
+  }
+
+  if (!ready || (consent && !preferencesOpen)) return null
   return (
     <aside
+      id="cookie-choices"
       aria-label="Cookie consent"
       data-no-track
-      className="site-cookie-banner fixed inset-x-3 bottom-3 z-[70] mx-auto max-w-6xl rounded-lg border border-orange-400/40 bg-purple-950 p-4 shadow-2xl sm:inset-x-4 sm:bottom-4 sm:p-5 print:hidden"
+      className={`site-cookie-banner my-5 w-full scroll-mt-24 pb-[env(safe-area-inset-bottom)] print:hidden ${contained ? '' : 'container-custom'}`}
+      onKeyDown={(event) => {
+        if (event.key === 'Escape' && preferencesOpen) close()
+      }}
     >
-      <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-        <div className="max-w-xl">
-          <h2 className="text-base font-semibold text-white">Your privacy, your choice</h2>
-          <p className="mt-1 text-sm leading-6 text-white/75">
-            Optional analytics help understand visits and suggest a next step. Marketing stores
-            limited campaign attribution. Both stay off until you choose.{' '}
-            <Link
-              href="/privacy"
-              prefetch={false}
-              className="text-orange-300 underline underline-offset-4"
-            >
-              Privacy notice
-            </Link>
-          </p>
-          {restricted && (
-            <p className="mt-2 text-sm text-orange-200">
-              Your browser privacy signal keeps optional tracking off.
+      <div className="rounded-lg border border-white/15 bg-purple-950 px-4 py-4 sm:px-6">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h2 className="font-semibold text-white">{privacy.title}</h2>
+            <p className="mt-1 text-sm leading-6 text-white/75">
+              {privacy.body}{' '}
+              <Link
+                href="/privacy"
+                prefetch={false}
+                className="text-orange-300 underline underline-offset-4"
+              >
+                Privacy notice
+              </Link>
             </p>
-          )}
+            {restricted && (
+              <p className="mt-1 text-sm text-orange-200">
+                Your browser privacy signal keeps optional tracking off.
+              </p>
+            )}
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <button type="button" className={choiceClass} onClick={() => save(off)}>
+              {privacy.reject}
+            </button>
+            <button
+              type="button"
+              className={choiceClass}
+              disabled={restricted}
+              onClick={() => save({ analytics: true, marketing: true })}
+            >
+              {privacy.accept}
+            </button>
+            <button
+              type="button"
+              className={choiceClass}
+              aria-expanded={preferencesOpen}
+              aria-controls={preferencesOpen ? 'cookie-preferences' : undefined}
+              onClick={() => {
+                if (preferencesOpen) close()
+                else {
+                  setFailed(false)
+                  openPreferences()
+                }
+              }}
+            >
+              {privacy.edit}
+            </button>
+          </div>
         </div>
-        <div className="flex shrink-0 flex-wrap items-center gap-2">
-          <button
-            type="button"
-            onClick={() => saveConsent({ analytics: false, marketing: false })}
-            className="min-h-11 rounded-md border border-orange-400 px-4 py-2 text-sm font-semibold text-orange-200"
-          >
-            Essential Only
-          </button>
-          <button
-            type="button"
-            disabled={restricted}
-            onClick={() => saveConsent({ analytics: true, marketing: true })}
-            className="min-h-11 rounded-md border border-orange-400 px-4 py-2 text-sm font-semibold text-orange-200 disabled:opacity-45"
-          >
-            Accept All
-          </button>
-          <button
-            type="button"
-            onClick={openPreferences}
-            className="inline-flex min-h-11 items-center gap-2 rounded-md px-2 py-2 text-sm text-white underline underline-offset-4"
-          >
-            <SlidersHorizontal size={16} aria-hidden="true" />
-            Customize Preferences
-          </button>
-        </div>
+        {preferencesOpen && (
+          <Preferences
+            key={consent?.updatedAt ?? 'new'}
+            panel={preferences}
+            initial={consent ?? off}
+            restricted={restricted}
+            save={save}
+            close={close}
+          />
+        )}
+        {failed && (
+          <p role="alert" className="mt-3 text-red-200">
+            {privacy.error}
+          </p>
+        )}
       </div>
     </aside>
+  )
+}
+
+function Preferences({
+  panel,
+  initial,
+  restricted,
+  save,
+  close,
+}: {
+  panel: React.RefObject<HTMLFieldSetElement | null>
+  initial: typeof off
+  restricted: boolean
+  save: (choice: typeof off) => void
+  close: () => void
+}) {
+  const [analytics, setAnalytics] = useState(initial.analytics)
+  const [marketing, setMarketing] = useState(initial.marketing)
+  return (
+    <fieldset
+      id="cookie-preferences"
+      ref={panel}
+      tabIndex={-1}
+      className="mt-5 min-w-0 scroll-mt-24 border-t border-white/15 text-sm leading-6"
+    >
+      <legend className="pr-3 font-semibold">Cookie preferences</legend>
+      <p className="my-2 text-white/75">{privacy.necessary} Your choice lasts up to 180 days.</p>
+      <label className="flex min-h-11 items-center gap-3 py-2">
+        <input
+          type="checkbox"
+          name="analytics"
+          className="size-5 shrink-0 accent-orange-500"
+          disabled={restricted}
+          checked={!restricted && analytics}
+          onChange={(event) => {
+            setAnalytics(event.target.checked)
+            if (!event.target.checked) setMarketing(false)
+          }}
+        />
+        <span>
+          <strong>{privacy.analytics}</strong> · {privacy.analyticsHelp}
+        </span>
+      </label>
+      <label className="flex min-h-11 items-center gap-3 py-2">
+        <input
+          type="checkbox"
+          name="marketing"
+          className="size-5 shrink-0 accent-orange-500"
+          disabled={restricted || !analytics}
+          checked={!restricted && analytics && marketing}
+          onChange={(event) => setMarketing(event.target.checked)}
+        />
+        <span>
+          <strong>{privacy.marketing}</strong> · {privacy.marketingHelp}
+        </span>
+      </label>
+      <div className="mt-4 flex flex-wrap gap-3">
+        <button
+          type="button"
+          className="min-h-11 rounded-md bg-orange-500 px-4 font-semibold text-purple-950"
+          onClick={() => save({ analytics, marketing })}
+        >
+          {privacy.save}
+        </button>
+        <button
+          type="button"
+          className={choiceClass}
+          aria-label="Close cookie preferences"
+          onClick={close}
+        >
+          Cancel
+        </button>
+      </div>
+    </fieldset>
+  )
+}
+
+export function CookieSettingsButton() {
+  const { openPreferences } = useActivity()
+  return (
+    <button
+      type="button"
+      onClick={openPreferences}
+      data-no-track
+      className="min-h-11 text-left text-orange-300 underline-offset-4 hover:underline"
+    >
+      {privacy.settings}
+    </button>
   )
 }

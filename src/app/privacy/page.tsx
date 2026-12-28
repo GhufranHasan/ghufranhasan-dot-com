@@ -17,15 +17,15 @@ const sections = [
   ],
   [
     'Consented activity and recommendations',
-    'With analytics permission, gh_visitor_signal stores a random visitor identifier, known public route visits, bounded interest scores and basic engagement in browser storage for up to 30 days. A session identifier lasts for the browser session. These signals can suggest a relevant service or preselect an enquiry option; they are not proof that you are a qualified buyer. Contact details and form answers are never added to this profile. With analytics permission, configured Google Analytics may load and set its own cookies; advertising features remain disabled.',
+    'With analytics permission, gh_visitor_signal stores a random visitor identifier, known public route visits, bounded interest scores and basic engagement in browser storage for up to 30 days. A session identifier lasts for the browser session. These signals can suggest a relevant service but do not select the form you see; they are not proof that you are a qualified buyer. Contact details and form answers are never added to this profile. With analytics permission, configured Google Analytics may load and set its own cookies; advertising features remain disabled.',
   ],
   [
     'Marketing attribution and submitted enquiries',
-    'With both analytics and marketing permission, the profile may include recognised campaign codes, the referring hostname and a public landing path, never a full referrer URL or arbitrary query text. No advertising or retargeting pixels are installed. On an explicit enquiry submission, a consented score summary and permitted attribution can accompany the owner notification. It is labelled as unverified browser context, not automated qualification. Revoking marketing removes this attribution from the local profile. Revoking analytics clears the optional local profile, session identifier and accessible analytics cookies and stops future tracking. It does not recall events already sent, saved applications, provider records or requests already in flight; contact the email below for deletion questions.',
+    'With both analytics and marketing permission, the profile may include recognised campaign codes, the referring hostname and a public landing path, never a full referrer URL or arbitrary query text. No advertising or retargeting pixels are installed. On a paid enquiry submission, a consented score summary and permitted attribution can accompany the owner notification. It is labelled as unverified browser context, not automated qualification. Revoking marketing removes this attribution from the local profile. Revoking analytics clears the optional local profile, session identifier and accessible analytics cookies and stops future tracking. It does not recall events already sent, saved applications, provider records or requests already in flight; contact the email below for deletion questions.',
   ],
   [
     'Enquiry information',
-    'The review intake collects your name, email, LinkedIn profile, optional website, business context, selected service, goals, timeline, budget range and previous attempts. These details are used to assess and respond to your request. Please do not include passwords, payment-card details or confidential client information.',
+    'The free review collects your email, LinkedIn profile and optional website. Paid enquiries also collect your name, business context, selected service, goals, timeline, budget range and previous attempts. These details are used to assess and respond to your request. Please do not include passwords, payment-card details or confidential client information.',
   ],
   [
     'Storage and email',

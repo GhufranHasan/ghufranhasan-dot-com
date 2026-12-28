@@ -6,6 +6,7 @@ import {
   type AuditRequestStatus,
 } from '@/lib/supabase/auditRequests'
 import { isDashboardAuthenticated } from '@/lib/dashboard/auth'
+import { deliverFreeReview, pendingReview } from '@/lib/supabase/freeReviews'
 import {
   readJsonObject,
   hasJsonContentType,
@@ -43,6 +44,17 @@ export async function PATCH(
   const body = await readJsonObject(request, 1_024)
   if (!body) return NextResponse.json({ error: 'Invalid dashboard update request.' }, { status: 400 })
   const status = cleanText(body.status, 80)
+
+  if (isUuid(id) && body.action === 'retry-review-email') {
+    try {
+      const row = await pendingReview(id)
+      if (!row) return NextResponse.json({ error: 'Review not found.' }, { status: 404 })
+      if (await deliverFreeReview(row)) return NextResponse.json({ accepted: true })
+    } catch {
+      console.error('Could not confirm review email delivery.')
+    }
+    return NextResponse.json({ error: 'Email still pending. Check Resend before retrying.' }, { status: 503 })
+  }
 
   if (!isUuid(id) || !validStatuses.has(status)) {
     return NextResponse.json(

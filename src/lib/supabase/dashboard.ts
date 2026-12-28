@@ -589,8 +589,9 @@ export async function getDashboardData(
 
 
 
-  const auditQueryFull =
+  const auditQueryLegacy =
     `select=id,name,email,linkedin_url,website_url,agency_service,business_type,average_client_value,current_lead_source,traffic_snapshot,desired_website_action,main_problem,desired_outcome,timeline,implementation_budget,engagement_intent,what_tried,status,created_at,updated_at&created_at=gte.${since.toISOString()}&order=created_at.desc&limit=200`
+  const auditQueryFull = auditQueryLegacy.replace('select=', 'select=review_owner_pending,review_confirmation_pending,')
   const auditQueryBase =
     `select=id,name,email,linkedin_url,website_url,agency_service,business_type,average_client_value,current_lead_source,main_problem,desired_outcome,timeline,implementation_budget,engagement_intent,status,created_at,updated_at&created_at=gte.${since.toISOString()}&order=created_at.desc&limit=200`
   const subscribersQuery =
@@ -608,6 +609,10 @@ export async function getDashboardData(
   ])
 
   let auditResult = initialAuditResult
+  const missingReviewColumns = !auditResult.ok && /review_(owner|confirmation)_pending/.test(auditResult.error)
+  if (missingReviewColumns) {
+    auditResult = await safeSupabaseQuery<AuditRequestRecord>('audit_requests', auditQueryLegacy)
+  }
   let missingAuditColumns = false
   if (
     !auditResult.ok &&
@@ -797,6 +802,10 @@ export async function getDashboardData(
 
       (() => {
         const auditStatus = makeDatabaseStatus('Audit requests table', auditResult)
+        if (missingReviewColumns && auditResult.ok) {
+          auditStatus.status = 'needs_setup'
+          auditStatus.message = 'Run 20261228000000_free_review_intake.sql to enable compact free reviews.'
+        }
         if (missingAuditColumns && auditResult.ok) {
           auditStatus.status = 'needs_setup'
           auditStatus.message =

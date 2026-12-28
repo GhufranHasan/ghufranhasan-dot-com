@@ -34,7 +34,7 @@ export function parseConsent(cookieHeader: string, now = Date.now()): Consent | 
       version: CONSENT_VERSION,
       necessary: true,
       analytics: value.analytics,
-      marketing: value.marketing,
+      marketing: value.analytics && value.marketing,
       updatedAt: value.updatedAt,
     }
   } catch {
@@ -108,10 +108,15 @@ export function saveConsent(choices: { analytics: boolean; marketing: boolean })
     version: CONSENT_VERSION,
     necessary: true,
     analytics: choices.analytics && !restricted,
-    marketing: choices.marketing && !restricted,
+    marketing: choices.analytics && choices.marketing && !restricted,
     updatedAt: Date.now(),
   }
   document.cookie = `${CONSENT_COOKIE}=${encodeURIComponent(JSON.stringify(consent))}; Path=/; Max-Age=${CONSENT_MAX_AGE}; SameSite=Lax${process.env.NODE_ENV === 'production' || location.protocol === 'https:' ? '; Secure' : ''}`
+  const persisted = parseConsent(document.cookie)
+  if (!persisted || persisted.updatedAt !== consent.updatedAt ||
+    persisted.analytics !== consent.analytics || persisted.marketing !== consent.marketing) {
+    throw new Error('Consent was not persisted')
+  }
   if (!consent.analytics) clearOptionalStorage()
   window.dispatchEvent(new Event(CONSENT_CHANGED))
   if ('BroadcastChannel' in window) {

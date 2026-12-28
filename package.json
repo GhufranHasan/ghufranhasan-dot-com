@@ -10,7 +10,7 @@
     "lint:fix": "eslint --fix",
     "test:e2e": "playwright test",
     "test:e2e:report": "playwright show-report",
-    "test": "node --test tests/server-regressions.test.mjs tests/dashboard-security.test.mjs tests/social-settings.test.mjs tests/seo-audit.test.mjs tests/consent-tracking.test.mjs tests/comparison-study.test.mjs"
+    "test": "node --test tests/server-regressions.test.mjs tests/dashboard-security.test.mjs tests/social-settings.test.mjs tests/seo-audit.test.mjs tests/consent-tracking.test.mjs tests/comparison-study.test.mjs tests/free-review.test.mjs"
   },
   "dependencies": {
     "clsx": "^2.1.1",

@@ -1,6 +1,4 @@
 import Link from 'next/link'
-import { BadgeDollarSign } from 'lucide-react'
-import ResourcePageHeader from '@/components/resources/ResourcePageHeader'
 import Packages from '@/components/sections/Packages'
 import OfferComparison from '@/components/sections/OfferComparison'
 import SkoolCommunity from '@/components/sections/SkoolCommunity'
@@ -16,25 +14,6 @@ export const metadata = createPageMetadata({
 export default function PricingPage() {
   return (
     <article className="pt-20">
-      <ResourcePageHeader
-        title="Clear starting prices, different scopes"
-        description="Choose a free review for one visible obstacle, a $300 audit for deeper diagnosis, or a sprint from $1,200 to implement a focused LinkedIn landing page."
-        badge="Pricing"
-        icon={BadgeDollarSign}
-        breadcrumbs={[
-          { label: 'Home', href: '/' },
-          { label: 'Pricing', href: '/pricing' },
-        ]}
-        image="/images/resources/funnel-checklist-cover-header.webp"
-        imageAlt="Conceptual 3D checklist illustrating scope and delivery planning."
-      >
-        <Link
-          href="/nextjs-developer"
-          className="inline-flex min-h-11 items-center text-orange-300 hover:underline"
-        >
-          Building an app? Development has a separate project estimate.
-        </Link>
-      </ResourcePageHeader>
       <Packages detailed />
       <SkoolCommunity />
       <OfferComparison />

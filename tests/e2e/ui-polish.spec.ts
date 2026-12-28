@@ -118,7 +118,7 @@ for (const width of [360, 390, 412, 820, 1440]) {
     await expect(review.getByRole('link', { name: 'Request free review' })).toBeVisible()
     await review.getByRole('link', { name: 'Request free review' }).click()
     await expect(page).toHaveURL(/\/free-audit#request-audit$/)
-    await expect(page.getByRole('button', { name: 'Request My Free Review', exact: true })).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Request my review', exact: true })).toBeVisible()
     expect(problems).toEqual([])
   })
 }

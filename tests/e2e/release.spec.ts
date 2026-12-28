@@ -85,7 +85,7 @@ test('mobile navigation and FAQ work with keyboard controls', async ({ page }) =
 
 test('intake dropdown stays visible, supports keys, and closes on Tab', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
-  await page.goto('/free-audit')
+  await page.goto('/free-audit?intent=audit')
   const field = page.getByRole('combobox', { name: 'What do you want more of?' })
   await field.scrollIntoViewIfNeeded()
   await field.click()
@@ -107,7 +107,7 @@ test('intake dropdown stays visible, supports keys, and closes on Tab', async ({
 test('intake reports API errors and redirects only after a confirmed save', async ({ page }) => {
   test.setTimeout(180_000)
   await page.emulateMedia({ reducedMotion: 'reduce' })
-  await page.goto('/free-audit')
+  await page.goto('/free-audit?intent=audit')
   await page.getByLabel('Full Name', { exact: true }).fill('Release QA')
   await page.getByLabel('Email Address', { exact: true }).fill('qa@example.com')
   await page.getByLabel('LinkedIn Profile URL', { exact: true }).fill('https://linkedin.com/in/release-qa')
@@ -121,21 +121,21 @@ test('intake reports API errors and redirects only after a confirmed save', asyn
   await page.route('**/api/audit-requests', (route) => route.fulfill({
     status: 503, contentType: 'application/json', body: '{"error":"Please try again in a moment."}',
   }))
-  const submit = page.getByRole('button', { name: 'Request My Free Review', exact: true })
+  const submit = page.getByRole('button', { name: 'Request My Conversion Audit', exact: true })
   await submit.click()
   await expect(page.locator('form [role="alert"]')).toContainText('Please try again')
-  await expect(page).toHaveURL(/\/free-audit$/)
+  await expect(page).toHaveURL(/\/free-audit\?intent=audit$/)
   await page.unroute('**/api/audit-requests')
   await page.route('**/api/audit-requests', (route) => route.fulfill({
     status: 201, contentType: 'application/json', body: '{"id":"test-only","message":"Saved"}',
   }))
   await submit.click()
-  await expect(page).toHaveURL(/\/thank-you$/)
+  await expect(page).toHaveURL(/\/thank-you\?intent=audit$/)
 })
 
 test('intake option navigation scrolls only the menu, not the page', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
-  await page.goto('/free-audit')
+  await page.goto('/free-audit?intent=audit')
   const field = page.getByRole('combobox', { name: 'What do you want more of?' })
   await field.scrollIntoViewIfNeeded()
   await field.click()
@@ -154,8 +154,12 @@ test('intake option navigation scrolls only the menu, not the page', async ({ pa
 
 test('public APIs reject malformed payloads and foreign origins without writes', async ({ request, baseURL }) => {
   const headers = { Origin: baseURL!, 'Content-Type': 'application/json' }
-  for (const endpoint of ['/api/audit-requests', '/api/newsletter/subscribe']) {
-    for (const data of ['null', '[]', '{']) {
+  for (const endpoint of ['/api/audit-requests', '/api/reviews/free', '/api/newsletter/subscribe']) {
+    // Both intake endpoints share a three-request budget. The handler suite
+    // checks each malformed variant and the fourth-request rejection separately.
+    const malformed = endpoint === '/api/reviews/free' ? ['null'] :
+      endpoint === '/api/audit-requests' ? ['[]', '{'] : ['null', '[]', '{']
+    for (const data of malformed) {
       const response = await request.post(endpoint, { headers, data })
       expect(response.status(), `${endpoint}: ${data}`).toBe(400)
     }

@@ -1,3 +1,4 @@
+import CookieBanner from '@/components/CookieBanner'
 import Hero from '@/components/sections/Hero'
 import CredibilityRibbon from '@/components/sections/CredibilityRibbon'
 import PainAgitation from '@/components/sections/PainAgitation'
@@ -17,7 +18,7 @@ import { createPageMetadata, personId, siteUrl } from '@/lib/seo/metadata'
 export const metadata = createPageMetadata({
   title: 'LinkedIn-to-Website Conversion for Agencies',
   description:
-    'I help B2B agency founders turn LinkedIn visits into website enquiries. See a sample audit, inspect my work, compare prices or request a free funnel review.',
+    'I help B2B agency founders turn LinkedIn visits into website enquiries. See a sample review, inspect my work, compare prices or request a free funnel review.',
   path: '/',
 })
 
@@ -103,6 +104,7 @@ export default function Home() {
     <>
       <JsonLd data={{ '@context': 'https://schema.org', '@graph': jsonLd }} />
       <Hero />
+      <CookieBanner />
       <PainAgitation />
       <CredibilityRibbon />
       <AuditExamples />

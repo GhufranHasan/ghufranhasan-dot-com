@@ -1,0 +1,235 @@
+import { expect, test, type Locator, type Page } from '@playwright/test'
+
+const banner = (page: Page) => page.locator('#cookie-choices')
+const switcher = (page: Page) => page.getByRole('navigation', { name: 'Request type' })
+const submit = (page: Page) => page.getByRole('button', { name: 'Request my review', exact: true })
+
+test.beforeEach(async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.route('**/api/site-events', (route) => route.fulfill({ json: {} }))
+  await page.route(
+    /https:\/\/.*(googletagmanager|google-analytics|doubleclick)\.(com|net)\//,
+    (route) => route.abort()
+  )
+})
+
+async function checkHits(control: Locator, scroll = false) {
+  await expect(control).toBeVisible()
+  if (scroll)
+    await control.evaluate((node) => node.scrollIntoView({ block: 'center', behavior: 'instant' }))
+  const hits = await control.evaluate((node) => {
+    const { x, y, width, height } = node.getBoundingClientRect()
+    return [
+      [0.5, 0.5],
+      [0.1, 0.5],
+      [0.9, 0.5],
+      [0.5, 0.16],
+      [0.5, 0.84],
+    ].filter(([a, b]) => node.contains(document.elementFromPoint(x + a * width, y + b * height)))
+      .length
+  })
+  expect(hits, await control.innerText()).toBe(5)
+  return hits
+}
+
+for (const [width, height] of [
+  [360, 800],
+  [390, 844],
+  [430, 932],
+  [1440, 900],
+]) {
+  test(`conversion reachability ${width}x${height}`, async ({ page }, info) => {
+    const unexpected: string[] = []
+    page.on('pageerror', (e) => unexpected.push(e.message))
+    page.on('request', (request) => {
+      if (/site-events|googletagmanager|google-analytics|doubleclick/.test(request.url()))
+        unexpected.push(request.url())
+    })
+    await page.setViewportSize({ width, height })
+    await page.goto('/')
+    await expect(banner(page)).toHaveCount(1)
+    await expect(page.locator('h1')).toHaveText(
+      'Turn LinkedIn visits into qualified agency enquiries.'
+    )
+    const home = page.locator('#home')
+    await expect(home).toContainText('For founder-led B2B agencies')
+    await expect(home).toContainText(
+      'I’ll compare your LinkedIn profile with your website. You’ll get an email showing where a buyer might hesitate and one fix to try.'
+    )
+    await expect(home).toContainText(
+      'No call required. No website yet? I can review your profile alone.'
+    )
+    const primary = home.getByRole('link', { name: 'Get my free review' })
+    const secondary = home.getByRole('link', { name: 'See a sample review' })
+    const heroHits = (await checkHits(primary)) + (await checkHits(secondary))
+    await page.screenshot({ path: info.outputPath('home.png') })
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width)
+    let choices = 0
+    for (const name of ['Reject', 'Accept', 'Customize']) {
+      const button = banner(page).getByRole('button', { name, exact: true })
+      expect((await button.boundingBox())!.height).toBeGreaterThanOrEqual(44)
+      choices += await checkHits(button, true)
+    }
+    expect(unexpected).toEqual([])
+    await banner(page).getByRole('button', { name: 'Reject' }).click()
+    await expect(banner(page)).toHaveCount(0)
+    await page.evaluate(() => scrollTo(0, 0))
+    await checkHits(primary)
+    await checkHits(secondary)
+    expect(unexpected).toEqual([])
+    await page.context().clearCookies()
+    await page.goto('/free-audit')
+    await expect(banner(page)).toHaveCount(1)
+    await expect(page.locator('input[required]')).toHaveCount(2)
+    await expect(page.locator('[aria-required=true], [type=radio], [role=combobox]')).toHaveCount(0)
+    await expect(page.locator('main form')).toHaveCount(1)
+    const top = Math.round((await submit(page).boundingBox())!.y)
+    expect(top).toBeLessThan(600)
+    expect((await banner(page).boundingBox())!.y).toBeGreaterThan(top + 44)
+    await checkHits(submit(page))
+    await page.screenshot({ path: info.outputPath('free.png') })
+    console.log(
+      `${width}x${height}: hero ${heroHits}/10, consent ${choices}/15, submit top ${top}px; required 2+0`
+    )
+    for (const path of ['/pricing', '/work']) {
+      await page.goto(path)
+      await expect(banner(page)).toHaveCount(1)
+      await expect(page.locator('main h1')).toHaveCount(1)
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width)
+      const cta = page.locator(path === '/pricing' ? '[data-choice=audit]' : '[data-work-review]')
+      expect((await banner(page).boundingBox())!.y).toBeLessThan((await cta.boundingBox())!.y)
+      await checkHits(cta, true)
+    }
+    expect(unexpected).toEqual([])
+  })
+}
+
+test('sample, work, pricing, locked paid intents, history and ambiguous links', async ({
+  page,
+}) => {
+  test.setTimeout(180_000)
+  const route = expect.configure({ timeout: 25_000 })
+  await page.goto('/')
+  await page.locator('[data-hero=sample]').click()
+  await expect(page).toHaveURL(/\/#audit-examples$/)
+  const example = page.locator('#audit-examples')
+  await expect(example).toContainText('Fictional agency')
+  await expect(example).toContainText('Neither version was run with live traffic.')
+  await example.locator('summary').click()
+  await expect(example.getByText(/no measured conversion result/)).toBeVisible()
+  await example.locator('[data-example-link]').click()
+  await route(page).toHaveURL(/\/free-audit$/)
+  await route(submit(page)).toBeVisible()
+  await page.goto('/work')
+  await expect(page.locator('main')).toContainText('No client project')
+  await expect(page.locator('main a[href="/contact#development"]')).toHaveCount(1)
+  await page.locator('[data-work-review]').click()
+  await route(page).toHaveURL(/\/free-audit$/)
+  await route(submit(page)).toBeVisible()
+  await page.goto('/pricing')
+  await page.locator('[data-choice=audit]').click()
+  await route(page).toHaveURL(/intent=audit#request-audit$/)
+  await route(page.locator('h1')).toHaveText('Request a $300 conversion audit')
+  await expect(page.locator('#gx-free,[type=radio]')).toHaveCount(0)
+  await page.getByLabel('Full Name').fill('Test only')
+  await switcher(page).locator('[data-mode=sprint]').click()
+  await route(page).toHaveURL(/intent=sprint$/)
+  await route(page.locator('h1')).toHaveText('Plan your conversion sprint')
+  await expect(page.getByLabel('Full Name')).toHaveValue('')
+  await expect(page.getByRole('combobox')).toHaveCount(9)
+  await switcher(page).locator('[data-mode=review]').click()
+  await route(page).toHaveURL(/\/free-audit$/)
+  await route(submit(page)).toBeVisible()
+  await page.goBack()
+  await route(page).toHaveURL(/intent=sprint$/)
+  await route(page.locator('h1')).toHaveText('Plan your conversion sprint')
+  await page.goForward()
+  await route(page).toHaveURL(/\/free-audit$/)
+  await route(submit(page)).toBeVisible()
+  for (const path of ['?intent=free', '?intent=review', '#request-audit']) {
+    await page.goto('/free-audit' + path)
+    await expect(submit(page)).toBeVisible()
+  }
+  for (const intent of ['other', 'audit&intent=sprint', 'audit&intent=audit']) {
+    await page.goto('/free-audit?intent=' + intent)
+    await expect(page.locator('h1')).toHaveText('Choose your request')
+    await expect(page.locator('main form')).toHaveCount(0)
+    await expect(switcher(page).locator('[data-mode]')).toHaveCount(3)
+  }
+})
+
+test('free form validates, keeps values, retries unchanged payload, rotates key and confirms only saved receipts', async ({
+  page,
+}) => {
+  const keys: string[] = []
+  const bodies: Record<string, string | null>[] = []
+  await page.route('**/api/reviews/free', async (route) => {
+    const request = route.request()
+    keys.push(request.headers()['idempotency-key'])
+    bodies.push(request.postDataJSON())
+    await route.fulfill({
+      status: keys.length === 1 ? 503 : 200,
+      json: { status: keys.length === 3 ? 'saved' : 'error' },
+    })
+  })
+  await page.goto('/free-audit')
+  await submit(page).click()
+  await expect(page.getByLabel('Email address')).toBeFocused()
+  await page.getByLabel('Email address').fill('review@example.test')
+  await page.getByLabel('LinkedIn profile URL').fill('https://linkedin.com/company/example')
+  await submit(page).click()
+  await expect(page.getByLabel('LinkedIn profile URL')).toBeFocused()
+  await page.getByLabel('LinkedIn profile URL').fill('https://linkedin.com/in/example?drop=true')
+  await submit(page).click()
+  await expect(page.locator('form [role=alert]')).toContainText('couldn’t confirm')
+  await expect(page.getByLabel('Email address')).toHaveValue('review@example.test')
+  await submit(page).click()
+  await expect.poll(() => keys.length).toBe(2)
+  await expect(page.locator('form [role=alert]')).toContainText('couldn’t confirm')
+  await page.getByLabel('Website URL').fill('https://example.test/offer')
+  await submit(page).click()
+  await expect(page.locator('main [role=status]')).toHaveText(
+    'Request received. I’ll reply by email.'
+  )
+  expect(keys[0]).toBeTruthy()
+  expect(keys[0]).toBe(keys[1])
+  expect(keys[0]).not.toBe(keys[2])
+  expect(bodies[0]).toEqual({
+    engagementIntent: 'Free Funnel Review',
+    email: 'review@example.test',
+    linkedinUrl: 'https://linkedin.com/in/example',
+    websiteUrl: null,
+  })
+  expect(bodies[2].websiteUrl).toBe('https://example.test/offer')
+  expect(page.url()).not.toContain('example.test')
+})
+
+test('consent is inline, gated, persistent and reversible; unsaved edits are discarded', async ({
+  page,
+}) => {
+  await page.goto('/')
+  await banner(page).getByText('Customize').click()
+  const analytics = page.getByRole('checkbox', { name: /^Analytics/ })
+  const marketing = page.getByRole('checkbox', { name: /^Marketing/ })
+  await expect(marketing).toBeDisabled()
+  await analytics.check()
+  await marketing.check()
+  await analytics.uncheck()
+  await expect(marketing).not.toBeChecked()
+  expect((await page.context().cookies()).find((c) => c.name === 'gh_consent')).toBeUndefined()
+  await analytics.check()
+  await banner(page).getByText('Save choices').click()
+  await page.reload()
+  await page.getByRole('button', { name: 'Cookie settings' }).click()
+  await expect(analytics).toBeChecked()
+  await expect(marketing).not.toBeChecked()
+  await banner(page).getByText('Reject').click()
+  await expect.poll(() => page.evaluate(() => localStorage.getItem('gh_visitor_signal'))).toBeNull()
+  await page.reload()
+  await page.getByRole('button', { name: 'Cookie settings' }).click()
+  await expect(analytics).not.toBeChecked()
+  await banner(page).getByText('Accept', { exact: true }).click()
+  await expect
+    .poll(() => page.evaluate(() => localStorage.getItem('gh_visitor_signal')))
+    .not.toBeNull()
+})

@@ -10,12 +10,12 @@ import { Button } from '@/components/ui/Button'
 import { useModal } from '@/contexts/ModalContext'
 
 const navItems: { name: string; href: string; sectionId?: string }[] = [
-  { name: 'Problem', href: '/#problem', sectionId: 'problem' },
-  { name: 'Sample Audit', href: '/#audit-examples', sectionId: 'audit-examples' },
-  { name: 'Development', href: '/nextjs-developer' },
-  { name: 'LinkedIn', href: '/linkedin-lead-generation' },
+  { name: 'Sample review', href: '/#audit-examples', sectionId: 'audit-examples' },
   { name: 'Work', href: '/work' },
   { name: 'Pricing', href: '/pricing' },
+  { name: 'Problem', href: '/#problem', sectionId: 'problem' },
+  { name: 'Development', href: '/nextjs-developer' },
+  { name: 'LinkedIn services', href: '/linkedin-lead-generation' },
   { name: 'Community', href: '/#skool-community', sectionId: 'skool-community' },
 ]
 
@@ -36,8 +36,17 @@ export default function Navigation() {
         menuButtonRef.current?.focus()
       }
     }
+    const dismiss = (event: Event) => {
+      if (event.target instanceof Element && !event.target.closest('.site-navigation')) setIsOpen(false)
+    }
     window.addEventListener('keydown', handleKeyDown)
-    return () => window.removeEventListener('keydown', handleKeyDown)
+    document.addEventListener('pointerdown', dismiss)
+    document.addEventListener('focusin', dismiss)
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown)
+      document.removeEventListener('pointerdown', dismiss)
+      document.removeEventListener('focusin', dismiss)
+    }
   }, [isOpen])
 
   useEffect(() => {
@@ -76,6 +85,7 @@ export default function Navigation() {
 
   return (
     <nav
+      aria-label="Main"
       className="site-navigation fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-4"
     >
       <div className="container-custom">
@@ -87,7 +97,7 @@ export default function Navigation() {
           }`}
         >
           {/* Logo */}
-          <Link href="/#home" className="inline-flex items-center gap-3 text-2xl font-bebas">
+          <Link href="/#home" onClick={() => setIsOpen(false)} className="inline-flex items-center gap-3 text-2xl font-bebas">
             <Image
               src="/images/brand-logo.png"
               alt="Ghufran Hasan logo"
@@ -99,10 +109,11 @@ export default function Navigation() {
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden items-center gap-3 xl:flex 2xl:gap-5">
-            {navItems.map((item) => (
+          <div className="ml-auto mr-4 hidden items-center gap-4 min-[881px]:flex">
+            {navItems.slice(0, 3).map((item) => (
               <Link
                 key={item.name}
+                onClick={() => setIsOpen(false)}
                 href={item.href}
                 prefetch={false}
                 aria-current={pathname === item.href ? 'page' : item.sectionId && visibleActiveSection === item.sectionId ? 'location' : undefined}
@@ -115,7 +126,7 @@ export default function Navigation() {
                 {item.name}
               </Link>
             ))}
-            <Button href="/free-audit" variant="primary" className="px-5 py-2.5 text-sm">Free Review</Button>
+            <Link href="/free-audit" onClick={() => setIsOpen(false)} className="inline-flex min-h-11 items-center rounded-lg bg-orange-500 px-5 font-semibold text-purple-950 hover:bg-orange-600">Free review</Link>
           </div>
 
           {/* Mobile Menu Button */}
@@ -123,7 +134,7 @@ export default function Navigation() {
             ref={menuButtonRef}
             type="button"
             onClick={() => setIsOpen(!isOpen)}
-            className="rounded-lg p-2 text-white transition-colors hover:bg-white/8 xl:hidden"
+            className="rounded-lg p-2.5 text-white transition-colors hover:bg-white/8"
             aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={isOpen}
             aria-controls="mobile-navigation"
@@ -141,17 +152,17 @@ export default function Navigation() {
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
               transition={{ duration: 0.3 }}
-              className="overflow-hidden xl:hidden"
+              className="ml-auto max-w-md overflow-hidden min-[881px]:max-w-xs"
             >
               <div className="mt-2 flex max-h-[calc(100svh-6.5rem)] flex-col gap-2 overflow-y-auto overscroll-contain rounded-xl border border-orange-500/20 bg-purple-950/95 p-4 shadow-[0_20px_60px_rgba(0,0,0,0.42)] backdrop-blur-xl">
-                {navItems.map((item) => (
+                {navItems.map((item, index) => (
                   <Link
                     key={item.name}
                     href={item.href}
                     prefetch={false}
                     onClick={() => setIsOpen(false)}
                     aria-current={pathname === item.href ? 'page' : item.sectionId && visibleActiveSection === item.sectionId ? 'location' : undefined}
-                    className={`rounded-lg px-3 py-2.5 transition-colors ${
+                    className={`rounded-lg px-3 py-2.5 transition-colors ${index < 3 ? 'min-[881px]:hidden' : ''} ${
                       pathname === item.href || (item.sectionId && visibleActiveSection === item.sectionId)
                         ? 'bg-orange-500/12 text-orange-200'
                         : 'text-white/80 hover:bg-orange-500/10 hover:text-orange-300'
@@ -160,7 +171,7 @@ export default function Navigation() {
                     {item.name}
                   </Link>
                 ))}
-                <Button href="/free-audit" variant="primary" className="w-full" onClick={() => setIsOpen(false)}>Request Free Review</Button>
+                <Button href="/free-audit" variant="primary" className="w-full min-[881px]:hidden" onClick={() => setIsOpen(false)}>Free review</Button>
               </div>
             </motion.div>
           )}

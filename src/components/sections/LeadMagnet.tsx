@@ -16,7 +16,7 @@ export default function LeadMagnet() {
         Find the first gap between LinkedIn attention and your website enquiry path.
       </p>
       <ul className="my-5 space-y-2.5 text-sm text-white/80">
-        {['Your profile promise', 'Your website message', 'Your next-step clarity'].map((item) => (
+        {['Your profile promise', 'Your website message, if available', 'Your next-step clarity'].map((item) => (
           <li key={item} className="flex items-center gap-2.5"><Check size={16} className="shrink-0 text-orange-400" aria-hidden="true" />{item}</li>
         ))}
       </ul>
@@ -26,7 +26,7 @@ export default function LeadMagnet() {
       >
         Request free review <ArrowRight size={17} aria-hidden="true" />
       </Link>
-      <p className="mt-3 text-center text-xs leading-6 text-white/60">One application. No pressure.</p>
+      <p className="mt-3 text-center text-xs leading-6 text-white/60">One fix by email. No call required.</p>
     </aside>
   )
 }

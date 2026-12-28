@@ -78,14 +78,14 @@ export default function ProofPage() {
           <figure className="mt-10">
             <Image
               src="/images/work/personal-rebuild.webp"
-              alt="Actual current Ghufran Hasan website showing the LinkedIn conversion headline, enquiry CTA and development link"
+              alt="December 2026 Ghufran Hasan website showing the LinkedIn conversion headline, enquiry CTA and development link"
               width={1440}
               height={900}
               sizes="(min-width: 1280px) 1200px, calc(100vw - 32px)"
               className="h-auto w-full rounded-lg border border-white/15"
             />
             <figcaption className="mt-3 text-sm leading-7 text-white/60">
-              Current personal website, captured on 27 December 2026. This is implementation
+              Personal website before the intake update, captured on 27 December 2026. This is implementation
               evidence, not a historical baseline screenshot or a client result.
             </figcaption>
           </figure>

@@ -1,81 +1,41 @@
-import { SKOOL_COMMUNITY_URL, skoolAccess } from '@/data/community'
 import { enquiryLinks } from '@/data/enquiries'
 
-type Offer = {
-  id: 'review' | 'audit' | 'sprint' | 'addons'
-  title: string
-  price: string
-  style: string
-  description: string
-  cta: string
-  href: string
-  points: string[]
-  community: { label: string; description: string }
-  communityHref?: string
-  featured?: boolean
-}
-
-export const conversionOffers: Offer[] = [
+export const conversionOffers = [
   {
     id: 'review',
-    title: 'Free Funnel Review',
-    price: 'Free',
-    style: 'Qualification first',
-    description:
-      'A short application to identify one visible obstacle between LinkedIn attention and an enquiry.',
-    cta: 'Request Free Review',
     href: enquiryLinks.review,
-    points: ['Short application', 'One visible leak', 'One practical next step'],
-    community: skoolAccess.review,
-    communityHref: SKOOL_COMMUNITY_URL,
+    title: 'Free Funnel Review',
+    question: 'Where might a buyer hesitate?',
+    price: 'Free',
+    description:
+      'I’ll check your LinkedIn profile and, if you have one, the page you send prospects to.',
+    delivery: 'One observation and one fix by email. No call required.',
+    cta: 'Get my free review',
+    tab: 'Free review',
   },
   {
     id: 'audit',
-    title: 'Conversion Audit',
-    price: '$300',
-    style: 'Recorded diagnosis',
-    description:
-      'A deeper review of your profile promise, website message, CTA flow and trust gaps, with fixes in priority order.',
-    cta: 'Start With Paid Audit',
     href: enquiryLinks.audit,
-    points: [
-      'Recorded diagnosis in 2-3 business days',
-      'Copy and CTA recommendations',
-      'Implementation direction, not a page build',
-    ],
-    community: skoolAccess.audit,
+    title: 'Conversion Audit',
+    question: 'What should my team fix first?',
+    price: '$300',
+    description:
+      'Get a recorded walkthrough and a prioritised list of copy and CTA changes your team can make.',
+    delivery:
+      'Usually 2–3 business days after scope and inputs are confirmed. Page build excluded.',
+    cta: 'Request the $300 audit',
+    tab: '$300 audit',
   },
   {
     id: 'sprint',
-    title: 'LinkedIn-to-Website Conversion Sprint',
-    price: 'Starts from $1,200',
-    style: 'Focused implementation',
-    description:
-      'About 10 business days for one primary offer, one conversion page and a clearer enquiry path, after scope and inputs are ready.',
-    cta: 'Plan My Sprint',
     href: enquiryLinks.sprint,
-    points: [
-      'Conversion copy, design and page build',
-      'Enquiry flow and CTA tracking',
-      'Launch walkthrough',
-    ],
-    community: skoolAccess.sprint,
-    featured: true,
-  },
-  {
-    id: 'addons',
-    title: 'Optional Add-ons',
-    price: 'Custom',
-    style: 'Additional scope',
+    title: 'LinkedIn-to-Website Conversion Sprint',
+    question: 'Can you build the page for me?',
+    price: 'From $1,200',
     description:
-      'Lead magnet setup, audit form, email capture, confirmation page and follow-up flow when the core path needs more support.',
-    cta: 'Discuss Add-ons',
-    href: '/contact#add-ons',
-    points: [
-      'Checklist or assessment',
-      'Email capture and follow-up',
-      'Skool bridge or onboarding flow',
-    ],
-    community: skoolAccess.addons,
+      'I’ll write, design and build one page for one offer, then test the enquiry path and CTA tracking.',
+    delivery: 'About 10 business days once scope, access and materials are ready.',
+    cta: 'Plan my sprint',
+    tab: 'Sprint from $1,200',
   },
-]
+] as const

@@ -7,7 +7,6 @@ import GoogleAnalytics from '@/components/analytics/GoogleAnalytics'
 import SiteAnalyticsTracker from '@/components/analytics/SiteAnalyticsTracker'
 import ActivityTrackerProvider from '@/components/ActivityTrackerProvider'
 import CookieBanner from '@/components/CookieBanner'
-import CookiePreferencesModal from '@/components/CookiePreferencesModal'
 import AdaptiveConversionPrompt from '@/components/AdaptiveConversionPrompt'
 
 export default function AppShell({ children, footer }: { children: React.ReactNode; footer: React.ReactNode }) {
@@ -22,13 +21,12 @@ export default function AppShell({ children, footer }: { children: React.ReactNo
     <ActivityTrackerProvider>
       <Navigation />
       <main className="overflow-x-clip">{children}</main>
+      {!['/', '/pricing', '/work', '/free-audit'].includes(pathname) && <CookieBanner />}
+      <AdaptiveConversionPrompt />
       {footer}
       <StickyCTA />
       <SiteAnalyticsTracker />
       <GoogleAnalytics />
-      <AdaptiveConversionPrompt />
-      <CookieBanner />
-      <CookiePreferencesModal />
     </ActivityTrackerProvider>
   )
 }

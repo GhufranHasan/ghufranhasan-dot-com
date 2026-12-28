@@ -13,16 +13,16 @@ are preserved. No deployment is performed by this change.
 - Increment `CONSENT_VERSION` in `src/lib/consent.ts` when a material policy change
   requires a fresh choice. Unknown, malformed, expired and future-dated choices
   grant no optional permission.
-- Analytics and marketing default off. Accept All and Essential Only have equal
-  prominence. Customize Preferences supports independent category choices.
+- Analytics and marketing default off. Accept and Reject have equal prominence.
+  Customize offers analytics alone or both; disabling analytics also clears marketing.
 - Marketing alone does not activate analytics. Attribution requires both categories.
 - Do Not Track (`1`) and Global Privacy Control disable both optional categories.
   The browser checks its signals; the endpoint separately checks DNT/Sec-GPC headers.
-- Cookie settings in the footer reopens a native, keyboard-accessible dialog.
+- Cookie settings in the footer reopens an inline, keyboard-accessible fieldset.
   Withdrawal is broadcast to other open tabs, with focus/visibility checks as well.
-- The banner is fixed-position, not inserted into page flow. It does not reserve
-  or remove document space. Main headings are server rendered and are not hidden.
-- Consent/adaptive overlays hide while the mobile navigation is open so links remain
+- The banner and expanded preferences occupy document space after the hero,
+  introduction or form. Other public pages place it before the footer.
+- Consent/adaptive controls hide while the mobile navigation is open so links remain
   reachable on short viewports. Analytics fetches and the Google loader suppress
   referrer headers; full URLs and contact query text are not forwarded in those headers.
 - On withdrawal, local signal and visitor/session keys are removed, accessible
@@ -116,16 +116,13 @@ shown alongside them. No different pricing is applied to different visitors.
 
 ## Enquiry Selection
 
-Priority: manual choice, then an explicit allowlisted URL intent, then consented
-last CTA/interest recommendation, then the existing free-review default. Focusing
-or editing the intake locks its current selection against later signal changes.
-Unknown/array query values cannot select an arbitrary service.
+The URL is authoritative. Activity can suggest links but cannot select a form.
+The default is a free review. Unknown or repeated intents show choices without a form.
 
 - `?intent=audit`: existing $300 application.
 - `?intent=sprint`: existing sprint application.
-- `?intent=review`: explicitly choose the free review.
-- `?intent=dev`: separate five-prompt project brief/email path, without LinkedIn
-  requirements or the conversion application endpoint. The brief is lazy-loaded.
+- `?intent=free` or `?intent=review`: explicitly choose the free review.
+- `?intent=dev`: redirects to the separate `/contact#development` brief path.
 
 The canonical stays `/free-audit`. Existing three-offer JSON-LD is unchanged; the
 conversion services remain visible as selectable options. Selecting development
@@ -175,7 +172,7 @@ payment, lead qualification or price signal.
 Created:
 `src/lib/consent.ts`, `activity-tracker.ts`, `conversion-engine.ts`,
 `tracking-events.ts`, `lead-scoring.ts`; `src/components/ActivityTrackerProvider.tsx`,
-`CookieBanner.tsx`, `CookiePreferencesModal.tsx`, `AdaptiveConversionPrompt.tsx`;
+`CookieBanner.tsx` (including inline preferences), `AdaptiveConversionPrompt.tsx`;
 `tests/consent-tracking.test.mjs`, `tests/e2e/consent-tracking.spec.ts`; this document.
 
 Updated:

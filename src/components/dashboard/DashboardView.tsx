@@ -496,11 +496,13 @@ function AuditRequestCard({
   request,
   isUpdating,
   onStatusChange,
+  onRetryMail,
   onDelete,
 }: {
   request: AuditRequest
   isUpdating: boolean
   onStatusChange: (id: string, status: string) => void
+  onRetryMail: (id: string) => void
   onDelete: (request: AuditRequest) => void
 }) {
   return (
@@ -508,15 +510,21 @@ function AuditRequestCard({
       <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-3">
-            <h3 className="wrap-anywhere text-base font-semibold text-white">{request.name}</h3>
+            <h3 className="wrap-anywhere text-base font-semibold text-white">{request.name || request.engagement_intent}</h3>
             <span className={`rounded-full border px-3 py-1 text-xs font-semibold ${statusClass(request.status)}`}>
               {statusLabels[request.status] || request.status}
             </span>
           </div>
           <p className="mt-2 wrap-anywhere text-sm text-white/55">{request.email}</p>
           <p className="mt-3 max-w-3xl text-sm leading-relaxed text-white/70">
-            {request.agency_service || 'No service description provided.'}
+            {request.agency_service || (request.website_url ? 'Profile and website' : 'Profile only')}
           </p>
+          {(request.review_owner_pending || request.review_confirmation_pending) && (
+            <div className="mt-3 flex flex-wrap items-center gap-3 text-sm text-orange-200">
+              Pending: {[request.review_owner_pending && 'owner notification', request.review_confirmation_pending && 'confirmation'].filter(Boolean).join(', ')}
+              <button type="button" disabled={isUpdating} onClick={() => onRetryMail(request.id)} className="min-h-11 underline disabled:opacity-50">Retry pending email</button>
+            </div>
+          )}
         </div>
 
         <label className="text-xs font-semibold uppercase tracking-wider text-white/45">
@@ -551,7 +559,7 @@ function AuditRequestCard({
           ['Intent', request.engagement_intent || 'Not provided'],
           ['Submitted', formatFullDate(request.created_at)],
         ].map(([label, value]) => (
-          <div key={label} className="border-b border-white/8 py-3">
+          value && <div key={label} className="border-b border-white/8 py-3">
             <dt className="text-[11px] font-semibold uppercase text-white/45">
               {label}
             </dt>
@@ -681,10 +689,26 @@ export default function DashboardView({ data, view }: { data: DashboardData; vie
     setUpdatingId('')
   }
 
+  const handleRetryMail = async (id: string) => {
+    setUpdatingId(id)
+    await runAction(async () => {
+      const response = await dashboardFetch(`/api/dashboard/audit-requests/${id}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'retry-review-email' }),
+      })
+      const result = await response.json()
+      if (!response.ok || !result.accepted) throw new Error(result.error || 'Could not confirm email.')
+      setAuditRequests((current) => current.map((row) => row.id === id
+        ? { ...row, review_owner_pending: false, review_confirmation_pending: false } : row))
+    }, 'Resend accepted the pending email.')
+    setUpdatingId('')
+  }
+
   const handleDeleteAuditRequest = async (request: AuditRequest) => {
     if (
       !window.confirm(
-        `Delete the audit application from ${request.name}? This is permanent.`
+        `Delete the audit application from ${request.name || request.email}? This is permanent.`
       )
     ) {
       return
@@ -848,7 +872,7 @@ export default function DashboardView({ data, view }: { data: DashboardData; vie
               </div>
               <section aria-labelledby="recent-applications-title" className="border-t border-white/10 pt-6">
                 <div className="mb-4 flex items-center justify-between gap-3"><h2 id="recent-applications-title" className="text-base font-semibold text-white">Recent applications</h2><Link href={dashboardHref('leads', data.periodDays)} className="inline-flex min-h-11 items-center gap-2 text-sm text-orange-300">View leads<ArrowUpRight size={15} /></Link></div>
-                {auditRequests.length ? <ul className="divide-y divide-white/8">{auditRequests.slice(0, 4).map((lead) => <li key={lead.id} className="flex flex-wrap items-center justify-between gap-3 py-4"><div className="min-w-0"><p className="wrap-anywhere text-sm font-medium text-white">{lead.name}</p><p className="mt-1 wrap-anywhere text-xs text-white/50">{lead.email}</p></div><span className={`rounded-md border px-2.5 py-1 text-xs ${statusClass(lead.status)}`}>{statusLabels[lead.status] || lead.status}</span></li>)}</ul> : <EmptyState title="No applications in this period" text="New Funnel Review applications will appear here." />}
+                {auditRequests.length ? <ul className="divide-y divide-white/8">{auditRequests.slice(0, 4).map((lead) => <li key={lead.id} className="flex flex-wrap items-center justify-between gap-3 py-4"><div className="min-w-0"><p className="wrap-anywhere text-sm font-medium text-white">{lead.name || lead.engagement_intent}</p><p className="mt-1 wrap-anywhere text-xs text-white/50">{lead.email}</p></div><span className={`rounded-md border px-2.5 py-1 text-xs ${statusClass(lead.status)}`}>{statusLabels[lead.status] || lead.status}</span></li>)}</ul> : <EmptyState title="No applications in this period" text="New Funnel Review applications will appear here." />}
               </section>
             </>}
 
@@ -962,6 +986,7 @@ export default function DashboardView({ data, view }: { data: DashboardData; vie
                       request={request}
                       isUpdating={updatingId === request.id}
                       onStatusChange={handleStatusChange}
+                      onRetryMail={handleRetryMail}
                       onDelete={handleDeleteAuditRequest}
                     />
                   ))}

@@ -30,6 +30,8 @@ function routeWithStorage(save, env = {}, fetch) {
         NextResponse: { json: (data, init) => new Response(JSON.stringify(data), init) },
       },
       '@/data/auditOptions': options,
+      '@/lib/security/enquiry': loadServerModule('src/lib/security/enquiry.ts'),
+      '@/lib/auditMail': loadServerModule('src/lib/auditMail.ts', { env, globals: { fetch } }),
       '@/data/enquiries': enquiries,
       '@/lib/lead-scoring': { buildLeadContext: () => null },
       '@/lib/security/request': security,

@@ -12,7 +12,6 @@ export default function StickyCTA() {
   const [isVisible, setIsVisible] = useState(true)
   const [isMobile, setIsMobile] = useState(false)
   const [hasLeftHero, setHasLeftHero] = useState(false)
-  const [isContactVisible, setIsContactVisible] = useState(false)
 
   useEffect(() => {
     const updateVisibility = () => {
@@ -28,28 +27,11 @@ export default function StickyCTA() {
     }
   }, [])
 
-  useEffect(() => {
-    const contactSection = document.getElementById('contact')
-
-    if (!contactSection) {
-      return
-    }
-
-    const observer = new IntersectionObserver(
-      ([entry]) => setIsContactVisible(entry.isIntersecting),
-      { threshold: 0.12 }
-    )
-
-    observer.observe(contactSection)
-    return () => observer.disconnect()
-  }, [pathname])
-
   if (
     !ready || !consent || consent.analytics || preferencesOpen || !isMobile ||
     !isVisible ||
     !hasLeftHero ||
-    (pathname === '/' && isContactVisible) ||
-    ['/free-audit', '/thank-you', '/nextjs-developer', '/contact', '/pricing', '/privacy'].includes(
+    ['/', '/work', '/free-audit', '/thank-you', '/nextjs-developer', '/contact', '/pricing', '/privacy'].includes(
       pathname
     )
   ) {

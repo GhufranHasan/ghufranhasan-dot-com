@@ -15,16 +15,10 @@ test('community is a secondary path with real, crawlable links and unchanged pri
   await page.goto('/')
   await expect(page.locator('html')).toHaveCSS('scroll-behavior', 'auto')
   const hero = page.locator('#home')
-  await expect(hero.locator('h1')).toContainText('Your LinkedIn gets attention.')
-  await expect(hero.locator('h1')).toContainText('Your website should turn it into enquiries.')
-  await expect(hero.getByRole('link', { name: 'Request Free Review', exact: true })).toHaveAttribute('href', '/free-audit')
-  await expect(hero.getByRole('link', { name: 'See a Sample Audit' })).toHaveAttribute('href', '#audit-examples')
-  await expect(hero.getByRole('link', { name: /Implementation clients also get Skool/ })).toHaveAttribute('href', '#skool-community')
-  const branch = hero.getByRole('link', { name: /Optional nurture path/ })
-  await expect(branch).toContainText('Website Bridge Page')
-  await expect(branch).toContainText('Skool Community')
-  await expect(branch).toHaveAttribute('href', '#skool-community')
-
+  await expect(hero.locator('h1')).toHaveText('Turn LinkedIn visits into qualified agency enquiries.')
+  await expect(hero.getByRole('link', { name: 'Get my free review' })).toHaveAttribute('href', '/free-audit')
+  await expect(hero.getByRole('link', { name: 'See a sample review' })).toHaveAttribute('href', '/#audit-examples')
+  await page.getByRole('button', { name: 'Open navigation menu' }).click()
   const community = page.locator('#skool-community')
   await expect(community).toHaveCount(1)
   await expect(community.locator('ul > li')).toHaveCount(4)
@@ -50,22 +44,24 @@ test('homepage and detailed pricing agree on each package access level', async (
   for (const path of ['/', '/pricing']) {
     await page.goto(path)
     const cards = page.locator('#packages article')
-    await expect(cards).toHaveCount(4)
-    for (const [index, access] of Object.values(skoolAccess).entries()) {
-      await expect(cards.nth(index)).toContainText(access.label)
-      await expect(cards.nth(index)).toContainText(access.description)
+    await expect(cards).toHaveCount(3)
+    const extras = page.locator('#packages #addons')
+    await extras.locator('summary').click()
+    for (const access of Object.values(skoolAccess)) {
+      await expect(extras).toContainText(access.label)
+      await expect(extras).toContainText(access.description)
     }
     await expect(cards.nth(0)).toContainText('Free Funnel Review')
-    await expect(cards.nth(0).getByRole('link', { name: 'Apply for free community access' })).toHaveAttribute('href', SKOOL_COMMUNITY_URL)
+    await expect(extras.getByRole('link', { name: 'Apply for community access' })).toHaveAttribute('href', SKOOL_COMMUNITY_URL)
     await expect(cards.nth(1)).toContainText('$300')
-    await expect(cards.nth(1)).toContainText('2-3 business days')
-    await expect(cards.nth(2)).toContainText('Starts from $1,200')
+    await expect(cards.nth(1)).toContainText('2–3 business days')
+    await expect(cards.nth(2)).toContainText('From $1,200')
     await expect(cards.nth(2)).toContainText('10 business days')
-    await expect(cards.nth(2)).toContainText('one primary offer, one conversion page')
-    await expect(cards.nth(3)).toContainText('Custom')
+    await expect(cards.nth(2)).toContainText('one page for one offer')
+    await expect(extras).toContainText('Custom')
     await expect(page.locator('#skool-community')).toHaveCount(1)
     if (SKOOL_COMMUNITY_URL === '/#skool-community-link') {
-      await cards.first().getByRole('link', { name: 'Apply for free community access' }).click()
+      await extras.getByRole('link', { name: 'Apply for community access' }).click()
       await expect(page).toHaveURL(/\/#skool-community-link$/)
       await expect(page.locator('#skool-access-title')).toBeInViewport()
     }
@@ -128,7 +124,7 @@ for (const width of [360, 390, 412, 820, 1024, 1440]) {
       expect(clipped, `${selector} has clipped content`).toEqual([])
     }
     if ([390, 1440].includes(width)) {
-      for (const selector of ['#skool-community', '#packages', '.hero-journey-dock']) {
+      for (const selector of ['#skool-community', '#packages', '#audit-examples']) {
         await page.locator(selector).screenshot({ path: testInfo.outputPath(`${selector.slice(1)}-${width}.png`), style: '.site-navigation, nextjs-portal { visibility: hidden !important; }' })
       }
     }

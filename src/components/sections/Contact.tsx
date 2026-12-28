@@ -18,7 +18,7 @@ export default function Contact() {
             Just clarity.
           </p>
           <p className="mt-3 text-sm leading-7 text-white/65">
-            No booking required. An optional clarity call is available after submission.
+            One fix by email. No call or website required.
           </p>
         </div>
         <div className="flex shrink-0 flex-col gap-3">

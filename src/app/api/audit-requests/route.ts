@@ -23,16 +23,8 @@ import {
   isSameOriginRequest,
 } from '@/lib/security/request'
 
-const WINDOW_MS = 60_000
-const MAX_REQUESTS_PER_WINDOW = 3
-const rateLimitStore = new Map<string, { count: number; resetAt: number }>()
-
-type ResendResult = {
-  message?: string
-  error?: {
-    message?: string
-  }
-}
+import { isEnquiryRateLimited } from '@/lib/security/enquiry'
+import { cleanEnvValue, escapeHtml, sendEmail } from '@/lib/auditMail'
 
 const validBusinessTypes = new Set<string>(businessTypes)
 const validAverageClientValues = new Set<string>(averageClientValues)
@@ -50,24 +42,8 @@ const validEngagementIntents = new Set<string>([
 
 const isValidEmail = (email: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
 
-const isRateLimited = (key: string) => {
-  const now = Date.now()
-  const current = rateLimitStore.get(key)
-
-  if (!current || current.resetAt <= now) {
-    rateLimitStore.set(key, { count: 1, resetAt: now + WINDOW_MS })
-    return false
-  }
-
-  current.count += 1
-  rateLimitStore.set(key, current)
-  return current.count > MAX_REQUESTS_PER_WINDOW
-}
-
 const cleanText = (value: unknown, maxLength: number) =>
   typeof value === 'string' ? value.trim().slice(0, maxLength) : ''
-
-const cleanEnvValue = (value: string | undefined) => value?.trim().replace(/^['"]|['"]$/g, '') || ''
 
 const parseHttpUrl = (value: string) => {
   try {
@@ -75,65 +51,6 @@ const parseHttpUrl = (value: string) => {
     return url.protocol === 'http:' || url.protocol === 'https:' ? url : null
   } catch {
     return null
-  }
-}
-
-const escapeHtml = (value: string) =>
-  value.replace(
-    /[&<>"']/g,
-    (character) =>
-      ({
-        '&': '&amp;',
-        '<': '&lt;',
-        '>': '&gt;',
-        '"': '&quot;',
-        "'": '&#039;',
-      })[character] ?? character
-  )
-
-async function sendEmail(payload: { from: string; to: string; subject: string; html: string }) {
-  const apiKey = cleanEnvValue(process.env.RESEND_API_KEY)
-  if (!apiKey) return false
-
-  try {
-    const response = await fetch('https://api.resend.com/emails', {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify(payload),
-      signal: AbortSignal.timeout(10_000),
-    })
-
-    if (!response.ok) {
-      const result = (await response.json().catch(() => ({}))) as ResendResult
-      console.error('Audit email delivery error:', {
-        status: response.status,
-        message: result.error?.message || result.message || 'Unknown Resend error',
-      })
-
-      // If domain verification failed (403), fallback to onboarding@resend.dev
-      if (response.status === 403 && payload.from !== 'onboarding@resend.dev') {
-        const retry = await fetch('https://api.resend.com/emails', {
-          method: 'POST',
-          headers: {
-            Authorization: `Bearer ${apiKey}`,
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({ ...payload, from: 'onboarding@resend.dev' }),
-          signal: AbortSignal.timeout(10_000),
-        })
-        return retry.ok
-      }
-
-      return false
-    }
-
-    return true
-  } catch (error) {
-    console.error('Audit email network error:', error)
-    return false
   }
 }
 
@@ -148,7 +65,7 @@ export async function POST(request: NextRequest) {
     }
 
     const ip = getClientIp(request)
-    if (isRateLimited(ip)) {
+    if (isEnquiryRateLimited(ip)) {
       return NextResponse.json(
         { error: 'Too many applications. Please wait a minute and try again.' },
         { status: 429 }

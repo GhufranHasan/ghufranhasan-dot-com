@@ -10,22 +10,24 @@ import {
 
 export type AuditRequestRecord = {
   id: string
-  name: string
+  name: string | null
   email: string
   linkedin_url: string
-  website_url: string
-  agency_service: string
-  business_type: string
-  average_client_value: string
-  current_lead_source: string
-  traffic_snapshot?: string
-  desired_website_action?: string
-  main_problem: string
-  desired_outcome: string
-  timeline: string
-  implementation_budget: string
+  website_url: string | null
+  agency_service: string | null
+  business_type: string | null
+  average_client_value: string | null
+  current_lead_source: string | null
+  traffic_snapshot?: string | null
+  desired_website_action?: string | null
+  main_problem: string | null
+  desired_outcome: string | null
+  timeline: string | null
+  implementation_budget: string | null
   engagement_intent: string
-  what_tried?: string
+  what_tried?: string | null
+  review_owner_pending?: boolean | null
+  review_confirmation_pending?: boolean | null
   status: string
   created_at: string
   updated_at?: string
