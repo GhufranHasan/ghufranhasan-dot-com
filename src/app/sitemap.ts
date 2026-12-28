@@ -1,121 +1,45 @@
 import type { MetadataRoute } from 'next'
-import { resourceUpdatedDate } from '@/data/resourceGuides'
-
-const siteUrl = 'https://ghufranhasan.com'
-const latestContentUpdate = '2026-10-27'
+import { resourceGuides, resourceUpdatedDate } from '@/data/resourceGuides'
+import { rankingUpdatedIsoDate } from '@/data/linkedinWebsiteExamples'
+import { siteUrl } from '@/lib/seo/metadata'
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  // These pages received substantive scope, intake, architecture or identity changes.
+  const pages = [
+    { path: '/', modified: '2026-12-27', priority: 1 },
+    { path: '/services', modified: '2026-12-27', priority: 0.9 },
+    { path: '/nextjs-developer', modified: '2026-12-27', priority: 0.9 },
+    { path: '/linkedin-lead-generation', modified: '2026-12-27', priority: 0.9 },
+    { path: '/linkedin-website-funnel', modified: '2026-12-27', priority: 0.85 },
+    { path: '/free-audit', modified: '2026-12-27', priority: 0.9 },
+    { path: '/pricing', modified: '2026-12-27', priority: 0.85 },
+    { path: '/process', modified: '2026-12-27', priority: 0.8 },
+    { path: '/work', modified: '2026-12-27', priority: 0.8 },
+    { path: '/proof', modified: '2026-12-27', priority: 0.8 },
+    { path: '/about', modified: '2026-12-27', priority: 0.8 },
+    { path: '/contact', modified: '2026-12-27', priority: 0.8 },
+    { path: '/faq', modified: '2026-12-27', priority: 0.75 },
+    { path: '/resources', modified: '2026-12-27', priority: 0.75 },
+    { path: '/blog', modified: '2026-12-27', priority: 0.7 },
+    { path: '/resources/linkedin-website-funnel-checklist', modified: '2026-12-27', priority: 0.8 },
+    { path: '/privacy', modified: '2026-12-27', priority: 0.4 },
+    // Retain the research edition date; this release does not re-score the websites.
+    { path: '/linkedin-website-examples', modified: rankingUpdatedIsoDate, priority: 0.7 },
+  ]
   return [
-    {
-      url: siteUrl,
-      lastModified: latestContentUpdate,
-      changeFrequency: 'monthly',
-      priority: 1,
-    },
-    {
-      url: `${siteUrl}/free-audit`,
-      lastModified: latestContentUpdate,
-      changeFrequency: 'monthly',
-      priority: 0.9,
-    },
-    {
-      url: `${siteUrl}/services`,
-      lastModified: latestContentUpdate,
-      changeFrequency: 'monthly',
-      priority: 0.88,
-    },
-    {
-      url: `${siteUrl}/process`,
-      lastModified: latestContentUpdate,
-      changeFrequency: 'monthly',
-      priority: 0.82,
-    },
-    {
-      url: `${siteUrl}/proof`,
-      lastModified: latestContentUpdate,
-      changeFrequency: 'monthly',
-      priority: 0.82,
-    },
-    {
-      url: `${siteUrl}/pricing`,
-      lastModified: latestContentUpdate,
-      changeFrequency: 'monthly',
-      priority: 0.84,
-    },
-    {
-      url: `${siteUrl}/faq`,
-      lastModified: latestContentUpdate,
-      changeFrequency: 'monthly',
-      priority: 0.76,
-    },
-    {
-      url: `${siteUrl}/contact`,
-      lastModified: latestContentUpdate,
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: `${siteUrl}/linkedin-website-funnel`,
-      lastModified: latestContentUpdate,
-      changeFrequency: 'monthly',
-      priority: 0.85,
-    },
-    {
-      url: `${siteUrl}/work`,
-      lastModified: latestContentUpdate,
-      changeFrequency: 'monthly',
-      priority: 0.72,
-    },
-    {
-      url: `${siteUrl}/case-studies`,
-      lastModified: latestContentUpdate,
-      changeFrequency: 'monthly',
-      priority: 0.72,
-    },
-    {
-      url: `${siteUrl}/blog`,
+    ...pages.map((page) => ({
+      url: new URL(page.path, siteUrl).href,
+      lastModified: page.modified,
+      changeFrequency: 'monthly' as const,
+      priority: page.priority,
+    })),
+    // Guide body editions are unchanged; new navigation links do not reset their dates.
+    ...resourceGuides.map((guide) => ({
+      url: `${siteUrl}${guide.href}`,
       lastModified: resourceUpdatedDate,
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
-    {
-      url: `${siteUrl}/website-conversion-strategy`,
-      lastModified: resourceUpdatedDate,
-      images: [`${siteUrl}/images/resources/website-decision-path-3d.webp`],
-      changeFrequency: 'monthly',
+      images: [`${siteUrl}${guide.image}`],
+      changeFrequency: 'monthly' as const,
       priority: 0.74,
-    },
-    {
-      url: `${siteUrl}/linkedin-profile-optimization`,
-      lastModified: resourceUpdatedDate,
-      images: [`${siteUrl}/images/resources/linkedin-profile-blueprint-3d.webp`],
-      changeFrequency: 'monthly',
-      priority: 0.74,
-    },
-    {
-      url: `${siteUrl}/cta-funnel-clarity`,
-      lastModified: resourceUpdatedDate,
-      images: [`${siteUrl}/images/resources/cta-enquiry-flow-3d.webp`],
-      changeFrequency: 'monthly',
-      priority: 0.74,
-    },
-    {
-      url: `${siteUrl}/linkedin-website-examples`,
-      lastModified: latestContentUpdate,
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
-    {
-      url: `${siteUrl}/resources/linkedin-website-funnel-checklist`,
-      lastModified: latestContentUpdate,
-      changeFrequency: 'monthly',
-      priority: 0.82,
-    },
-    {
-      url: `${siteUrl}/resources`,
-      lastModified: resourceUpdatedDate,
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
+    })),
   ]
 }

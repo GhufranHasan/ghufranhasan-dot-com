@@ -1,57 +1,66 @@
-import { createPageMetadata } from '@/lib/seo/metadata'
 import Link from 'next/link'
 import { ArrowRight, Library } from 'lucide-react'
 import ResourcePageHeader from '@/components/resources/ResourcePageHeader'
 import ResourceCards from '@/components/resources/ResourceCards'
 import ResourceCollectionSchema from '@/components/resources/ResourceCollectionSchema'
-import { resourceGuides, resourceTools } from '@/data/resourceGuides'
-
-const pageTitle = 'LinkedIn-to-Website Conversion Resources'
-const pageDescription = 'Practical resources for auditing your website, studying LinkedIn personal brand websites, and turning LinkedIn attention into qualified website leads.'
+import { resourceTools } from '@/data/resourceGuides'
+import { createPageMetadata } from '@/lib/seo/metadata'
 
 export const metadata = createPageMetadata({
-  title: pageTitle,
-  description: pageDescription,
-  path: "/resources",
-  image: { url: '/images/resources/funnel-checklist-cover-3d-social.jpg', width: 1200, height: 630, alt: resourceTools[0].imageAlt },
+  title: 'Free Funnel Tools & Website Examples',
+  description:
+    'Use a free ten-point LinkedIn funnel checklist, inspect the website comparison study or prepare a five-prompt MVP brief. No email gate for the tools.',
+  path: '/resources',
+  image: {
+    url: '/images/resources/funnel-checklist-cover-3d-social.jpg',
+    width: 1200,
+    height: 630,
+    alt: resourceTools[0].imageAlt,
+  },
 })
-
 export default function ResourcesPage() {
   return (
     <article className="pt-20">
-      <ResourceCollectionSchema name={pageTitle} path="/resources" items={[...resourceTools, ...resourceGuides]} />
+      <ResourceCollectionSchema
+        name="Free Funnel Tools and Website Examples"
+        path="/resources"
+        items={resourceTools}
+      />
       <ResourcePageHeader
-        title="LinkedIn-to-website conversion resources."
-        description="A focused library for LinkedIn-active service businesses. Diagnose the journey with a checklist, study public examples, or explore one of the three practical guides."
+        title="Tools for a clearer website or product brief"
+        description="Review your LinkedIn-to-website journey, inspect public examples or define the smallest useful software release. These tools are available without an email gate."
         badge="Resources"
         icon={Library}
-        breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Resources', href: '/resources' }]}
+        breadcrumbs={[
+          { label: 'Home', href: '/' },
+          { label: 'Resources', href: '/resources' },
+        ]}
         image={resourceTools[0].headerImage}
-        imageAlt="Transparent 3D workbook, checklist clipboard, and orange pen for the resource library."
+        imageAlt="Conceptual 3D workbook, checklist and orange pen for the resource library."
       />
-
-      <section className="texture-dots neon-purple py-12 md:py-16" aria-labelledby="resource-tools">
+      <section id="resource-tools" className="texture-dots neon-purple py-12 md:py-16">
         <div className="container-custom">
-          <p className="text-sm font-semibold text-orange-300">Start with a diagnosis</p>
-          <h2 id="resource-tools" className="mb-7 mt-2 text-2xl font-medium text-white md:text-3xl">See the journey with fresh eyes</h2>
-          <ResourceCards items={resourceTools} eagerImages={2} />
+          <h2 className="mb-8 text-3xl font-bebas text-white">
+            Start with a checklist, a real example or a brief
+          </h2>
+          <ResourceCards items={resourceTools} />
         </div>
       </section>
-      <section className="neon-deep border-t border-white/10 py-12 md:py-16" aria-labelledby="resource-guides">
-        <div className="container-custom">
-          <p className="text-sm font-semibold text-orange-300">Go deeper, one handoff at a time</p>
-          <h2 id="resource-guides" className="mb-7 mt-2 text-2xl font-medium text-white md:text-3xl">From first impression to enquiry</h2>
-          <ResourceCards items={resourceGuides} />
-        </div>
-      </section>
-      <section className="texture-band neon-deep border-t border-orange-500/20 py-12 md:py-16">
-        <div className="container-custom flex flex-col justify-between gap-6 md:flex-row md:items-center">
-          <div className="max-w-2xl">
-            <h2 className="text-2xl font-medium text-white md:text-3xl">Want a review of your own website?</h2>
-            <p className="mt-3 leading-7 text-white/70">Share your LinkedIn profile and website. I will look for the first conversion gap worth fixing.</p>
+      <section id="resource-guides" className="neon-deep border-t border-white/10 py-12">
+        <div className="container-custom flex flex-col justify-between gap-5 md:flex-row md:items-center">
+          <div>
+            <h2 className="text-2xl font-bebas text-white">
+              Prefer the reasoning behind the tools?
+            </h2>
+            <p className="mt-3 max-w-2xl leading-7 text-white/70">
+              The dated profile, website and CTA guides are collected in the blog.
+            </p>
           </div>
-          <Link href="/free-audit" className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 self-start rounded-lg bg-orange-500 px-6 py-3 font-semibold text-purple-950 hover:bg-orange-600">
-            Request Free Review <ArrowRight size={18} aria-hidden="true" />
+          <Link
+            href="/blog"
+            className="inline-flex min-h-11 items-center gap-2 text-orange-300 hover:underline"
+          >
+            Read the guides <ArrowRight size={17} aria-hidden="true" />
           </Link>
         </div>
       </section>

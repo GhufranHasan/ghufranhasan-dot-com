@@ -3,9 +3,11 @@ import Link from 'next/link'
 import { ArrowRight, ChartLine, ClipboardList, Pen, Rocket } from 'lucide-react'
 import Breadcrumbs from '@/components/ui/Breadcrumbs'
 import SectionBadge from '@/components/ui/SectionBadge'
+import AfterClickPath from '@/components/sections/AfterClickPath'
+import DeliverablesPreview from '@/components/sections/DeliverablesPreview'
 
 export const metadata = createPageMetadata({
-  title: 'Process | LinkedIn-to-Website Conversion Sprint',
+  title: 'LinkedIn Landing Page Process',
   description: 'A detailed look at the audit, strategy, design, build, launch, and tracking process behind the LinkedIn-to-Website Conversion Sprint.',
   path: "/process",
 })
@@ -13,7 +15,7 @@ export const metadata = createPageMetadata({
 const steps = [
   {
     icon: ClipboardList,
-    title: 'Audit the current path',
+    title: 'Diagnose the current path',
     id: 'diagnosis',
     timeline: '1 day',
     description:
@@ -65,11 +67,11 @@ export default function ProcessPage() {
               Process
             </SectionBadge>
             <h1 className="text-4xl font-bebas leading-tight text-white md:text-6xl">
-              How the LinkedIn-to-Website Path Gets Fixed
+              How I plan, build and test your LinkedIn landing page
             </h1>
             <p className="mx-auto mt-6 max-w-3xl text-lg leading-relaxed text-white/70">
               The homepage shows the short version. This page explains the full
-              process from diagnosis to launch.
+              process from diagnosis to launch. The roughly 10-business-day sprint starts only once scope, access and materials are ready. Stage timings are indicative, not separate fixed deadlines.
             </p>
           </div>
         </div>
@@ -109,6 +111,8 @@ export default function ProcessPage() {
         </div>
       </section>
 
+      <AfterClickPath />
+      <DeliverablesPreview />
       <section className="texture-band neon-deep py-16 md:py-20">
         <div className="container-custom text-center">
           <h2 className="text-3xl font-bebas text-white md:text-5xl">

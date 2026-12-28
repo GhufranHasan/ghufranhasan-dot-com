@@ -4,10 +4,11 @@ import { ArrowRight, HelpCircle, MessageCircle } from 'lucide-react'
 import Breadcrumbs from '@/components/ui/Breadcrumbs'
 import SectionBadge from '@/components/ui/SectionBadge'
 import { faqs, getFaqPlainAnswer } from '@/data/faqs'
+import JsonLd from '@/components/JsonLd'
 
 export const metadata = createPageMetadata({
-  title: 'FAQ | LinkedIn-to-Website Funnel Optimization',
-  description: 'Full FAQ for LinkedIn-active agencies, consultants, and coaches considering a LinkedIn-to-website Funnel Review, conversion audit, or implementation sprint.',
+  title: 'Web Development & LinkedIn FAQs',
+  description: 'Answers about Next.js development, Supabase, inbound LinkedIn support, the free review, $300 audit, one-page sprint and optional Skool community access.',
   path: "/faq",
 })
 
@@ -27,12 +28,7 @@ const faqSchema = {
 export default function FAQPage() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(faqSchema).replace(/</g, '\\u003c'),
-        }}
-      />
+      <JsonLd data={faqSchema} />
 
       <article className="pt-20">
         <header className="texture-grid neon-deep border-b border-orange-500/20 py-16 md:py-24">
@@ -48,12 +44,11 @@ export default function FAQPage() {
                 Full FAQ
               </SectionBadge>
               <h1 className="text-4xl font-bebas leading-tight text-white md:text-6xl">
-                Questions Before You Request a Funnel Review
+                Questions about development and LinkedIn conversion
               </h1>
               <p className="mx-auto mt-6 max-w-3xl text-lg leading-relaxed text-white/70">
-                The homepage shows only the five most important questions. This page
-                gives the full answer set so serious buyers can understand the offer,
-                scope, fit, timeline, and next step.
+                Clear answers about the offer, scope, fit, timeline, optional Skool
+                community support, and the next step before you commit.
               </p>
             </div>
           </div>
@@ -101,6 +96,7 @@ export default function FAQPage() {
           </div>
         </section>
 
+        <div className="neon-deep py-7"><div className="container-custom flex flex-wrap gap-6"><Link href="/pricing#compare" className="inline-flex min-h-11 items-center text-orange-300 hover:underline">Compare the free review, $300 audit and sprint</Link><Link href="/contact#development" className="inline-flex min-h-11 items-center text-orange-300 hover:underline">Send a development brief without LinkedIn</Link></div></div>
         <section className="texture-band neon-deep py-16 md:py-20">
           <div className="container-custom">
             <div className="mx-auto max-w-3xl rounded-2xl border border-orange-500/25 bg-purple-950/55 p-7 text-center md:p-10">

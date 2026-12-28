@@ -1,4 +1,11 @@
 @import "tailwindcss";
+
+body:has(.site-navigation [aria-expanded="true"]) .site-cookie-banner,
+body:has(.site-navigation [aria-expanded="true"]) .site-adaptive-prompt {
+  visibility: hidden;
+  pointer-events: none;
+}
+
 
 /* 1. Google Fonts Import */
 /* @import url('https://fonts.googleapis.com'); */

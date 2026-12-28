@@ -1,101 +1,81 @@
-import { createPageMetadata } from '@/lib/seo/metadata'
 import Link from 'next/link'
-import { ArrowRight, BadgeDollarSign, CheckCircle2 } from 'lucide-react'
-import Breadcrumbs from '@/components/ui/Breadcrumbs'
-import SectionBadge from '@/components/ui/SectionBadge'
+import { BadgeDollarSign } from 'lucide-react'
+import ResourcePageHeader from '@/components/resources/ResourcePageHeader'
+import Packages from '@/components/sections/Packages'
+import OfferComparison from '@/components/sections/OfferComparison'
+import SkoolCommunity from '@/components/sections/SkoolCommunity'
+import { createPageMetadata } from '@/lib/seo/metadata'
 
 export const metadata = createPageMetadata({
-  title: 'Pricing | Free Review, Conversion Audit, Conversion Sprint',
-  description: 'Pricing path for the Free Funnel Review, $300 Conversion Audit, LinkedIn-to-Website Conversion Sprint starting from $1,200, and custom add-ons.',
-  path: "/pricing",
+  title: 'Funnel Audit & Landing Page Pricing',
+  description:
+    'Compare a free funnel review, a $300 recorded audit and a LinkedIn landing page sprint starting from $1,200. Custom development is quoted separately.',
+  path: '/pricing',
 })
-
-const offers = [
-  {
-    title: 'Free Funnel Review',
-    price: 'Free',
-    description:
-      'For LinkedIn-active agencies, consultants, and coaches who want to find the biggest visible leak between attention and website enquiries.',
-    bullets: ['Qualified intake', 'One observed risk', 'One practical next step'],
-  },
-  {
-    title: 'Conversion Audit',
-    price: '$300',
-    description:
-      'A paid diagnosis with a recorded breakdown, priority fixes, CTA recommendations, and implementation roadmap. Credited toward the sprint when there is fit.',
-    bullets: ['Recorded Loom', 'Copy and CTA fixes', '$300 credit toward sprint'],
-  },
-  {
-    title: 'LinkedIn-to-Website Conversion Sprint',
-    price: 'Starts from $1,200',
-    description:
-      'A focused 10-day sprint to align your LinkedIn promise, website message, CTA path, and enquiry flow.',
-    bullets: ['Focused buyer path', 'Copy, design, and website build', 'CTA and form tracking'],
-  },
-  {
-    title: 'Optional Add-ons',
-    price: 'Custom',
-    description:
-      'Lead magnet setup, audit form, email capture, confirmation page, and follow-up flow when the core path needs more support.',
-    bullets: ['Checklist or assessment', 'Email capture', 'Follow-up path'],
-  },
-]
 
 export default function PricingPage() {
   return (
     <article className="pt-20">
-      <header className="texture-grid neon-deep border-b border-orange-500/20 py-16 md:py-24">
-        <div className="container-custom">
-          <Breadcrumbs
-            items={[
-              { label: 'Home', href: '/#home' },
-              { label: 'Pricing', href: '/pricing' },
-            ]}
-          />
-          <div className="mx-auto max-w-4xl text-center">
-            <SectionBadge icon={BadgeDollarSign} className="mb-6">
-              Pricing
-            </SectionBadge>
-            <h1 className="text-4xl font-bebas leading-tight text-white md:text-6xl">
-              Clear starting prices, flexible scope
-            </h1>
-            <p className="mx-auto mt-6 max-w-3xl text-lg leading-relaxed text-white/70">
-              Use the free review to qualify the path, the $300 audit for deeper
-              diagnosis, and the sprint when the implementation is worth building.
-            </p>
-          </div>
-        </div>
-      </header>
-
-      <section className="texture-dots neon-purple py-16 md:py-24">
-        <div className="container-custom">
-          <div className="grid gap-6 lg:grid-cols-4">
-            {offers.map((offer) => (
-              <article key={offer.title} className="glass-card border-orange-500/20 p-6">
-                <h2 className="text-2xl font-bebas text-white">{offer.title}</h2>
-                <p className="mt-3 text-3xl font-bold text-orange-400">{offer.price}</p>
-                <p className="mt-4 text-sm leading-relaxed text-white/68">{offer.description}</p>
-                <ul className="mt-5 space-y-2">
-                  {offer.bullets.map((bullet) => (
-                    <li key={bullet} className="flex items-start gap-2 text-sm text-white/72">
-                      <CheckCircle2 size={15} className="mt-0.5 shrink-0 text-orange-400" />
-                      {bullet}
-                    </li>
-                  ))}
-                </ul>
-              </article>
-            ))}
-          </div>
-
-          <div className="mt-12 text-center">
-            <Link
-              href="/free-audit#request-audit"
-              className="inline-flex items-center justify-center gap-2 rounded-lg bg-linear-to-r from-orange-500 to-orange-600 px-7 py-4 font-bold text-white transition-all hover:shadow-glow-hover"
-            >
-              Request Free Review
-              <ArrowRight size={18} />
-            </Link>
-          </div>
+      <ResourcePageHeader
+        title="Clear starting prices, different scopes"
+        description="Choose a free review for one visible obstacle, a $300 audit for deeper diagnosis, or a sprint from $1,200 to implement a focused LinkedIn landing page."
+        badge="Pricing"
+        icon={BadgeDollarSign}
+        breadcrumbs={[
+          { label: 'Home', href: '/' },
+          { label: 'Pricing', href: '/pricing' },
+        ]}
+        image="/images/resources/funnel-checklist-cover-header.webp"
+        imageAlt="Conceptual 3D checklist illustrating scope and delivery planning."
+      >
+        <Link
+          href="/nextjs-developer"
+          className="inline-flex min-h-11 items-center text-orange-300 hover:underline"
+        >
+          Building an app? Development has a separate project estimate.
+        </Link>
+      </ResourcePageHeader>
+      <Packages detailed />
+      <SkoolCommunity />
+      <OfferComparison />
+      <section className="texture-dots neon-purple py-14">
+        <div className="container-custom max-w-4xl">
+          <h2 className="text-3xl font-bebas text-white">Before you choose</h2>
+          <dl className="mt-6 divide-y divide-white/12">
+            <div className="py-5">
+              <dt className="text-lg font-semibold text-white">
+                Does the $300 audit include implementation?
+              </dt>
+              <dd className="mt-3 leading-7 text-white/70">
+                No. It includes a recorded diagnosis, suggested copy and CTA changes, and
+                prioritised fixes. The page build is a separate sprint from $1,200.
+              </dd>
+            </div>
+            <div className="py-5">
+              <dt className="text-lg font-semibold text-white">
+                When does the sprint timeline start?
+              </dt>
+              <dd className="mt-3 leading-7 text-white/70">
+                Plan for about 10 business days once scope, access and materials are ready. Extra
+                pages, custom software and larger integrations require a separate estimate.
+              </dd>
+            </div>
+            <div className="py-5">
+              <dt className="text-lg font-semibold text-white">
+                Does requesting an audit or sprint take payment?
+              </dt>
+              <dd className="mt-3 leading-7 text-white/70">
+                No. The intake records your selected service and context. Scope, availability and
+                payment arrangements are confirmed before paid work starts.
+              </dd>
+            </div>
+          </dl>
+          <Link
+            href="/faq"
+            className="mt-5 inline-flex min-h-11 items-center text-orange-300 hover:underline"
+          >
+            Read all service questions
+          </Link>
         </div>
       </section>
     </article>

@@ -1,88 +1,184 @@
-import { createPageMetadata } from '@/lib/seo/metadata'
+import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowRight, FileSearch, PanelsTopLeft, Rocket, ShieldCheck } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
+import JsonLd from '@/components/JsonLd'
 import Breadcrumbs from '@/components/ui/Breadcrumbs'
-import SectionBadge from '@/components/ui/SectionBadge'
+import { personalRebuild } from '@/data/personalRebuild'
+import { createPageMetadata, personId, siteUrl } from '@/lib/seo/metadata'
 
 export const metadata = createPageMetadata({
-  title: 'Proof | Conversion Thinking and Website Execution',
-  description: 'Proof assets, public teardown examples, website transformation logic, and implementation evidence behind Ghufran Hasan’s LinkedIn-to-website conversion work.',
-  path: "/proof",
+  title: 'My Website Rebuild: Decisions & Implementation',
+  description:
+    'A personal rebuild study of Ghufran Hasan’s website: messaging, enquiry flow, Next.js implementation, data handling and what can be measured after launch.',
+  path: '/proof',
+  type: 'article',
 })
-
-const proofItems = [
-  {
-    icon: PanelsTopLeft,
-    title: 'This website transformation',
-    text: 'The current site itself shows the conversion logic: one audience, one problem, one Funnel Review path, a simplified pricing ladder, and clear objection handling.',
-  },
-  {
-    icon: FileSearch,
-    title: 'Public teardown thinking',
-    text: 'Public website reviews show how I identify positioning mismatch, weak trust sequence, CTA confusion, and page-flow friction without claiming private client results.',
-  },
-  {
-    icon: Rocket,
-    title: 'Launch ability',
-    text: 'The work is not only advice. I can turn the strategy into polished pages, forms, tracking paths, and a launch-ready website journey.',
-  },
-]
-
 export default function ProofPage() {
   return (
     <article className="pt-20">
-      <header className="texture-grid neon-deep border-b border-orange-500/20 py-16 md:py-24">
+      <JsonLd
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'Article',
+          '@id': `${siteUrl}/proof#article`,
+          headline: 'How I rebuilt my own LinkedIn enquiry page',
+          description: 'Personal project implementation study, not a client conversion result.',
+          url: `${siteUrl}/proof`,
+          author: { '@id': personId },
+          dateModified: '2026-12-27',
+          image: `${siteUrl}/images/work/personal-rebuild.webp`,
+        }}
+      />
+      <header className="texture-grid neon-deep py-12 md:py-16">
         <div className="container-custom">
           <Breadcrumbs
             items={[
-              { label: 'Home', href: '/#home' },
-              { label: 'Proof', href: '/proof' },
+              { label: 'Home', href: '/' },
+              { label: 'Work', href: '/work' },
+              { label: 'Personal rebuild', href: '/proof' },
             ]}
           />
-          <div className="mx-auto max-w-4xl text-center">
-            <SectionBadge icon={ShieldCheck} className="mb-6">
-              Proof
-            </SectionBadge>
-            <h1 className="text-4xl font-bebas leading-tight text-white md:text-6xl">
-              Proof You Can Inspect Before You Buy
-            </h1>
-            <p className="mx-auto mt-6 max-w-3xl text-lg leading-relaxed text-white/70">
-              This page keeps proof honest: visible strategy, public teardown
-              thinking, and real implementation ability without pretending to have
-              client testimonials that are not available yet.
-            </p>
-          </div>
+          <p className="text-sm font-semibold text-orange-300">
+            Personal project / not a client result
+          </p>
+          <h1 className="mt-4 max-w-4xl text-4xl font-bebas text-white md:text-5xl">
+            How I rebuilt my own LinkedIn enquiry page
+          </h1>
+          <p className="mt-5 max-w-3xl leading-8 text-white/75">
+            This study explains my own design and implementation decisions. The comparison below is
+            qualitative: it is not an A/B test, a promised outcome or measured client growth.
+          </p>
+          <p className="mt-4 text-sm text-white/60">
+            Implementation notes updated <time dateTime="2026-12-27">27 December 2026</time>.{' '}
+            <Link href="/about" rel="author" className="text-orange-300 hover:underline">
+              By Ghufran Hasan
+            </Link>
+            .
+          </p>
         </div>
       </header>
-
-      <section className="texture-dots neon-purple py-16 md:py-24">
+      <section className="texture-dots neon-purple py-14">
         <div className="container-custom">
-          <div className="grid gap-6 lg:grid-cols-3">
-            {proofItems.map((item) => (
-              <article key={item.title} className="glass-card border-orange-500/20 p-6">
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-orange-500/10 text-orange-400">
-                  <item.icon size={24} />
-                </div>
-                <h2 className="mt-5 text-2xl font-bebas text-white">{item.title}</h2>
-                <p className="mt-3 text-sm leading-relaxed text-white/68">{item.text}</p>
-              </article>
+          <h2 className="text-3xl font-bebas text-white md:text-4xl">
+            What changed between the earlier direction and this version?
+          </h2>
+          <dl className="mt-8 grid gap-7 md:grid-cols-2">
+            {[
+              ['Earlier direction', personalRebuild.before],
+              ['The problem', personalRebuild.problem],
+              ['What I changed', personalRebuild.fix],
+              ['Current implementation', personalRebuild.after],
+            ].map(([title, text]) => (
+              <div key={title} className="border-l-2 border-orange-500/45 pl-5">
+                <dt className="font-semibold text-orange-300">{title}</dt>
+                <dd className="mt-3 leading-8 text-white/75">{text}</dd>
+              </div>
             ))}
+          </dl>
+          <figure className="mt-10">
+            <Image
+              src="/images/work/personal-rebuild.webp"
+              alt="Actual current Ghufran Hasan website showing the LinkedIn conversion headline, enquiry CTA and development link"
+              width={1440}
+              height={900}
+              sizes="(min-width: 1280px) 1200px, calc(100vw - 32px)"
+              className="h-auto w-full rounded-lg border border-white/15"
+            />
+            <figcaption className="mt-3 text-sm leading-7 text-white/60">
+              Current personal website, captured on 27 December 2026. This is implementation
+              evidence, not a historical baseline screenshot or a client result.
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+      <section id="implementation" className="neon-deep scroll-mt-28 py-14">
+        <div className="container-custom">
+          <h2 className="text-3xl font-bebas text-white md:text-4xl">
+            A working enquiry flow, not only a mockup
+          </h2>
+          <ol className="mt-8 grid gap-5 md:grid-cols-2">
+            {[
+              [
+                'Public intake',
+                'The selected free review, $300 audit or sprint intent is visible before submission. A website is optional for profile-only requests.',
+              ],
+              [
+                'Validation and storage',
+                'The API validates origin, payload and fields before creating a Supabase application record. The form keeps its values when saving fails.',
+              ],
+              [
+                'Email and confirmation',
+                'Resend handles notification and confirmation. The interface reports success after a confirmed save; booking a clarity call is optional.',
+              ],
+              [
+                'Private management',
+                'Owner authentication protects management routes. Enquiry records remain separate from behavioural analytics and are not exposed on this page.',
+              ],
+            ].map(([title, text], index) => (
+              <li key={title} className="border-t border-white/15 pt-5">
+                <h3 className="text-xl font-semibold text-white">
+                  0{index + 1} / {title}
+                </h3>
+                <p className="mt-3 leading-7 text-white/70">{text}</p>
+              </li>
+            ))}
+          </ol>
+          <div className="mt-7 flex flex-wrap gap-6">
+            <Link
+              href="/free-audit"
+              className="inline-flex min-h-11 items-center text-orange-300 hover:underline"
+            >
+              Inspect the public intake
+            </Link>
+            <Link
+              href="/resources/linkedin-website-funnel-checklist"
+              className="inline-flex min-h-11 items-center text-orange-300 hover:underline"
+            >
+              Try the working checklist
+            </Link>
+            <Link
+              href="/privacy"
+              className="inline-flex min-h-11 items-center text-orange-300 hover:underline"
+            >
+              Read the data-handling notice
+            </Link>
           </div>
-
-          <div className="mx-auto mt-12 max-w-4xl rounded-2xl border border-orange-500/25 bg-purple-950/50 p-7 text-center md:p-10">
-            <h2 className="text-3xl font-bebas text-white md:text-5xl">
-              Want a deeper comparison study?
+        </div>
+      </section>
+      <section className="texture-band neon-magenta py-14">
+        <div className="container-custom grid gap-8 md:grid-cols-2">
+          <div>
+            <h2 className="text-3xl font-bebas text-white">How I will judge the enquiry path</h2>
+            <p className="mt-4 leading-8 text-white/70">
+              Compare relevant landing sessions, CTA clicks, confirmed submissions and qualified
+              enquiries over matched periods. First-party records and Google Analytics can differ; a
+              click is not a lead, and a lead is not collected revenue.
+            </p>
+            <p className="mt-4 leading-8 text-white/70">
+              No conversion uplift, booked-call count or revenue result is claimed here. There is no
+              controlled before-and-after baseline or attributed client testimonial for this
+              rebuild.
+            </p>
+          </div>
+          <div>
+            <h2 className="text-3xl font-bebas text-white">
+              Apply the same discipline to one page
             </h2>
-            <p className="mx-auto mt-4 max-w-2xl text-white/68">
-              Review the LinkedIn personal brand website comparison page to see
-              how different websites handle positioning, proof, pricing, and CTA flow.
+            <p className="mt-4 leading-8 text-white/70">
+              The conversion sprint is a separate, scoped service. Software applications and larger
+              builds follow the development brief path.
             </p>
             <Link
-              href="/linkedin-website-examples"
-              className="mt-7 inline-flex items-center justify-center gap-2 rounded-lg border border-orange-500 px-7 py-4 font-bold text-white transition-all hover:bg-orange-500/10"
+              href="/linkedin-website-funnel"
+              className="mt-5 inline-flex min-h-11 items-center gap-2 text-orange-300 hover:underline"
             >
-              Read the comparison study
-              <ArrowRight size={18} />
+              Inspect the landing page sprint <ArrowRight size={17} aria-hidden="true" />
+            </Link>
+            <Link
+              href="/nextjs-developer"
+              className="mt-3 block min-h-11 text-orange-300 hover:underline"
+            >
+              Explore development services
             </Link>
           </div>
         </div>

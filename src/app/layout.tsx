@@ -10,7 +10,8 @@ export const metadata: Metadata = {
     default: 'LinkedIn-to-Website Conversion for Service Businesses | Ghufran Hasan',
     template: '%s | Ghufran Hasan',
   },
-  description: 'Ghufran Hasan helps LinkedIn-active service businesses diagnose and improve the handoff between LinkedIn positioning, website messaging, proof, and CTA.',
+  description:
+    'Ghufran Hasan helps LinkedIn-active service businesses diagnose and improve the handoff between LinkedIn positioning, website messaging, proof, and CTA.',
   keywords: [
     'personal brand website',
     'LinkedIn funnel strategist',
@@ -30,20 +31,18 @@ export const metadata: Metadata = {
     follow: true,
   },
   other: {
-    'geo.position': '51.5074;-0.1278',
-    'geo.region': 'GB',
-    'geo.placename': 'London',
-    'ICBM': '51.5074, -0.1278',
+    'geo.region': 'PK',
+    'geo.placename': 'Islamabad',
   },
 }
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className="scroll-smooth" data-scroll-behavior="smooth">
+    <html
+      lang="en"
+      className="scroll-smooth motion-reduce:scroll-auto"
+      data-scroll-behavior="smooth"
+    >
       <body className="antialiased">
         <div className="site-backdrop" aria-hidden="true" />
         <ClientProviders>

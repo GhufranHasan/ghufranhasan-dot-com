@@ -2,7 +2,9 @@ import { createPageMetadata } from '@/lib/seo/metadata'
 import { connection } from 'next/server'
 import { Database } from 'lucide-react'
 import DashboardLoginForm from '@/components/dashboard/DashboardLoginForm'
-import DashboardView from '@/components/dashboard/DashboardView'
+import DashboardWorkspace from '@/components/dashboard/DashboardWorkspace'
+import { normalizeDashboardView } from '@/lib/dashboard/navigation'
+import { getSocialSettingsState } from '@/lib/supabase/socialSettings'
 import {
   isDashboardAuthenticated,
   isDashboardConfigured,
@@ -64,7 +66,7 @@ function DashboardSetupNotice() {
 export default async function DashboardPage({
   searchParams,
 }: {
-  searchParams: Promise<{ period?: string | string[] }>
+  searchParams: Promise<{ period?: string | string[]; view?: string | string[] }>
 }) {
   await connection()
 
@@ -87,9 +89,10 @@ export default async function DashboardPage({
 
   const params = await searchParams
   const period = Array.isArray(params.period) ? params.period[0] : params.period
-  const dashboardData = await getDashboardData(
-    normalizeDashboardPeriod(period)
-  )
-
-  return <DashboardView data={dashboardData} />
+  const periodDays = normalizeDashboardPeriod(period)
+  const view = normalizeDashboardView(Array.isArray(params.view) ? params.view[0] : params.view)
+  if (view === 'settings') {
+    return <DashboardWorkspace view={view} period={periodDays} socialSettings={await getSocialSettingsState()} />
+  }
+  return <DashboardWorkspace view={view} period={periodDays} data={await getDashboardData(periodDays)} />
 }
