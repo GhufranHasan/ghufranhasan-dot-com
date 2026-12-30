@@ -107,7 +107,7 @@ Rules are evaluated in this order:
    `/free-audit?intent=audit#request-audit`, explicitly $300.
 5. Curious reader: one of the three retained guides or LinkedIn service explored,
    without form start. Recommend the free review and checklist.
-6. Community: score at least 3. Suggest the checklist and existing Skool link.
+6. Community: score at least 3. Suggest the checklist and Skool growth services.
 7. Otherwise no adaptive prompt. No generic urgency or invented scarcity is added.
 
 Prompts are dismissible, do not replace page headlines, and do not appear on intake,

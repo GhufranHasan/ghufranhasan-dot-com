@@ -174,10 +174,8 @@ made from mocked transactional email tests.
 - Submit/check `https://ghufranhasan.com/sitemap.xml` in Search Console. Inspect the
   new canonical URLs and monitor indexed pages, search queries and matched-period
   conversion data after deployment. Code changes cannot force rankings or citations.
-- Replace `SKOOL_COMMUNITY_URL` in `src/data/community.ts` when the actual public
-  community is ready. Its existing `/#skool-community-link` information fallback
-  still works; memberships, resource permissions and support boundaries require
-  separate setup in Skool.
+- The Skool link now points to client growth services at `/#skool-community`.
+  There is no community invitation to configure.
 - Add genuine client permission, quotes and measured outcomes when available.
   The personal rebuild does not establish conversion uplift, revenue, or client results.
 - Review privacy wording against actual provider regions, consent requirements,
