@@ -28,7 +28,7 @@ const secondaryFits = [
 
 export default function FitCheck() {
   return (
-    <section id="fit-check" className="texture-band neon-deep relative overflow-x-clip border-b border-white/[0.06] section-padding">
+    <section id="fit-check" className="scroll-mt-20 texture-band neon-deep relative overflow-x-clip border-b border-white/[0.06] section-padding">
       <div className="container-custom">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
@@ -71,7 +71,7 @@ export default function FitCheck() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.08 }}
-            className="glass-card rounded-xl border-white/10 p-6 transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-1 hover:border-white/20 hover:shadow-[0_18px_48px_rgba(0,0,0,0.26)] motion-reduce:hover:translate-y-0 md:p-8"
+            className="glass-card rounded-xl border-white/10 p-6 transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-1 hover:border-white/20 hover:shadow-[0_18px_48px_rgba(5,8,20,0.26)] motion-reduce:hover:translate-y-0 md:p-8"
           >
             <div className="mb-6 flex items-center gap-3">
               <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/5 text-white/55">

@@ -10,12 +10,12 @@ export default function Contact() {
       <div className="container-custom flex flex-col justify-between gap-7 lg:flex-row lg:items-center">
         <div className="max-w-2xl">
           <h2 className="text-3xl font-bebas text-white md:text-4xl">
-            Find the first gap worth fixing.
+            Where do visitors hesitate?
           </h2>
           <p className="mt-4 leading-7 text-white/75">
-            Start with a short application. I will look for one visible obstacle in your
-            LinkedIn-to-website journey and recommend a practical next step. No pitch. No pressure.
-            Just clarity.
+            I’ll follow the link from your LinkedIn profile and look for one thing that
+            could stop a visitor from enquiring or joining your Skool community.
+            No pitch. No pressure. Just clarity.
           </p>
           <p className="mt-3 text-sm leading-7 text-white/65">
             One fix by email. No call or website required.
@@ -24,7 +24,7 @@ export default function Contact() {
         <div className="flex shrink-0 flex-col gap-3">
           <Link
             href="/free-audit"
-            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-orange-500 px-6 py-3 font-semibold text-purple-950 hover:bg-orange-600"
+            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-orange-500 px-6 py-3 font-semibold text-purple-950 hover:bg-white"
           >
             Request Free Review <ArrowRight size={17} aria-hidden="true" />
           </Link>

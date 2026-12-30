@@ -607,36 +607,32 @@ addition to existing server/security regressions. The focused browser suite is
 loading, working anchors, compact footer, responsive headers, and accessibility.
 Use `--reporter=list` for a quick local check without generating an HTML report.
 
-## Skool Community Integration
+## Skool Growth Services
 
-Skool's original full-colour wordmark appears in the community heading and the
-hero support note. `SkoolLogo.tsx` preserves the mark's proportions and colours on
-a light backing; adjacent text supplies its accessible name. The SVG is local,
+The growth section uses the local Skool wordmark. `SkoolLogo.tsx` preserves
+the proportions and displays the mark in the site's white on a tinted backing.
+The section heading names the platform for screen readers. The SVG is local,
 small, and script-free, with no third-party request, embed, or animation. Source and
 checksum are recorded in `public/images/brands/README.md`; the refresh script is
 `scripts/prepare-skool-logo.mjs`. This identifies the platform without claiming
 an official partnership or changing the website's primary brand.
 
-The homepage keeps its primary headline and review/sample-audit CTAs. Community
-access is a secondary support benefit, not a replacement for the website sprint or
-a mandatory step before an application. The visitor-path diagram shows a separate
-optional website-bridge-to-Skool path.
+Ghufran helps clients grow their own free or paid communities. The homepage
+keeps the review and sample CTAs. No membership is offered or required.
 
 Reduced-motion visitors get immediate anchor navigation. The mobile menu can
 scroll within short viewports so every link remains reachable.
 
-- `src/data/community.ts` is the single source for `SKOOL_COMMUNITY_URL` and the
-  free, starter-resource, full-community, and optional-bridge descriptions.
-- Replace `SKOOL_COMMUNITY_URL` with the full HTTPS URL for your Skool community
-  once it is ready. Until then, links use `/#skool-community-link`, a real access
-  information anchor with an email enquiry to `ghufran@ghufranhasan.com`.
+- `src/data/community.ts` defines `SKOOL_SERVICES_URL` (the internal
+  `/#skool-community` anchor) and the service descriptions. No external invite
+  URL is needed. Services and Resources use native dropdowns from 881px up.
 - `SkoolCommunity.tsx` is a server-rendered value stack directly after packages on
   the homepage and pricing page. It adds no embeds, external scripts, new runtime
   dependencies, or account synchronization.
 - The review remains free, the recorded audit is $300 with 2-3 business-day
   delivery, and the roughly 10-business-day sprint starts from $1,200 once inputs
-  are ready. Skool bridge pages
-  and LinkedIn-to-Skool onboarding flows are optional scoped add-ons.
+  are ready. The page can promote a client's membership offer. Onboarding,
+  upgrade prompts and retention sequences are scoped separately.
 - `communityFaqs` is reused by the eight-item homepage FAQ and the full FAQ page;
   their existing JSON-LD automatically stays aligned with the displayed answers.
   Accordion answers use native visibility states, named regions, and heading-wrapped
@@ -644,13 +640,8 @@ scroll within short viewports so every link remains reachable.
 - Existing analytics automatically observes the new section and link clicks. No
   changes were made to the intake, database, dashboard authentication, or emails.
 
-Before inviting members, set up the actual Skool community, resources, and package
-access permissions. Website copy does not provision memberships or enforce Skool
-access levels. Agree post-launch support scope and response expectations before
-kickoff; community feedback does not imply unlimited implementation work.
-
 After a production build, run `npm run test:e2e -- tests/e2e/skool-community.spec.ts`
-for navigation, working fallback links, package consistency, FAQ/schema parity,
+for navigation, service enquiry links, package consistency, FAQ/schema parity,
 mobile/tablet layouts, keyboard access, and accessibility checks. QA analytics are
 intercepted; these checks do not send emails or create records.
 

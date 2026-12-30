@@ -414,7 +414,7 @@ test('the consent banner does not cover navigation on a short mobile viewport', 
   await expect(banner(page)).toBeHidden()
   const community = page
     .locator('#mobile-navigation')
-    .getByRole('link', { name: 'Community', exact: true })
+    .getByRole('link', { name: 'Skool growth', exact: true })
   await community.click()
   await expect(page).toHaveURL(/#skool-community$/)
   await expect(banner(page)).toBeVisible()

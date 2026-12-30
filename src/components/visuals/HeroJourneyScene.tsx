@@ -6,13 +6,13 @@ import type {
   BufferGeometry,
   Group,
   Material,
-  Mesh,
+  Line,
   Points,
   Scene,
   WebGLRenderer,
 } from 'three'
 
-type DisposableObject = Mesh | Points
+type DisposableObject = Line | Points
 
 export default function HeroJourneyScene() {
   const canvasRef = useRef<HTMLCanvasElement>(null)
@@ -66,9 +66,6 @@ export default function HeroJourneyScene() {
         return
       }
 
-      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      const isCompact = window.matchMedia('(max-width: 767px)').matches
-
       let renderer: WebGLRenderer
 
       try {
@@ -76,7 +73,7 @@ export default function HeroJourneyScene() {
           canvas,
           context,
           alpha: true,
-          antialias: !isCompact,
+          antialias: true,
           powerPreference: 'low-power',
         })
       } catch {
@@ -85,8 +82,8 @@ export default function HeroJourneyScene() {
         return
       }
 
-      renderer.setClearColor(0x000000, 0)
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, isCompact ? 1.15 : 1.5))
+      renderer.setClearColor(0x050814, 0)
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1))
       renderer.outputColorSpace = THREE.SRGBColorSpace
 
       const scene = new THREE.Scene()
@@ -96,90 +93,8 @@ export default function HeroJourneyScene() {
       const journey = new THREE.Group()
       scene.add(journey)
 
-      const pathPoints = [
-        new THREE.Vector3(-2.4, 1.05, 0.15),
-        new THREE.Vector3(-0.55, 0.2, 0.75),
-        new THREE.Vector3(1.2, 0.45, 0.1),
-        new THREE.Vector3(2.55, -0.95, 0.45),
-      ]
-      const path = new THREE.CatmullRomCurve3(pathPoints, false, 'catmullrom', 0.42)
-
-      const pathGlow = new THREE.Mesh(
-        new THREE.TubeGeometry(path, 80, 0.055, 8, false),
-        new THREE.MeshBasicMaterial({
-          color: 0xff8403,
-          transparent: true,
-          opacity: 0.08,
-          blending: THREE.AdditiveBlending,
-          depthWrite: false,
-        }),
-      )
-      const pathCore = new THREE.Mesh(
-        new THREE.TubeGeometry(path, 80, 0.014, 6, false),
-        new THREE.MeshBasicMaterial({
-          color: 0xffa33f,
-          transparent: true,
-          opacity: 0.72,
-          blending: THREE.AdditiveBlending,
-          depthWrite: false,
-        }),
-      )
-      journey.add(pathGlow, pathCore)
-
-      const nodeGroup = new THREE.Group()
-      const nodeProgress = [0, 0.52, 1]
-      const nodeColors = [0xff8403, 0xd54bba, 0xfefefe]
-      const nodeRings: Mesh[] = []
-
-      nodeProgress.forEach((progress, index) => {
-        const point = path.getPointAt(progress)
-        const node = new THREE.Mesh(
-          new THREE.IcosahedronGeometry(index === 1 ? 0.37 : 0.3, 1),
-          new THREE.MeshStandardMaterial({
-            color: nodeColors[index],
-            emissive: nodeColors[index],
-            emissiveIntensity: index === 2 ? 0.18 : 0.32,
-            metalness: 0.58,
-            roughness: 0.3,
-            transparent: true,
-            opacity: index === 2 ? 0.72 : 0.84,
-          }),
-        )
-        node.position.copy(point)
-        node.rotation.set(index * 0.35, index * 0.52, 0)
-
-        const ring = new THREE.Mesh(
-          new THREE.TorusGeometry(index === 1 ? 0.7 : 0.58, 0.018, 8, 48),
-          new THREE.MeshBasicMaterial({
-            color: nodeColors[index],
-            transparent: true,
-            opacity: 0.32,
-            blending: THREE.AdditiveBlending,
-            depthWrite: false,
-          }),
-        )
-        ring.position.copy(point)
-        ring.rotation.set(Math.PI / 2.7, index * 0.55, index * 0.2)
-        ring.userData.speed = 0.12 + index * 0.045
-
-        nodeGroup.add(node, ring)
-        nodeRings.push(ring)
-      })
-      journey.add(nodeGroup)
-
-      const signal = new THREE.Mesh(
-        new THREE.SphereGeometry(0.095, 16, 16),
-        new THREE.MeshBasicMaterial({
-          color: 0xffffff,
-          transparent: true,
-          opacity: 0.9,
-          blending: THREE.AdditiveBlending,
-          depthWrite: false,
-        }),
-      )
-      journey.add(signal)
-
-      const particleCount = isCompact || (navigator.hardwareConcurrency ?? 8) <= 4 ? 52 : 120
+      // The profile illustration shows the route. Only add depth behind it.
+      const particleCount = 120
       const particlePositions = new Float32Array(particleCount * 3)
 
       for (let index = 0; index < particleCount; index += 1) {
@@ -196,19 +111,18 @@ export default function HeroJourneyScene() {
       const particles = new THREE.Points(
         particleGeometry,
         new THREE.PointsMaterial({
-          color: 0xffb15a,
-          size: isCompact ? 0.024 : 0.032,
+          color: 0xff8403,
+          size: 0.036,
           transparent: true,
           opacity: 0.34,
-          blending: THREE.AdditiveBlending,
           depthWrite: false,
           sizeAttenuation: true,
         }),
       )
       journey.add(particles)
 
-      const grid = new THREE.GridHelper(9, 14, 0xff8403, 0x71365f)
-      grid.position.set(0, -2.2, -0.8)
+      const grid = new THREE.GridHelper(9, 16, 0xff8403, 0x60054a)
+      grid.position.set(0, -2.2, 0)
       grid.rotation.x = Math.PI * 0.06
       const gridMaterials = Array.isArray(grid.material) ? grid.material : [grid.material]
       gridMaterials.forEach((material) => {
@@ -217,14 +131,6 @@ export default function HeroJourneyScene() {
         material.depthWrite = false
       })
       journey.add(grid)
-
-      scene.add(new THREE.AmbientLight(0xffffff, 0.7))
-      const orangeLight = new THREE.PointLight(0xff8403, 12, 13)
-      orangeLight.position.set(-2, 2.6, 4)
-      scene.add(orangeLight)
-      const magentaLight = new THREE.PointLight(0xb3309f, 8, 12)
-      magentaLight.position.set(2.8, -1.2, 3)
-      scene.add(magentaLight)
 
       const timer = new THREE.Timer()
       timer.connect(document)
@@ -239,7 +145,6 @@ export default function HeroJourneyScene() {
         const compact = sceneRoot.clientWidth < 700
         journey.position.set(compact ? 0.15 : 2.65, compact ? -1.85 : -0.1, compact ? -0.8 : 0)
         journey.scale.setScalar(compact ? 0.72 : 0.95)
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio, compact ? 1.15 : 1.5))
       }
 
       const renderScene = () => {
@@ -260,7 +165,7 @@ export default function HeroJourneyScene() {
         }
 
         // Decorative motion does not need a full-rate GPU render loop.
-        const frameInterval = 1000 / 30
+        const frameInterval = 1000 / 24
         if (now - lastFrameTime < frameInterval) {
           animationFrame = window.requestAnimationFrame(animate)
           return
@@ -269,35 +174,17 @@ export default function HeroJourneyScene() {
 
         timer.update()
         const elapsed = timer.getElapsed()
-        const signalProgress = ((elapsed * 0.09) % 1 + 1) % 1
-        signal.position.copy(path.getPointAt(signalProgress))
-        const signalScale = 0.82 + Math.sin(elapsed * 4) * 0.18
-        signal.scale.setScalar(signalScale)
-
         journey.rotation.y += (pointerTarget.x * 0.12 - journey.rotation.y) * 0.025
         journey.rotation.x += (pointerTarget.y * 0.06 - journey.rotation.x) * 0.025
         particles.rotation.z = elapsed * 0.012
         particles.rotation.y = Math.sin(elapsed * 0.1) * 0.08
-        nodeGroup.children.forEach((child, index) => {
-          if (index % 2 === 0) {
-            child.rotation.y += 0.003 + index * 0.0002
-            child.rotation.x += 0.0015
-          }
-        })
-        nodeRings.forEach((ring) => {
-          ring.rotation.z = elapsed * Number(ring.userData.speed)
-        })
-
+        grid.position.z = Math.sin(elapsed * 0.25) * 0.4
         renderer.render(scene, camera)
         animationFrame = window.requestAnimationFrame(animate)
       }
 
       const startAnimation = () => {
         if (disposed || context.isContextLost()) return
-        if (prefersReducedMotion) {
-          renderScene()
-          return
-        }
         if (!animationFrame && isIntersecting && isDocumentVisible) {
           timer.reset()
           animationFrame = window.requestAnimationFrame(animate)
@@ -331,9 +218,7 @@ export default function HeroJourneyScene() {
       )
       intersectionObserver.observe(sceneRoot)
 
-      if (!prefersReducedMotion && window.matchMedia('(pointer: fine)').matches) {
-        window.addEventListener('pointermove', handlePointerMove, { passive: true })
-      }
+      window.addEventListener('pointermove', handlePointerMove, { passive: true })
       document.addEventListener('visibilitychange', handleVisibilityChange)
 
       disposeScene = () => {

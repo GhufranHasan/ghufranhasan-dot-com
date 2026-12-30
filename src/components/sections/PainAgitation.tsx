@@ -83,7 +83,7 @@ const fixes = [
 
 export default function PainAgitation() {
   return (
-    <section id="problem" className="texture-dots neon-purple relative overflow-hidden border-b border-white/[0.06] py-20 md:py-28">
+    <section id="problem" className="scroll-mt-20 texture-dots neon-purple relative overflow-hidden border-b border-white/[0.06] py-20 md:py-28">
       <div className="absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-orange-500/60 to-transparent" />
       <div className="container-custom relative z-10">
         <motion.div

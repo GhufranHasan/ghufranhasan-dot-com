@@ -1,134 +1,167 @@
 'use client'
 
-import { motion } from 'framer-motion'
-import { Button } from '@/components/ui/Button'
+import { useEffect, useRef, useState } from 'react'
+import { ChartLine, Check, ClipboardList, Clock, PenLine, Rocket, Route } from 'lucide-react'
 import SectionBadge from '@/components/ui/SectionBadge'
-import { ArrowRight, ClipboardList, ChartLine, Pen, Rocket, Route } from 'lucide-react'
+import FunnelDiagrams from './FunnelDiagrams'
 
 const steps = [
   {
-    label: 'Step 1',
-    title: 'Audit the current path',
-    description: 'I review your profile, website, offer, proof, and CTA to find where attention stops moving toward a qualified action.',
+    label: 'Audit',
+    id: 'diagnosis',
     icon: ClipboardList,
     timeline: '1 day',
-    details: ['Profile review', 'Website review', 'CTA friction map'],
-    deliverable: 'Friction map with the biggest observable risk and first fixes',
+    title: 'Find where buyers hesitate',
+    description: 'I follow your LinkedIn profile link, compare the promise with the landing page and test the enquiry form on mobile.',
+    output: 'A diagnosis of the first point of friction and a list of priority fixes.',
   },
   {
-    label: 'Step 2',
-    title: 'Map the conversion strategy',
-    description: 'We define the ICP, promise, page flow, and next step so every touchpoint says the same thing.',
+    label: 'Map',
+    id: 'strategy',
     icon: ChartLine,
-    timeline: '1-2 days',
-    details: ['Audience clarity', 'Offer positioning', 'Page structure'],
-    deliverable: 'Messaging alignment sheet and page-flow doc for the LinkedIn-to-website path',
+    timeline: '1–2 days',
+    title: 'Agree on one clear next step',
+    description: 'We pick one goal for your page. A buyer needs to see your work before sending a brief. A future member needs to see what they can learn before joining.',
+    output: 'A proposed headline, page outline and funnel map for your approval.',
   },
   {
-    label: 'Step 3',
-    title: 'Design and build',
-    description: 'I turn the strategy into copy, layout, and a responsive website section flow built for trust and action.',
-    icon: Pen,
-    timeline: '5-7 days',
-    details: ['Conversion copy', 'Mobile-friendly design', 'Website build'],
-    deliverable: 'Wireframe, copy structure, and responsive website build',
+    label: 'Build',
+    id: 'implementation',
+    icon: PenLine,
+    timeline: '5–7 days',
+    title: 'Write, design and build the page',
+    description: 'I turn the outline into copy, a responsive page and a working form or booking flow. You can try the complete journey before it goes live.',
+    output: 'A working preview of your conversion page on desktop and mobile.',
   },
   {
-    label: 'Step 4',
-    title: 'Launch and refine',
-    description: 'You get a launch-ready site, link flow, and walkthrough so you can drive LinkedIn traffic with confidence.',
+    label: 'Launch',
+    id: 'launch',
     icon: Rocket,
-    timeline: '1-2 days',
-    details: ['Final QA', 'Launch support', 'Walkthrough video'],
-    deliverable: 'Live website, launch checklist, and walkthrough video',
+    timeline: '1–2 days',
+    title: 'Test the handoff and go live',
+    description: 'I check the links, form delivery and tracking, then walk you through where enquiries arrive and how to spot drop-offs.',
+    output: 'A live page, launch checklist and walkthrough.',
   },
 ]
 
-export default function Process() {
+export default function Process({ detailed = false }: { detailed?: boolean }) {
+  const phases = useRef<HTMLOListElement>(null)
+  const rail = useRef<HTMLElement>(null)
+  const [active, setActive] = useState(0)
+  const Heading = detailed ? 'h2' : 'h3'
+
+  useEffect(() => {
+    const list = phases.current
+    const nav = rail.current
+    if (!list || !nav) return
+
+    // Only inspect the four rows while the timeline is in view, once per frame.
+    let frame = 0
+    const update = () => {
+      frame = 0
+      const threshold = nav.getBoundingClientRect().bottom + Math.min(130, Math.max(56, innerHeight * 0.14))
+      let current = 0
+      for (const [index, row] of Array.from(list.children).entries()) {
+        if (row.getBoundingClientRect().top > threshold) break
+        current = index
+      }
+      setActive(current)
+    }
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update)
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        schedule()
+        window.addEventListener('scroll', schedule, { passive: true })
+      } else {
+        window.removeEventListener('scroll', schedule)
+      }
+    })
+    observer.observe(list)
+    window.addEventListener('resize', schedule)
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('resize', schedule)
+      window.removeEventListener('scroll', schedule)
+      cancelAnimationFrame(frame)
+    }
+  }, [])
+
   return (
-    <section id="process" className="texture-dots neon-deep relative overflow-x-clip border-b border-white/[0.06] section-padding">
+    <section id="process" aria-label="Conversion sprint process" className="scroll-mt-20 bg-background pb-16 md:pb-20">
       <div className="container-custom">
-        <div className="grid gap-12 lg:grid-cols-[0.72fr_1.28fr] lg:gap-20">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="h-fit lg:sticky lg:top-28"
-          >
-            <SectionBadge icon={Route} className="mb-5">From diagnosis to launch</SectionBadge>
-            <h2 className="text-3xl font-bebas md:text-5xl">How I fix the funnel</h2>
-            <p className="mt-5 max-w-md text-lg leading-relaxed text-white/74">
-              A focused four-step process: diagnose the leak, align the message, build the path, and launch with one clear CTA.
-            </p>
-            <div className="mt-8 hidden items-center gap-3 text-sm text-white/58 lg:flex">
-              <span className="h-px w-12 bg-orange-500/60" />
-              10-day focused implementation
+        {!detailed && (
+          <div className="grid gap-6 pt-16 md:pt-24 lg:grid-cols-2 lg:items-end">
+            <div>
+              <SectionBadge icon={Route}>My process</SectionBadge>
+              <h2 className="mt-5 font-bebas text-4xl leading-tight text-white md:text-5xl">From audit to launch.</h2>
             </div>
-          </motion.div>
-
-          <div className="border-b border-white/10">
-            {steps.map((step, index) => (
-              <motion.article
-                key={step.label}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.08 }}
-                className="group grid gap-5 border-t border-white/10 py-8 transition-colors duration-300 hover:bg-white/[0.02] sm:grid-cols-[5rem_1fr] md:py-10"
-              >
-                <div className="flex items-start justify-between sm:block">
-                  <span className="text-4xl font-bebas text-orange-400/85">0{index + 1}</span>
-                  <div className="mt-4 flex h-11 w-11 items-center justify-center rounded-xl border border-orange-500/20 bg-orange-500/8 text-orange-400 transition-all group-hover:border-orange-500/45 group-hover:bg-orange-500/12">
-                    <step.icon size={20} />
-                  </div>
-                </div>
-
-                <div>
-                  <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-                    <div>
-                      <p className="text-xs font-semibold uppercase tracking-wider text-orange-300">{step.label}</p>
-                      <h3 className="mt-2 text-2xl font-bebas text-white md:text-3xl">{step.title}</h3>
-                    </div>
-                    <span className="w-fit rounded-full border border-orange-500/25 bg-orange-500/8 px-3 py-1 text-xs font-semibold text-orange-300">
-                      {step.timeline}
-                    </span>
-                  </div>
-                  <p className="mt-4 leading-relaxed text-white/72">{step.description}</p>
-                  <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2">
-                    {step.details.map((detail) => (
-                      <span key={detail} className="inline-flex items-center gap-2 text-sm text-white/64">
-                        <span className="h-1.5 w-1.5 rounded-full bg-orange-500" />
-                        {detail}
-                      </span>
-                    ))}
-                  </div>
-                  <div className="mt-6 border-l border-orange-500/40 pl-4">
-                    <p className="text-xs font-semibold uppercase tracking-wider text-orange-300">Deliverable</p>
-                    <p className="mt-1 text-sm leading-relaxed text-white/72">{step.deliverable}</p>
-                  </div>
-                </div>
-              </motion.article>
-            ))}
-
-            <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="grid gap-6 border-t border-white/10 py-9 sm:grid-cols-[1fr_auto] sm:items-center"
-            >
-              <div>
-                <h3 className="text-2xl font-bebas">Ready to find the risk in your current path?</h3>
-                <p className="mt-2 max-w-xl text-sm leading-relaxed text-white/70">
-                  Request a short review and I will show whether audit, implementation, or no project makes sense.
-                </p>
-              </div>
-              <Button href="/free-audit" variant="primary" className="w-full whitespace-nowrap sm:w-auto">
-                Request Free Review <ArrowRight size={17} />
-              </Button>
-            </motion.div>
+            <p className="max-w-lg leading-7 text-white/75 lg:justify-self-end">
+              A sprint takes about 10 business days once scope, access and materials are ready.
+              These estimates show how that time is spent.
+            </p>
           </div>
-        </div>
+        )}
+        <nav
+          ref={rail}
+          aria-label="Sprint phases"
+          className="sticky top-20 z-20 mt-5 border-b border-white/15 bg-background py-4 md:py-6"
+        >
+          <div className="relative grid grid-cols-4">
+            <div aria-hidden="true" className="absolute inset-x-[12.5%] top-[22px] h-px bg-white/30">
+              <div
+                className="h-0.5 origin-left bg-orange-500 motion-safe:transition-transform motion-safe:duration-300"
+                style={{ transform: `scaleX(${active / (steps.length - 1)})` }}
+              />
+            </div>
+            {steps.map(({ id, label }, index) => (
+              <a
+                key={id}
+                href={`#${id}`}
+                aria-current={active === index ? 'step' : undefined}
+                className="group relative flex flex-col items-center gap-2 text-sm font-medium text-white hover:text-orange-500 focus-visible:outline-orange-500 sm:text-base"
+              >
+                <span
+                  aria-hidden="true"
+                  className={`grid size-11 place-items-center rounded-full border font-semibold tabular-nums motion-safe:transition-colors ${index === active
+                    ? 'border-orange-500 bg-orange-500 text-background ring-1 ring-orange-500 ring-offset-4 ring-offset-background'
+                    : index < active
+                      ? 'border-orange-500 bg-background text-orange-500'
+                      : 'border-white/70 bg-background group-hover:border-orange-500'}`}
+                >
+                  {index < active ? <Check size={21} /> : `0${index + 1}`}
+                </span>
+                <span className={index <= active ? 'text-orange-500' : ''}>{label}</span>
+              </a>
+            ))}
+          </div>
+        </nav>
+        <ol ref={phases}>
+          {steps.map(({ id, icon: Icon, title, description, output, timeline, label }, index) => (
+            <li key={id} id={id} tabIndex={-1} className="scroll-mt-52 border-b border-white/15 focus-visible:outline-orange-500 md:scroll-mt-56">
+              <article className="grid gap-5 py-9 md:grid-cols-[1fr_2fr] md:gap-10 md:py-12">
+                <div className="flex items-center gap-3 self-start md:gap-4">
+                  <Icon aria-hidden="true" size={32} strokeWidth={1.5} className={index === active ? 'text-orange-500' : 'text-white/70'} />
+                  <div className="flex flex-1 items-center justify-between md:block">
+                    <p className="font-bebas text-xl font-medium">0{index + 1} / {label}</p>
+                    <p className="flex items-center gap-1.5 text-sm text-white/75 md:mt-1">
+                      <Clock size={14} aria-hidden="true" /> {timeline}
+                    </p>
+                  </div>
+                </div>
+                <div className="max-w-2xl">
+                  <Heading className="font-bebas text-2xl leading-tight text-balance md:text-3xl">{title}</Heading>
+                  <p className="mt-3 leading-7 text-white/75">{description}</p>
+                  <p className="mt-4 leading-7">
+                    <span className="font-semibold text-orange-500">You get: </span>{output}
+                  </p>
+                </div>
+                {id === 'strategy' && <FunnelDiagrams />}
+              </article>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   )

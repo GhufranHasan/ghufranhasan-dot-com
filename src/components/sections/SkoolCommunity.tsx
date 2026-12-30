@@ -1,41 +1,37 @@
+import Link from 'next/link'
 import {
   ArrowRight,
-  BookOpenCheck,
-  Mail,
-  MessageSquareText,
-  Route,
+  CalendarCheck,
+  LogIn,
+  Sparkles,
   Users,
 } from 'lucide-react'
 import SkoolLogo from '@/components/ui/SkoolLogo'
-import { SKOOL_COMMUNITY_URL } from '@/data/community'
 
 const benefits = [
   {
-    icon: MessageSquareText,
-    title: 'Feedback, not a dead end',
-    text: 'Direct feedback and Q&A during the sprint, with an ongoing place to ask about your conversion path after launch.',
-  },
-  {
-    icon: BookOpenCheck,
-    title: 'Useful assets you can reuse',
-    text: 'LinkedIn-to-website templates, checklists, and a teardown archive to support your next improvements.',
-  },
-  {
-    icon: Route,
-    title: 'A clear community bridge',
-    text: 'Step-by-step guidance for LinkedIn traffic, a focused website bridge page, and Skool onboarding when that path fits your offer.',
-  },
-  {
     icon: Users,
-    title: 'Keep making progress',
-    text: 'Peer accountability and practical conversion tips, without a constant content schedule or a course portal to manage.',
+    title: 'Promote your community',
+    text: 'I pair your LinkedIn headline and Featured link with a page that previews a real lesson, discussion or event from your community.',
+  },
+  {
+    icon: LogIn,
+    title: 'Onboard new members',
+    text: 'I connect sign-up to a welcome message and one first activity, like sharing a project for feedback. New members know where to start.',
+  },
+  {
+    icon: Sparkles,
+    title: 'Grow paid memberships',
+    text: 'I show what’s free, what your paid tier adds and what it costs. Members see an upgrade invitation when the extra support is relevant.',
+  },
+  {
+    icon: CalendarCheck,
+    title: 'Keep members active',
+    text: 'I plan follow-ups around milestones and recurring events. We use sign-ups, first contributions, upgrades and renewals to decide what to improve.',
   },
 ]
 
 export default function SkoolCommunity() {
-  const communityIsConfigured = SKOOL_COMMUNITY_URL !== '/#skool-community-link'
-  const AccessIcon = communityIsConfigured ? ArrowRight : Mail
-
   return (
     <section
       id="skool-community"
@@ -47,26 +43,25 @@ export default function SkoolCommunity() {
           <div>
             <div className="mb-5 flex flex-wrap items-center gap-3">
               <SkoolLogo decorative />
-              <span className="text-sm font-semibold text-orange-300">Why Skool is included</span>
+              <span className="text-sm font-semibold text-orange-500">Membership growth services</span>
             </div>
             <h2 id="skool-community-title" className="text-3xl font-bebas leading-tight text-white md:text-5xl">
-              A clearer path should keep working after launch.
+              Grow <em className="text-orange-500">your Skool community</em> from LinkedIn.
             </h2>
             <p className="mt-5 leading-relaxed text-white/74">
-              A useful next step for interested visitors who are not ready to apply,
-              and a support hub for clients who want to keep improving. Skool keeps
-              the conversation going instead of leaving you stranded after the build.
+              I help you attract the right people to your free or paid community, guide
+              them through sign-up and give them a reason to come back.
             </p>
-            <p className="mt-4 text-sm leading-relaxed text-white/68">
-              Your website sprint stands on its own. Community participation is
-              optional, and you do not need to run a community of your own.
+            <p className="mt-4 leading-relaxed text-white/80">
+              You run the community. I build the page and the onboarding steps that
+              help you scale membership without relying on one-to-one introductions.
             </p>
           </div>
 
           <ul className="grid gap-x-8 gap-y-7 sm:grid-cols-2">
             {benefits.map((benefit) => (
               <li key={benefit.title} className="border-t border-orange-500/25 pt-5">
-                <benefit.icon size={23} aria-hidden="true" className="mb-4 text-orange-400" />
+                <benefit.icon size={23} aria-hidden="true" className="mb-4 text-orange-500" />
                 <h3 className="text-lg font-semibold text-white">{benefit.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-white/72">{benefit.text}</p>
               </li>
@@ -74,42 +69,24 @@ export default function SkoolCommunity() {
           </ul>
         </div>
 
-        <div className="mt-10 flex flex-col gap-5 border-t border-white/10 pt-7 sm:flex-row sm:items-center sm:justify-between">
+        <div id="skool-community-link" className="mt-10 flex scroll-mt-28 flex-col gap-5 border-t border-white/10 pt-7 lg:flex-row lg:items-center lg:justify-between">
           <p className="max-w-xl text-sm leading-relaxed text-white/68">
-            Free access by application. Starter resources with the $300 audit.
-            Full access with the sprint. Support scope and response expectations
-            are agreed before kickoff, not an unlimited implementation retainer.
+            Send your LinkedIn profile and, if you have one, your sign-up page.
+            I’ll email one fix to try. Onboarding, upgrades and retention sequences are
+            custom add-ons to the website sprint.
           </p>
-          <a
-            href="/free-audit#request-audit"
-            className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-lg bg-linear-to-r from-orange-500 to-orange-600 px-6 py-3 font-semibold text-white transition-shadow hover:shadow-glow-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-400"
-          >
-            Request Free Review <ArrowRight size={17} aria-hidden="true" />
-          </a>
-        </div>
-
-        <aside
-          id="skool-community-link"
-          aria-labelledby="skool-access-title"
-          className="mt-7 flex scroll-mt-28 flex-col gap-4 border-l-2 border-orange-500/60 bg-orange-500/5 p-5 sm:flex-row sm:items-center sm:justify-between"
-        >
-          <div>
-            <h3 id="skool-access-title" className="font-semibold text-white">Interested in the Skool community?</h3>
-            <p className="mt-1 max-w-2xl text-sm leading-relaxed text-white/72">
-              Ask about access to the free community or the resources included with
-              your package. You do not need to request a website review just to ask.
-            </p>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+            <Link
+              href="/free-audit#request-audit"
+              className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-lg bg-orange-500 px-6 py-3 font-semibold text-background hover:bg-white transition-shadow hover:shadow-glow-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-500"
+            >
+              Request Free Review <ArrowRight size={17} aria-hidden="true" />
+            </Link>
+            <Link href="/contact#add-ons" className="inline-flex min-h-11 items-center gap-2 text-orange-500 hover:underline">
+              Discuss Skool onboarding <ArrowRight size={17} aria-hidden="true" />
+            </Link>
           </div>
-          <a
-            href={communityIsConfigured
-              ? SKOOL_COMMUNITY_URL
-              : 'mailto:ghufran@ghufranhasan.com?subject=Skool%20community%20access'}
-            className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-lg border border-orange-500/40 px-5 py-3 text-sm font-semibold text-orange-300 transition-colors hover:bg-orange-500/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-400"
-          >
-            {communityIsConfigured ? 'Join the Skool Community' : 'Ask about community access'}
-            <AccessIcon size={17} aria-hidden="true" />
-          </a>
-        </aside>
+        </div>
       </div>
     </section>
   )

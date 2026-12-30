@@ -27,7 +27,7 @@ export const Button: React.FC<ButtonProps> = (props) => {
   const baseStyles = "inline-flex items-center justify-center gap-2 rounded-lg text-center font-bold transition-[color,background-color,border-color,box-shadow,transform] duration-300 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-400 focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transform-none"
 
   const variants = {
-    primary: "bg-linear-to-r from-orange-500 to-orange-600 text-white hover:-translate-y-0.5 hover:shadow-glow-hover motion-reduce:hover:translate-y-0",
+    primary: "bg-orange-500 text-background hover:bg-white hover:-translate-y-0.5 hover:shadow-glow-hover motion-reduce:hover:translate-y-0",
     secondary: "bg-transparent border-2 border-orange-500 text-white hover:bg-orange-500/10 hover:-translate-y-0.5 hover:shadow-glow motion-reduce:hover:translate-y-0",
   }
 

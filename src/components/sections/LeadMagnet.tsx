@@ -5,7 +5,7 @@ export default function LeadMagnet() {
   return (
     <aside
       aria-labelledby="footer-review-title"
-      className="relative self-start overflow-hidden rounded-lg border border-orange-500/40 bg-purple-950/80 p-6 text-left shadow-[inset_0_3px_0_#ff8403,0_12px_36px_rgba(0,0,0,0.18)]"
+      className="relative self-start overflow-hidden rounded-lg border border-orange-500/40 bg-purple-950/80 p-6 text-left shadow-[inset_0_3px_0_#ff8403,0_12px_36px_rgba(5,8,20,0.18)]"
     >
       <div className="mb-4 flex items-center gap-2 text-sm font-semibold text-orange-300">
         <ScanSearch size={20} aria-hidden="true" />
@@ -13,16 +13,16 @@ export default function LeadMagnet() {
       </div>
       <h2 id="footer-review-title" className="text-2xl font-medium leading-tight text-white">Free Funnel Review</h2>
       <p className="mt-3 text-sm leading-7 text-white/75">
-        Find the first gap between LinkedIn attention and your website enquiry path.
+        See what might stop LinkedIn visitors from enquiring or joining your community.
       </p>
       <ul className="my-5 space-y-2.5 text-sm text-white/80">
-        {['Your profile promise', 'Your website message, if available', 'Your next-step clarity'].map((item) => (
+        {['Your profile promise', 'Your website message, if available', 'Your enquiry or join button'].map((item) => (
           <li key={item} className="flex items-center gap-2.5"><Check size={16} className="shrink-0 text-orange-400" aria-hidden="true" />{item}</li>
         ))}
       </ul>
       <Link
         href="/free-audit#request-audit"
-        className="flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-orange-500 px-4 py-3 text-center text-sm font-semibold text-purple-950 transition-colors hover:bg-orange-600 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-300"
+        className="flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-orange-500 px-4 py-3 text-center text-sm font-semibold text-purple-950 transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-300"
       >
         Request free review <ArrowRight size={17} aria-hidden="true" />
       </Link>

@@ -56,10 +56,10 @@ export default function DeliverablesPreview() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.5, ease: 'easeOut' }}
-          className="mx-auto mb-12 grid max-w-6xl gap-6 rounded-2xl border border-orange-500/20 bg-purple-950/45 p-5 shadow-[0_24px_70px_rgba(0,0,0,0.26)] transition-[border-color,box-shadow] duration-300 hover:border-orange-500/35 hover:shadow-[0_28px_80px_rgba(0,0,0,0.34)] lg:grid-cols-[1.08fr_0.92fr] lg:items-center lg:p-6"
+          className="mx-auto mb-12 grid max-w-6xl gap-6 rounded-2xl border border-orange-500/20 bg-purple-950/45 p-5 shadow-[0_24px_70px_rgba(5,8,20,0.26)] transition-[border-color,box-shadow] duration-300 hover:border-orange-500/35 hover:shadow-[0_28px_80px_rgba(5,8,20,0.34)] lg:grid-cols-[1.08fr_0.92fr] lg:items-center lg:p-6"
         >
-          <div className="relative min-h-[260px] overflow-hidden rounded-xl border border-white/10 bg-black/20 md:min-h-[360px]">
-            <div className="absolute inset-x-0 top-0 z-10 flex h-10 items-center justify-between border-b border-white/10 bg-[#090b18]/92 px-4 backdrop-blur-md">
+          <div className="relative min-h-[260px] overflow-hidden rounded-xl border border-white/10 bg-background/20 md:min-h-[360px]">
+            <div className="absolute inset-x-0 top-0 z-10 flex h-10 items-center justify-between border-b border-white/10 bg-background/90 px-4 backdrop-blur-md">
               <div className="flex items-center gap-2" aria-hidden="true">
                 <span className="h-2 w-2 rounded-full bg-orange-500" />
                 <span className="h-2 w-2 rounded-full bg-white/25" />
@@ -124,7 +124,7 @@ export default function DeliverablesPreview() {
                 visible: { opacity: 1, y: 0 },
               }}
               transition={{ duration: 0.4, ease: 'easeOut' }}
-              className={`group relative rounded-xl border border-orange-500/20 bg-purple-950/55 p-5 shadow-[0_18px_48px_rgba(0,0,0,0.22)] backdrop-blur-md transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-1 hover:border-orange-500/40 hover:shadow-glow motion-reduce:hover:translate-y-0 md:min-h-52 ${
+              className={`group relative rounded-xl border border-orange-500/20 bg-purple-950/55 p-5 shadow-[0_18px_48px_rgba(5,8,20,0.22)] backdrop-blur-md transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-1 hover:border-orange-500/40 hover:shadow-glow motion-reduce:hover:translate-y-0 md:min-h-52 ${
                 index % 2 === 1 ? 'md:translate-y-6' : ''
               }`}
             >

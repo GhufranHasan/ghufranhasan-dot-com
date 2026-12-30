@@ -1,5 +1,6 @@
 import { Globe2, Linkedin, MousePointerClick } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
+import { faqItem, type FAQItem } from './faqs'
 
 export const resourceUpdatedDate = '2026-10-28'
 export const resourceUpdatedLabel = 'October 28, 2026'
@@ -30,7 +31,7 @@ export type ResourceGuide = ResourceCard & {
   intro: string
   caption: string
   sections: GuideSection[]
-  questions: { question: string; answer: string }[]
+  questions: FAQItem[]
   related: string[]
 }
 
@@ -98,8 +99,9 @@ export const profileGuide: ResourceGuide = {
     },
   ],
   questions: [
-    { question: 'Should my LinkedIn profile link to my homepage or a focused page?', answer: 'Use the page that fulfills the specific promise beside the link. A free-review invitation should lead to the review page. A broad introduction can lead to the homepage if it makes the relevant next step obvious.' },
-    { question: 'Do I need testimonials before improving my profile?', answer: 'No. Explain your process, show genuine work you can discuss, and make the scope clear. Label samples as samples. Do not replace missing testimonials with invented results or implied client relationships.' },
+    faqItem('General', 'Should my LinkedIn profile link to my homepage or a focused page?', 'Use the page that fulfills the specific promise beside the link. A free-review invitation should lead to the review page. A broad introduction can lead to the homepage if it makes the relevant next step obvious.'),
+    faqItem('Process', 'Do I need testimonials before improving my profile?', 'No. Explain your process, show genuine work you can discuss, and make the scope clear. Label samples as samples. Do not replace missing testimonials with invented results or implied client relationships.'),
+    faqItem('Services', 'Can you review my profile before I have a website?', 'Yes. Send your LinkedIn profile and email address for the free review. I’ll identify one place a visitor might hesitate and suggest one change.'),
   ],
   related: ['/website-conversion-strategy', '/cta-funnel-clarity'],
 }
@@ -164,8 +166,9 @@ export const websiteGuide: ResourceGuide = {
     },
   ],
   questions: [
-    { question: 'Do I need to rebuild my website to improve conversions?', answer: 'Not necessarily. Start with the weakest part of the journey: the message, service explanation, evidence, CTA, or form. Improving an existing page may be enough when the underlying site is usable and reliable.' },
-    { question: 'Should a LinkedIn landing page be shorter than my homepage?', answer: 'It can be, especially when it serves one offer. A focused review page can collect an application while the homepage provides a broader introduction. Shorter is useful when it reduces repeated decisions, not when it hides essential information.' },
+    faqItem('General', 'Do I need to rebuild my website to improve conversions?', 'Not necessarily. Start with the weakest part of the journey: the message, service explanation, evidence, CTA, or form. Improving an existing page may be enough when the underlying site is usable and reliable.'),
+    faqItem('Process', 'Should a LinkedIn landing page be shorter than my homepage?', 'It can be, especially when it serves one offer. A focused review page can collect an application while the homepage provides a broader introduction. Shorter is useful when it reduces repeated decisions, not when it hides essential information.'),
+    faqItem('Services', 'Can the page lead to a Skool community instead of a call?', 'Yes. The page can preview a lesson, explain free and paid access, and invite visitors to join. A welcome sequence or custom membership flow is scoped separately.'),
   ],
   related: ['/linkedin-profile-optimization', '/cta-funnel-clarity'],
 }
@@ -239,8 +242,9 @@ export const ctaGuide: ResourceGuide = {
     },
   ],
   questions: [
-    { question: 'Can I keep email and social links alongside my main CTA?', answer: 'Yes. Keep them available as supporting contact options, for example in the footer or Contact page. The same review offer should still have one clear primary application path.' },
-    { question: 'Should the thank-you page force a Calendly booking?', answer: 'Not when the promise is an application or review request. Confirm the request first, then offer a call as an optional next step. That keeps the original action clear and lets interested visitors continue.' },
+    faqItem('General', 'Can I keep email and social links alongside my main CTA?', 'Yes. Keep them available as supporting contact options, for example in the footer or Contact page. The same review offer should still have one clear primary application path.'),
+    faqItem('Process', 'Should the thank-you page force a Calendly booking?', 'Not when the promise is an application or review request. Confirm the request first, then offer a call as an optional next step. That keeps the original action clear and lets interested visitors continue.'),
+    faqItem('Services', 'Do you test what happens after someone clicks?', 'Yes. During a sprint I follow the main action on a phone and desktop, test the form or booking link and check the confirmation the visitor receives.'),
   ],
   related: ['/linkedin-profile-optimization', '/website-conversion-strategy'],
 }

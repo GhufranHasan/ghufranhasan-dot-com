@@ -1,5 +1,7 @@
 import Link from 'next/link'
-import { ArrowDown, ArrowRight, Check, ChevronDown, Clock3 } from 'lucide-react'
+import { ArrowDown, ArrowRight, Check, Clock3 } from 'lucide-react'
+import FAQCards from '@/components/ui/FAQCards'
+import { getFaqPlainAnswer } from '@/data/faqs'
 import ResourcePageHeader from '@/components/resources/ResourcePageHeader'
 import ResourceCards from '@/components/resources/ResourceCards'
 import {
@@ -34,7 +36,7 @@ export default function ResourceGuidePage({ guide }: { guide: ResourceGuide }) {
     ...(section.checks?.map((check) => `${check.title} ${check.text}`) ?? []),
     section.takeaway ?? '',
     ...(section.example ? Object.values(section.example) : []),
-  ]), ...guide.questions.flatMap(({ question, answer }) => [question, answer])].join(' ').split(/\s+/).length
+  ]), ...guide.questions.flatMap(item => [item.question, getFaqPlainAnswer(item)])].join(' ').split(/\s+/).length
   const readingMinutes = Math.max(1, Math.ceil(words / 200))
   const articleUrl = `${siteUrl}${guide.href}`
   const schema = {
@@ -131,16 +133,7 @@ export default function ResourceGuidePage({ guide }: { guide: ResourceGuide }) {
 
             <section id="questions" className="scroll-mt-28 pt-10 md:pt-14">
               <h2 className="mb-6 text-2xl font-medium text-white md:text-3xl">Common questions</h2>
-              <div className="divide-y divide-white/12 border-y border-white/12">
-                {guide.questions.map(({ question, answer }) => (
-                  <details key={question} className="group py-5">
-                    <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-5 font-medium leading-7 text-white marker:content-none focus-visible:outline-2 focus-visible:outline-orange-400 [&::-webkit-details-marker]:hidden">
-                      {question}<ChevronDown size={18} className="shrink-0 text-orange-300 group-open:rotate-180" aria-hidden="true" />
-                    </summary>
-                    <p className="mt-4 pr-5 text-base leading-8 text-white/70">{answer}</p>
-                  </details>
-                ))}
-              </div>
+              <FAQCards items={guide.questions} heading="h3" />
             </section>
           </div>
         </div>

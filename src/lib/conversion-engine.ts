@@ -1,6 +1,6 @@
 import type { VisitorSignal } from '@/lib/activity-tracker'
 import { enquiryLinks, projectBriefUrl } from '@/data/enquiries'
-import { SKOOL_COMMUNITY_URL } from '@/data/community'
+import { SKOOL_SERVICES_URL } from '@/data/community'
 
 export type RequestedIntent = 'review' | 'audit' | 'sprint' | 'dev'
 export function explicitIntent(value: unknown): RequestedIntent | null {
@@ -84,11 +84,11 @@ export function recommendAction(signal: VisitorSignal | null): ConversionAction 
       intent: null,
       title: 'Keep exploring at your own pace',
       description:
-        'Use the checklist, or see the community access information for resources and feedback.',
+        'Check your sign-up page or see how I help you attract and onboard members for your Skool community.',
       label: 'Open the Free Checklist',
       href: '/resources/linkedin-website-funnel-checklist',
-      secondaryLabel: 'Skool Community',
-      secondaryHref: SKOOL_COMMUNITY_URL,
+      secondaryLabel: 'Explore Skool growth services',
+      secondaryHref: SKOOL_SERVICES_URL,
     }
   return null
 }

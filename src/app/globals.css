@@ -6,6 +6,18 @@ body:has(.site-navigation [aria-expanded="true"]) .site-adaptive-prompt {
   pointer-events: none;
 }
 
+/* Keep public components on the same six swatches, including legacy utility variants. */
+body:has(.site-navigation) {
+  --color-orange-100: var(--color-orange-500);
+  --color-orange-200: var(--color-orange-500);
+  --color-orange-300: var(--color-orange-500);
+  --color-orange-400: var(--color-orange-500);
+  --color-orange-600: var(--color-orange-500);
+  --color-black: var(--color-background);
+}
+body:has(.site-navigation) :focus-visible {
+  outline-color: var(--color-orange-500);
+}
 
 /* 1. Google Fonts Import */
 /* @import url('https://fonts.googleapis.com'); */
@@ -17,7 +29,7 @@ body:has(.site-navigation [aria-expanded="true"]) .site-adaptive-prompt {
   --color-purple-950: #0a1332;
   --color-white: #fefefe;
   --color-orange-500: #ff8403;
-  --color-orange-600: #ff9500;
+  --color-orange-600: var(--color-orange-500);
   --color-background: #050814;
   --color-background-card: rgba(10, 19, 50, 0.6);
   --color-border: rgba(255, 132, 3, 0.2);
@@ -112,7 +124,7 @@ body:has(.site-navigation [aria-expanded="true"]) .site-adaptive-prompt {
   }
 
   .hero-headline {
-    text-shadow: 0 14px 44px rgba(0, 0, 0, 0.42);
+    text-shadow: 0 14px 44px rgba(5, 8, 20, 0.42);
     letter-spacing: 0;
     text-wrap: balance;
   }
@@ -125,7 +137,7 @@ body:has(.site-navigation [aria-expanded="true"]) .site-adaptive-prompt {
   .hero-gradient-text {
     display: inline-block;
     color: transparent;
-    background: linear-gradient(90deg, #fefefe 0%, #ffb15a 42%, #ff8403 72%, #ff9500 100%);
+    background: linear-gradient(90deg, var(--color-white), var(--color-orange-500));
     background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -135,7 +147,7 @@ body:has(.site-navigation [aria-expanded="true"]) .site-adaptive-prompt {
   .glass-card {
     @apply bg-background-card backdrop-blur-md border border-orange-500/20 rounded-2xl;
     position: relative;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    box-shadow: inset 0 1px 0 rgba(254, 254, 254, 0.04);
   }
 
   .glass-card::before {
@@ -144,7 +156,7 @@ body:has(.site-navigation [aria-expanded="true"]) .site-adaptive-prompt {
     inset: 0;
     border-radius: inherit;
     pointer-events: none;
-    background: linear-gradient(105deg, transparent 0%, transparent 38%, rgba(255, 255, 255, 0.12) 50%, transparent 62%, transparent 100%);
+    background: linear-gradient(105deg, transparent 0%, transparent 38%, rgba(254, 254, 254, 0.12) 50%, transparent 62%, transparent 100%);
     background-size: 250% 100%;
     background-position: 140% 0;
     clip-path: inset(0 round 1rem);
@@ -164,8 +176,8 @@ body:has(.site-navigation [aria-expanded="true"]) .site-adaptive-prompt {
     pointer-events: none;
     background:
       linear-gradient(120deg, rgba(96, 5, 74, 0.58), rgba(10, 19, 50, 0.92) 42%, rgba(5, 8, 20, 1)),
-      repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 96px),
-      repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 96px);
+      repeating-linear-gradient(90deg, rgba(254, 254, 254, 0.035) 0 1px, transparent 1px 96px),
+      repeating-linear-gradient(0deg, rgba(254, 254, 254, 0.025) 0 1px, transparent 1px 96px);
   }
 
   .site-backdrop::before,
@@ -179,14 +191,14 @@ body:has(.site-navigation [aria-expanded="true"]) .site-adaptive-prompt {
     opacity: 0.34;
     background-image:
       repeating-linear-gradient(115deg, transparent 0 16px, rgba(255, 132, 3, 0.055) 16px 17px, transparent 17px 34px),
-      repeating-linear-gradient(25deg, transparent 0 22px, rgba(255, 255, 255, 0.025) 22px 23px, transparent 23px 46px);
-    mask-image: linear-gradient(to bottom, black, rgba(0, 0, 0, 0.62) 55%, transparent);
+      repeating-linear-gradient(25deg, transparent 0 22px, rgba(254, 254, 254, 0.025) 22px 23px, transparent 23px 46px);
+    mask-image: linear-gradient(to bottom, black, rgba(5, 8, 20, 0.62) 55%, transparent);
   }
 
   .site-backdrop::after {
     opacity: 0.42;
     background-image:
-      radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.18) 1px, transparent 0),
+      radial-gradient(circle at 1px 1px, rgba(254, 254, 254, 0.18) 1px, transparent 0),
       linear-gradient(to bottom, transparent, rgba(5, 8, 20, 0.88));
     background-size: 28px 28px, 100% 100%;
   }
@@ -203,8 +215,8 @@ body:has(.site-navigation [aria-expanded="true"]) .site-adaptive-prompt {
     z-index: -1;
     pointer-events: none;
     background:
-      linear-gradient(180deg, rgba(255, 255, 255, 0.025), transparent 34%, rgba(255, 132, 3, 0.035)),
-      repeating-linear-gradient(135deg, transparent 0 18px, rgba(255, 255, 255, 0.025) 18px 19px, transparent 19px 38px);
+      linear-gradient(180deg, rgba(254, 254, 254, 0.025), transparent 34%, rgba(255, 132, 3, 0.035)),
+      repeating-linear-gradient(135deg, transparent 0 18px, rgba(254, 254, 254, 0.025) 18px 19px, transparent 19px 38px);
     opacity: 0.86;
   }
 
@@ -238,7 +250,7 @@ body:has(.site-navigation [aria-expanded="true"]) .site-adaptive-prompt {
     inset: 0;
     z-index: -1;
     pointer-events: none;
-    background-image: radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.18) 1px, transparent 0);
+    background-image: radial-gradient(circle at 1px 1px, rgba(254, 254, 254, 0.18) 1px, transparent 0);
     background-size: 22px 22px;
     opacity: 0.11;
     mask-image: linear-gradient(to bottom, black, transparent 80%);
@@ -253,7 +265,7 @@ body:has(.site-navigation [aria-expanded="true"]) .site-adaptive-prompt {
   .neon-deep {
     background:
       linear-gradient(145deg, rgba(10, 19, 50, 0.98), rgba(51, 13, 62, 0.9) 52%, rgba(5, 8, 20, 0.98)),
-      radial-gradient(circle at 85% 20%, rgba(255, 149, 0, 0.16), transparent 30%);
+      radial-gradient(circle at 85% 20%, rgba(255, 132, 3, 0.16), transparent 30%);
   }
 
   .neon-magenta {
@@ -265,7 +277,7 @@ body:has(.site-navigation [aria-expanded="true"]) .site-adaptive-prompt {
   .neon-orange {
     background:
       linear-gradient(140deg, rgba(10, 19, 50, 0.96), rgba(96, 5, 74, 0.82) 50%, rgba(51, 13, 62, 0.96)),
-      linear-gradient(90deg, rgba(255, 132, 3, 0.1), transparent 42%, rgba(255, 149, 0, 0.12));
+      linear-gradient(90deg, rgba(255, 132, 3, 0.1), transparent 42%, rgba(255, 132, 3, 0.12));
   }
 
   .premium-frame {
@@ -279,7 +291,7 @@ body:has(.site-navigation [aria-expanded="true"]) .site-adaptive-prompt {
     border-radius: inherit;
     pointer-events: none;
     background:
-      linear-gradient(135deg, rgba(255, 255, 255, 0.13), transparent 34%),
+      linear-gradient(135deg, rgba(254, 254, 254, 0.13), transparent 34%),
       linear-gradient(315deg, rgba(255, 132, 3, 0.16), transparent 38%);
     opacity: 0.45;
     mask-image: linear-gradient(#000, #000);
@@ -289,16 +301,16 @@ body:has(.site-navigation [aria-expanded="true"]) .site-adaptive-prompt {
     position: relative;
     overflow: hidden;
     border-radius: 2rem;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    background: linear-gradient(180deg, rgba(30, 8, 48, 0.45) 0%, rgba(13, 3, 26, 0.85) 60%, rgba(7, 1, 15, 0.98) 100%);
-    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(254, 254, 254, 0.1);
+    background: linear-gradient(180deg, rgba(51, 13, 62, 0.45) 0%, rgba(10, 19, 50, 0.85) 60%, rgba(5, 8, 20, 0.98) 100%);
+    box-shadow: 0 24px 70px rgba(5, 8, 20, 0.55), inset 0 1px 0 rgba(254, 254, 254, 0.08);
     backdrop-filter: blur(24px);
     transition: border-color 0.4s ease, box-shadow 0.4s ease;
   }
 
   .hero-dark-canvas-card:hover {
     border-color: rgba(255, 132, 3, 0.28);
-    box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65), 0 0 35px rgba(255, 132, 3, 0.08);
+    box-shadow: 0 28px 80px rgba(5, 8, 20, 0.65), 0 0 35px rgba(255, 132, 3, 0.08);
   }
 
   .hero-portrait-stage {
@@ -319,11 +331,11 @@ body:has(.site-navigation [aria-expanded="true"]) .site-adaptive-prompt {
     border-radius: 2.25rem;
     border: 1px solid rgba(255, 132, 3, 0.2);
     background:
-      linear-gradient(135deg, rgba(255, 132, 3, 0.14), transparent 30%, rgba(255, 255, 255, 0.055) 52%, transparent 74%),
-      repeating-linear-gradient(115deg, transparent 0 20px, rgba(255, 255, 255, 0.045) 20px 21px, transparent 21px 42px);
+      linear-gradient(135deg, rgba(255, 132, 3, 0.14), transparent 30%, rgba(254, 254, 254, 0.055) 52%, transparent 74%),
+      repeating-linear-gradient(115deg, transparent 0 20px, rgba(254, 254, 254, 0.045) 20px 21px, transparent 21px 42px);
     box-shadow:
-      0 28px 80px rgba(0, 0, 0, 0.34),
-      inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      0 28px 80px rgba(5, 8, 20, 0.34),
+      inset 0 1px 0 rgba(254, 254, 254, 0.08);
   }
 
   .hero-portrait-stage::after {
@@ -334,7 +346,7 @@ body:has(.site-navigation [aria-expanded="true"]) .site-adaptive-prompt {
     pointer-events: none;
     background-image:
       linear-gradient(rgba(255, 132, 3, 0.12) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+      linear-gradient(90deg, rgba(254, 254, 254, 0.06) 1px, transparent 1px);
     background-size: 72px 72px, 72px 72px;
     mask-image: linear-gradient(to bottom, transparent, black 20%, black 78%, transparent);
     opacity: 0.28;
@@ -348,7 +360,7 @@ body:has(.site-navigation [aria-expanded="true"]) .site-adaptive-prompt {
     display: flex;
     flex-direction: column;
     gap: 0.55rem;
-    color: rgba(255, 255, 255, 0.44);
+    color: rgba(254, 254, 254, 0.44);
     font-size: 0.625rem;
     font-weight: 700;
     text-transform: uppercase;
@@ -372,7 +384,7 @@ body:has(.site-navigation [aria-expanded="true"]) .site-adaptive-prompt {
     position: relative;
     z-index: 2;
     filter:
-      drop-shadow(0 26px 38px rgba(0, 0, 0, 0.46))
+      drop-shadow(0 26px 38px rgba(5, 8, 20, 0.46))
       drop-shadow(0 0 24px rgba(255, 132, 3, 0.16));
   }
 
@@ -387,7 +399,7 @@ body:has(.site-navigation [aria-expanded="true"]) .site-adaptive-prompt {
     border: 1px solid rgba(255, 132, 3, 0.24);
     background:
       linear-gradient(90deg, transparent, rgba(255, 132, 3, 0.12), transparent),
-      repeating-linear-gradient(90deg, transparent 0 14px, rgba(255, 255, 255, 0.04) 14px 15px, transparent 15px 30px);
+      repeating-linear-gradient(90deg, transparent 0 14px, rgba(254, 254, 254, 0.04) 14px 15px, transparent 15px 30px);
     box-shadow: 0 16px 45px rgba(255, 132, 3, 0.1);
   }
 
@@ -404,7 +416,7 @@ body:has(.site-navigation [aria-expanded="true"]) .site-adaptive-prompt {
     position: absolute;
     inset: -60% auto -60% -30%;
     width: 24%;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.14), transparent);
+    background: linear-gradient(90deg, transparent, rgba(254, 254, 254, 0.14), transparent);
     animation: premiumSheen 7s ease-in-out infinite;
   }
 
@@ -419,7 +431,7 @@ body:has(.site-navigation [aria-expanded="true"]) .site-adaptive-prompt {
     inset: -60% auto -60% -30%;
     width: 24%;
     pointer-events: none;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.14), transparent);
+    background: linear-gradient(90deg, transparent, rgba(254, 254, 254, 0.14), transparent);
     animation: premiumSheen 7s ease-in-out infinite;
   }
 
@@ -437,7 +449,7 @@ body:has(.site-navigation [aria-expanded="true"]) .site-adaptive-prompt {
     opacity: 0.72;
     background:
       radial-gradient(ellipse at 18% 18%, rgba(255, 132, 3, 0.2), transparent 34%),
-      radial-gradient(ellipse at 78% 8%, rgba(255, 255, 255, 0.08), transparent 28%),
+      radial-gradient(ellipse at 78% 8%, rgba(254, 254, 254, 0.08), transparent 28%),
       radial-gradient(ellipse at 58% 68%, rgba(96, 5, 74, 0.54), transparent 36%),
       linear-gradient(125deg, rgba(10, 19, 50, 0.2), rgba(5, 8, 20, 0.92));
     animation: heroDrift 18s ease-in-out infinite alternate;
@@ -450,7 +462,7 @@ body:has(.site-navigation [aria-expanded="true"]) .site-adaptive-prompt {
     opacity: 0.28;
     background-image:
       linear-gradient(rgba(255, 132, 3, 0.16) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+      linear-gradient(90deg, rgba(254, 254, 254, 0.1) 1px, transparent 1px);
     background-size: 96px 96px, 96px 96px;
     mask-image: radial-gradient(ellipse at center, black 0%, black 42%, transparent 78%);
     animation: heroLines 14s linear infinite;
@@ -462,16 +474,16 @@ body:has(.site-navigation [aria-expanded="true"]) .site-adaptive-prompt {
     inset: auto 0 0;
     z-index: 1;
     height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(255, 132, 3, 0.5), rgba(255, 255, 255, 0.18), transparent);
+    background: linear-gradient(90deg, transparent, rgba(255, 132, 3, 0.5), rgba(254, 254, 254, 0.18), transparent);
   }
 
   .hero-prism {
     position: absolute;
     z-index: 1;
     pointer-events: none;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.07), rgba(255, 132, 3, 0.035) 42%, transparent 75%);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 24px 70px rgba(0, 0, 0, 0.16);
+    border: 1px solid rgba(254, 254, 254, 0.1);
+    background: linear-gradient(135deg, rgba(254, 254, 254, 0.07), rgba(255, 132, 3, 0.035) 42%, transparent 75%);
+    box-shadow: inset 0 1px 0 rgba(254, 254, 254, 0.1), 0 24px 70px rgba(5, 8, 20, 0.16);
     -webkit-backdrop-filter: blur(3px);
     backdrop-filter: blur(3px);
   }
@@ -499,7 +511,7 @@ body:has(.site-navigation [aria-expanded="true"]) .site-adaptive-prompt {
   .hero-journey-dock {
     background-image:
       linear-gradient(120deg, rgba(255, 132, 3, 0.06), transparent 42%),
-      linear-gradient(rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.02));
+      linear-gradient(rgba(254, 254, 254, 0.02), rgba(254, 254, 254, 0.02));
   }
 
   .hero-silk {
@@ -507,9 +519,9 @@ body:has(.site-navigation [aria-expanded="true"]) .site-adaptive-prompt {
     inset: 0;
     opacity: 0.35;
     background:
-      repeating-linear-gradient(115deg, transparent 0 18px, rgba(255, 255, 255, 0.045) 18px 19px, transparent 19px 36px),
+      repeating-linear-gradient(115deg, transparent 0 18px, rgba(254, 254, 254, 0.045) 18px 19px, transparent 19px 36px),
       repeating-linear-gradient(25deg, transparent 0 28px, rgba(255, 132, 3, 0.055) 28px 29px, transparent 29px 58px);
-    mask-image: linear-gradient(90deg, black, rgba(0, 0, 0, 0.7), transparent);
+    mask-image: linear-gradient(90deg, black, rgba(5, 8, 20, 0.7), transparent);
   }
 
   .hero-scanline {
@@ -597,8 +609,8 @@ body:has(.site-navigation [aria-expanded="true"]) .site-adaptive-prompt {
     .funnel-checklist-page {
       background:
         linear-gradient(120deg, rgba(96, 5, 74, 0.58), rgba(10, 19, 50, 0.96) 42%, rgba(5, 8, 20, 1)),
-        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 96px),
-        repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 96px) !important;
+        repeating-linear-gradient(90deg, rgba(254, 254, 254, 0.035) 0 1px, transparent 1px 96px),
+        repeating-linear-gradient(0deg, rgba(254, 254, 254, 0.025) 0 1px, transparent 1px 96px) !important;
     }
 
     .funnel-checklist-page section,
@@ -623,7 +635,7 @@ body:has(.site-navigation [aria-expanded="true"]) .site-adaptive-prompt {
     }
 
     .funnel-checklist-page [class*="text-orange"] {
-      color: #ffb15a !important;
+      color: var(--color-orange-500) !important;
     }
   }
 }

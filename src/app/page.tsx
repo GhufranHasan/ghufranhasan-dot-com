@@ -1,11 +1,10 @@
 import CookieBanner from '@/components/CookieBanner'
 import Hero from '@/components/sections/Hero'
-import CredibilityRibbon from '@/components/sections/CredibilityRibbon'
-import PainAgitation from '@/components/sections/PainAgitation'
+import About from '@/components/sections/About'
+import Process from '@/components/sections/Process'
 import Services from '@/components/sections/Services'
-import FitCheck from '@/components/sections/FitCheck'
-import AuditExamples from '@/components/sections/AuditExamples'
 import CaseStudies from '@/components/sections/CaseStudies'
+import AuditExamples from '@/components/sections/AuditExamples'
 import Packages from '@/components/sections/Packages'
 import SkoolCommunity from '@/components/sections/SkoolCommunity'
 import JsonLd from '@/components/JsonLd'
@@ -16,9 +15,9 @@ import { getFaqPlainAnswer, homepageFaqs } from '@/data/faqs'
 import { createPageMetadata, personId, siteUrl } from '@/lib/seo/metadata'
 
 export const metadata = createPageMetadata({
-  title: 'LinkedIn-to-Website Conversion for Agencies',
+  title: 'LinkedIn Conversion Websites & Skool Member Growth',
   description:
-    'I help B2B agency founders turn LinkedIn visits into website enquiries. See a sample review, inspect my work, compare prices or request a free funnel review.',
+    'Turn LinkedIn profile visits into qualified enquiries or Skool members with a focused bridge website. See a sample review and get one practical fix by email.',
   path: '/',
 })
 
@@ -35,13 +34,15 @@ const jsonLd = [
     name: 'Ghufran Hasan - LinkedIn-to-Website Funnel Optimization',
     url: 'https://ghufranhasan.com',
     description:
-      'LinkedIn-to-website conversion strategy and website implementation for LinkedIn-active service businesses.',
+      'Conversion websites connecting LinkedIn profiles to enquiries, free Skool communities and paid memberships.',
     areaServed: 'Worldwide',
     provider: { '@id': personId },
     serviceType: [
       'LinkedIn funnel audit',
       'LinkedIn profile optimization',
+      'Inbound lead generation and lead magnet setup',
       'conversion website strategy',
+      'Skool bridge page and member onboarding',
       'LinkedIn-to-website funnel build',
     ],
     hasOfferCatalog: {
@@ -105,14 +106,13 @@ export default function Home() {
       <JsonLd data={{ '@context': 'https://schema.org', '@graph': jsonLd }} />
       <Hero />
       <CookieBanner />
-      <PainAgitation />
-      <CredibilityRibbon />
       <AuditExamples />
-      <CaseStudies />
+      <About />
+      <Process />
       <Services />
+      <CaseStudies />
       <Packages />
       <SkoolCommunity />
-      <FitCheck />
       <FAQ />
       <Contact />
     </>

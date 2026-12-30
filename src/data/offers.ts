@@ -33,7 +33,7 @@ export const conversionOffers = [
     question: 'Can you build the page for me?',
     price: 'From $1,200',
     description:
-      'I’ll write, design and build one page for one offer, then test the enquiry path and CTA tracking.',
+      'I’ll write, design and build one page for one offer, then test the enquiry or join link and click tracking.',
     delivery: 'About 10 business days once scope, access and materials are ready.',
     cta: 'Plan my sprint',
     tab: 'Sprint from $1,200',

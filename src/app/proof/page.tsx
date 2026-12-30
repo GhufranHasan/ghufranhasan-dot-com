@@ -1,21 +1,40 @@
-import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import JsonLd from '@/components/JsonLd'
 import Breadcrumbs from '@/components/ui/Breadcrumbs'
-import { personalRebuild } from '@/data/personalRebuild'
+import { linkedinViews, personalRebuild, websiteViews } from '@/data/personalRebuild'
+import { socialLinks } from '@/data/socialLinks'
 import { createPageMetadata, personId, siteUrl } from '@/lib/seo/metadata'
+import ProofGallery from './ProofGallery'
 
 export const metadata = createPageMetadata({
-  title: 'My Website Rebuild: Decisions & Implementation',
+  title: 'My LinkedIn Profile & Responsive Website Rebuild',
   description:
-    'A personal rebuild study of Ghufran Hasan’s website: messaging, enquiry flow, Next.js implementation, data handling and what can be measured after launch.',
+    'Compare my homepage on desktop, laptop, tablet and mobile with my LinkedIn headline, About and Featured sections. See how I built the enquiry flow.',
   path: '/proof',
   type: 'article',
 })
+// Number published projects, not the individual galleries within them.
+const projects = [{ id: 'personal-rebuild', Study: PersonalRebuildStudy }]
+
 export default function ProofPage() {
+  const numbered = projects.length > 1
   return (
-    <article className="pt-20">
+    <div className="pt-20">
+      {numbered && <h1 className="container-custom py-10 font-bebas text-4xl md:text-5xl">Project studies</h1>}
+      {projects.map(({ id, Study }, index) => (
+        <article key={id} id={`proof-${index + 1}`} className="scroll-mt-20">
+          <Study number={numbered ? index + 1 : undefined} />
+        </article>
+      ))}
+    </div>
+  )
+}
+
+function PersonalRebuildStudy({ number }: { number?: number }) {
+  const Title = number ? 'h2' : 'h1'
+  return (
+    <>
       <JsonLd
         data={{
           '@context': 'https://schema.org',
@@ -25,8 +44,8 @@ export default function ProofPage() {
           description: 'Personal project implementation study, not a client conversion result.',
           url: `${siteUrl}/proof`,
           author: { '@id': personId },
-          dateModified: '2026-12-27',
-          image: `${siteUrl}/images/work/personal-rebuild.webp`,
+          dateModified: personalRebuild.updated,
+          image: [...websiteViews, ...linkedinViews].map(({ src }) => siteUrl + src),
         }}
       />
       <header className="texture-grid neon-deep py-12 md:py-16">
@@ -41,20 +60,29 @@ export default function ProofPage() {
           <p className="text-sm font-semibold text-orange-300">
             Personal project / not a client result
           </p>
-          <h1 className="mt-4 max-w-4xl text-4xl font-bebas text-white md:text-5xl">
+          <Title className="mt-4 max-w-4xl text-4xl font-bebas text-white md:text-5xl">
+            {number && <span className="mb-2 block text-xl text-orange-500">Proof {number}</span>}
             How I rebuilt my own LinkedIn enquiry page
-          </h1>
+          </Title>
           <p className="mt-5 max-w-3xl leading-8 text-white/75">
             This study explains my own design and implementation decisions. The comparison below is
             qualitative: it is not an A/B test, a promised outcome or measured client growth.
           </p>
           <p className="mt-4 text-sm text-white/60">
-            Implementation notes updated <time dateTime="2026-12-27">27 December 2026</time>.{' '}
+            Screenshots updated <time dateTime={personalRebuild.updated}>29 December 2026</time>.{' '}
             <Link href="/about" rel="author" className="text-orange-300 hover:underline">
               By Ghufran Hasan
             </Link>
             .
           </p>
+          <nav aria-label="Project screenshots" className="mt-4 flex flex-wrap gap-x-6">
+            <a href="#website" className="inline-flex min-h-11 items-center gap-2 font-medium text-orange-500 hover:underline">
+              Website layouts <ArrowRight size={16} aria-hidden="true" />
+            </a>
+            <a href="#linkedin" className="inline-flex min-h-11 items-center gap-2 font-medium text-orange-500 hover:underline">
+              LinkedIn profile <ArrowRight size={16} aria-hidden="true" />
+            </a>
+          </nav>
         </div>
       </header>
       <section className="texture-dots neon-purple py-14">
@@ -75,20 +103,43 @@ export default function ProofPage() {
               </div>
             ))}
           </dl>
-          <figure className="mt-10">
-            <Image
-              src="/images/work/personal-rebuild.webp"
-              alt="December 2026 Ghufran Hasan website showing the LinkedIn conversion headline, enquiry CTA and development link"
-              width={1440}
-              height={900}
-              sizes="(min-width: 1280px) 1200px, calc(100vw - 32px)"
-              className="h-auto w-full rounded-lg border border-white/15"
-            />
-            <figcaption className="mt-3 text-sm leading-7 text-white/60">
-              Personal website before the intake update, captured on 27 December 2026. This is implementation
-              evidence, not a historical baseline screenshot or a client result.
-            </figcaption>
-          </figure>
+        </div>
+      </section>
+      <section id="website" aria-labelledby="website-title" className="neon-deep scroll-mt-20 py-14">
+        <div className="container-custom">
+          <h2 id="website-title" className="font-bebas text-3xl text-white md:text-4xl">
+            One homepage, four screen sizes
+          </h2>
+          <p className="mt-4 max-w-3xl leading-7 text-white/75">
+            On wider screens, a visitor journey sits beside the offer. On smaller screens, it moves
+            below the review buttons. These are screenshots of my latest local build at four browser widths.
+          </p>
+          <ProofGallery source="website" />
+        </div>
+      </section>
+      <section id="linkedin" aria-labelledby="linkedin-title" className="texture-dots neon-purple scroll-mt-20 py-14">
+        <div className="container-custom">
+          <h2 id="linkedin-title" className="font-bebas text-3xl text-white md:text-4xl">
+            Where the journey starts on LinkedIn
+          </h2>
+          <p className="mt-4 max-w-3xl leading-7 text-white/75">
+            My headline names the buyer and the problem. Featured pairs the review with a
+            practical lead magnet: my 10-point checklist. About explains how I connect a
+            LinkedIn profile to a website enquiry.
+          </p>
+          <a
+            href={socialLinks.find(({ id }) => id === 'linkedin')?.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-2 inline-flex min-h-11 items-center gap-2 font-medium text-orange-500 hover:underline"
+          >
+            View my LinkedIn profile <ArrowUpRight size={17} aria-hidden="true" />
+          </a>
+          <ProofGallery source="linkedin" />
+          <p className="mt-6 max-w-3xl text-sm leading-6 text-white/70">
+            These screenshots document my own profile and its wording at the time of capture.
+            They are not independent verification of client outcomes.
+          </p>
         </div>
       </section>
       <section id="implementation" className="neon-deep scroll-mt-28 py-14">
@@ -183,6 +234,6 @@ export default function ProofPage() {
           </div>
         </div>
       </section>
-    </article>
+    </>
   )
 }

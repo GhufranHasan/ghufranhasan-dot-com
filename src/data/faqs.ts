@@ -1,28 +1,28 @@
 export type FAQAnswerBlock = { kind: 'paragraph'; text: string } | { kind: 'list'; items: string[] }
 
 export type FAQItem = {
-  category: string
+  category: 'General' | 'Services' | 'Process'
   question: string
   answer: FAQAnswerBlock[]
 }
 
+export function faqItem(category: FAQItem['category'], question: string, text: string): FAQItem {
+  return { category, question, answer: [{ kind: 'paragraph', text }] }
+}
+
 export const communityFaqs: FAQItem[] = [
   {
-    category: 'Community',
-    question: 'Do I have to join or use Skool if I only want a website?',
+    category: 'Services',
+    question: 'Do I need Skool if I only want a website?',
     answer: [
       {
         kind: 'paragraph',
-        text: 'No. The website conversion sprint stands on its own: one primary offer, one conversion page, and one clear enquiry path. Skool is an included bonus and support hub, not a platform you must use or maintain to get value from the website.',
-      },
-      {
-        kind: 'paragraph',
-        text: 'You can use the templates, feedback, and Q&A when they help, or simply focus on your website. Creating a community for your own business is optional and scoped separately if needed.',
+        text: 'No. I can build your website around one offer and one enquiry form or booking link. Skool is only relevant if you want to attract members to a community you run.',
       },
     ],
   },
   {
-    category: 'Buyer journey',
+    category: 'General',
     question: 'Why not just send people directly from LinkedIn to my website or booking page?',
     answer: [
       {
@@ -31,21 +31,21 @@ export const communityFaqs: FAQItem[] = [
       },
       {
         kind: 'paragraph',
-        text: 'For interested visitors who are not ready for a call, an optional Skool path gives them a place to learn from teardowns and build trust over time. It is a parallel nurture option, not a compulsory detour before your application or booking page.',
+        text: 'If your goal is Skool member growth, the bridge page can instead preview a first activity, explain what’s free and show what a paid membership adds. Visitors can decide whether to join before they sign up. A community is never a required step for someone who is ready to enquire.',
       },
     ],
   },
   {
-    category: 'After launch',
+    category: 'Process',
     question: 'Will this add extra work or overwhelm me after launch?',
     answer: [
       {
         kind: 'paragraph',
-        text: 'The setup stays lightweight: one primary conversion path, with community support available when you want it. There is no bloated course portal to manage, no requirement to post constantly, and no extra platform you must build for the website to work.',
+        text: 'I design around one action and show you how to check it after launch. For a website, that might mean checking form enquiries. For a Skool community, it might mean seeing how many people join and complete their first activity.',
       },
       {
         kind: 'paragraph',
-        text: 'The sprint includes full community access and ongoing post-launch feedback and Q&A. Support scope and response expectations are agreed before kickoff; ongoing implementation or a custom LinkedIn-to-Skool onboarding flow is scoped separately.',
+        text: 'You keep control of your community and content. I can scope welcome messages, free-to-paid upgrades and follow-ups separately so you can grow membership without handling every introduction by hand.',
       },
     ],
   },
@@ -53,7 +53,7 @@ export const communityFaqs: FAQItem[] = [
 
 export const serviceFaqs: FAQItem[] = [
   {
-    category: 'Development',
+    category: 'Services',
     question: 'Can I hire you without an active LinkedIn profile?',
     answer: [
       {
@@ -63,7 +63,7 @@ export const serviceFaqs: FAQItem[] = [
     ],
   },
   {
-    category: 'Development',
+    category: 'Services',
     question: 'When does a startup need Supabase?',
     answer: [
       {
@@ -73,7 +73,7 @@ export const serviceFaqs: FAQItem[] = [
     ],
   },
   {
-    category: 'LinkedIn',
+    category: 'Services',
     question: 'Does your LinkedIn service include outbound outreach?',
     answer: [
       {
@@ -83,7 +83,7 @@ export const serviceFaqs: FAQItem[] = [
     ],
   },
   {
-    category: 'Audit',
+    category: 'Services',
     question: 'What does the $300 Conversion Audit include?',
     answer: [
       {
@@ -97,7 +97,7 @@ export const serviceFaqs: FAQItem[] = [
 export const faqs: FAQItem[] = [
   ...serviceFaqs,
   {
-    category: 'Audit',
+    category: 'Services',
     question: 'What is the difference between the Free Funnel Review and Conversion Audit?',
     answer: [
       {
@@ -115,7 +115,7 @@ export const faqs: FAQItem[] = [
     ],
   },
   {
-    category: 'Strategy',
+    category: 'General',
     question: 'Why do I need a website if LinkedIn is already working?',
     answer: [
       {
@@ -129,7 +129,7 @@ export const faqs: FAQItem[] = [
     ],
   },
   {
-    category: 'Leak',
+    category: 'General',
     question: 'What if my LinkedIn is getting views but no inquiries?',
     answer: [
       {
@@ -147,7 +147,7 @@ export const faqs: FAQItem[] = [
     ],
   },
   {
-    category: 'Budget',
+    category: 'General',
     question: 'What if my budget is tight?',
     answer: [
       {
@@ -161,7 +161,7 @@ export const faqs: FAQItem[] = [
     ],
   },
   {
-    category: 'Timeline',
+    category: 'Process',
     question: 'How long does a focused build take?',
     answer: [
       {
@@ -175,7 +175,7 @@ export const faqs: FAQItem[] = [
     ],
   },
   {
-    category: 'Prep',
+    category: 'Process',
     question: 'What do I need to provide before the review, audit, or sprint starts?',
     answer: [
       {
@@ -189,7 +189,7 @@ export const faqs: FAQItem[] = [
     ],
   },
   {
-    category: 'Copy',
+    category: 'Services',
     question: 'Will you write the copy too, or only design/build the website?',
     answer: [
       {
@@ -203,7 +203,7 @@ export const faqs: FAQItem[] = [
     ],
   },
   {
-    category: 'Trust',
+    category: 'General',
     question: 'Do I need testimonials before this can work?',
     answer: [
       {
@@ -221,7 +221,7 @@ export const faqs: FAQItem[] = [
     ],
   },
   {
-    category: 'Approach',
+    category: 'General',
     question: 'What makes this different from a normal portfolio website?',
     answer: [
       {
@@ -235,7 +235,7 @@ export const faqs: FAQItem[] = [
     ],
   },
   {
-    category: 'LinkedIn',
+    category: 'Services',
     question: 'Can you only optimize my LinkedIn profile first?',
     answer: [
       {
@@ -249,7 +249,7 @@ export const faqs: FAQItem[] = [
     ],
   },
   {
-    category: 'Guarantee',
+    category: 'General',
     question: 'Do you guarantee booked calls?',
     answer: [
       {
@@ -263,7 +263,7 @@ export const faqs: FAQItem[] = [
     ],
   },
   {
-    category: 'Fit',
+    category: 'General',
     question: 'Do you work with people who do not post on LinkedIn?',
     answer: [
       {
@@ -277,7 +277,7 @@ export const faqs: FAQItem[] = [
     ],
   },
   {
-    category: 'Build',
+    category: 'Services',
     question: 'Can you redesign my existing website instead of building from scratch?',
     answer: [
       {
@@ -295,7 +295,7 @@ export const faqs: FAQItem[] = [
     ],
   },
   {
-    category: 'Next step',
+    category: 'Process',
     question: 'What happens after I request the Free Funnel Review?',
     answer: [
       {
@@ -309,7 +309,7 @@ export const faqs: FAQItem[] = [
     ],
   },
   {
-    category: 'Audience',
+    category: 'General',
     question: 'Is this only for founders?',
     answer: [
       {
@@ -327,7 +327,7 @@ export const faqs: FAQItem[] = [
 
 export const homepageFaqs: FAQItem[] = [
   {
-    category: 'Diagnosis',
+    category: 'General',
     question: 'How do you know whether the website is the real problem?',
     answer: [
       {
@@ -341,7 +341,7 @@ export const homepageFaqs: FAQItem[] = [
     ],
   },
   {
-    category: 'Scope',
+    category: 'Services',
     question: 'What exactly changes during the sprint?',
     answer: [
       {
@@ -355,7 +355,7 @@ export const homepageFaqs: FAQItem[] = [
     ],
   },
   {
-    category: 'Outcome',
+    category: 'General',
     question: 'What result is under your control?',
     answer: [
       {
@@ -369,7 +369,7 @@ export const homepageFaqs: FAQItem[] = [
     ],
   },
   {
-    category: 'Build',
+    category: 'Services',
     question: 'Can you improve my current site instead of rebuilding it?',
     answer: [
       {
@@ -383,7 +383,7 @@ export const homepageFaqs: FAQItem[] = [
     ],
   },
   {
-    category: 'Timeline',
+    category: 'Process',
     question: 'What do you need from me and how long does it take?',
     answer: [
       {

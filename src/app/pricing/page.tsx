@@ -2,6 +2,8 @@ import Link from 'next/link'
 import Packages from '@/components/sections/Packages'
 import OfferComparison from '@/components/sections/OfferComparison'
 import SkoolCommunity from '@/components/sections/SkoolCommunity'
+import ServiceQuestions from '@/components/sections/ServiceQuestions'
+import { faqItem } from '@/data/faqs'
 import { createPageMetadata } from '@/lib/seo/metadata'
 
 export const metadata = createPageMetadata({
@@ -11,52 +13,26 @@ export const metadata = createPageMetadata({
   path: '/pricing',
 })
 
+const pricingQuestions = [
+  faqItem('Services', 'Does the $300 audit include implementation?',
+    'No. It includes a recorded diagnosis, suggested copy and CTA changes, and prioritised fixes. The page build is a separate sprint from $1,200.'),
+  faqItem('Process', 'When does the sprint timeline start?',
+    'Plan for about 10 business days once scope, access and materials are ready. Extra pages, custom software and larger integrations require a separate estimate.'),
+  faqItem('General', 'Does requesting an audit or sprint take payment?',
+    'No. The intake records your selected service and context. Scope, availability and payment arrangements are confirmed before paid work starts.'),
+]
+
 export default function PricingPage() {
   return (
     <article className="pt-20">
       <Packages detailed />
       <SkoolCommunity />
       <OfferComparison />
-      <section className="texture-dots neon-purple py-14">
-        <div className="container-custom max-w-4xl">
-          <h2 className="text-3xl font-bebas text-white">Before you choose</h2>
-          <dl className="mt-6 divide-y divide-white/12">
-            <div className="py-5">
-              <dt className="text-lg font-semibold text-white">
-                Does the $300 audit include implementation?
-              </dt>
-              <dd className="mt-3 leading-7 text-white/70">
-                No. It includes a recorded diagnosis, suggested copy and CTA changes, and
-                prioritised fixes. The page build is a separate sprint from $1,200.
-              </dd>
-            </div>
-            <div className="py-5">
-              <dt className="text-lg font-semibold text-white">
-                When does the sprint timeline start?
-              </dt>
-              <dd className="mt-3 leading-7 text-white/70">
-                Plan for about 10 business days once scope, access and materials are ready. Extra
-                pages, custom software and larger integrations require a separate estimate.
-              </dd>
-            </div>
-            <div className="py-5">
-              <dt className="text-lg font-semibold text-white">
-                Does requesting an audit or sprint take payment?
-              </dt>
-              <dd className="mt-3 leading-7 text-white/70">
-                No. The intake records your selected service and context. Scope, availability and
-                payment arrangements are confirmed before paid work starts.
-              </dd>
-            </div>
-          </dl>
-          <Link
-            href="/faq"
-            className="mt-5 inline-flex min-h-11 items-center text-orange-300 hover:underline"
-          >
-            Read all service questions
-          </Link>
-        </div>
-      </section>
+      <ServiceQuestions title="Before you choose" items={pricingQuestions}>
+        <Link href="/faq" className="mt-5 inline-flex min-h-11 items-center text-orange-500 hover:underline">
+          Read all service questions
+        </Link>
+      </ServiceQuestions>
     </article>
   )
 }

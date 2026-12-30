@@ -1,21 +1,20 @@
-// Replace this fallback with your full https://www.skool.com/... community URL.
-export const SKOOL_COMMUNITY_URL: string = '/#skool-community-link'
+export const SKOOL_SERVICES_URL = '/#skool-community'
 
-export const skoolAccess = {
+export const skoolServices = {
   review: {
-    label: 'Free Skool community access',
-    description: 'Apply for ongoing teardowns and checklists. No paid project required.',
+    label: 'Free review · Find one barrier',
+    description: 'I follow your LinkedIn invitation and email one fix for a point where a potential member might hesitate.',
   },
   audit: {
-    label: 'Starter Skool resource access',
-    description: 'Relevant Skool resources, including the Audit Checklist and implementation guides.',
+    label: '$300 audit · Prioritise changes',
+    description: 'I record a walkthrough of your profile, membership offer and sign-up steps, with fixes ranked for your team.',
   },
   sprint: {
-    label: 'Full Skool community access',
-    description: 'Templates, Q&A, and ongoing post-launch feedback and support.',
+    label: 'Website sprint · Promote your community',
+    description: 'I build one page for your offer, show what members get and track clicks to your existing Skool sign-up page.',
   },
   addons: {
-    label: 'Optional Skool bridge',
-    description: 'A website bridge page and LinkedIn-to-Skool onboarding flow, scoped to your offer.',
+    label: 'Custom add-ons · Onboard and retain members',
+    description: 'I design the welcome sequence, first activity and follow-up messages for your community. If you offer both tiers, I can also build a path from free to paid membership.',
   },
 } as const

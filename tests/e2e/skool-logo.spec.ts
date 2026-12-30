@@ -36,8 +36,8 @@ for (const width of [360, 390, 412, 1440]) {
         expect(box!.x + box!.width).toBeLessThanOrEqual(width)
       }
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
-      await expect(page.locator('#skool-community')).toContainText('Why Skool is included')
-      await expect(page.locator('#packages #addons')).toContainText('Full Skool community access')
+      await expect(page.locator('#skool-community')).toContainText('Grow your Skool community from LinkedIn.')
+      await expect(page.locator('#packages #addons')).toContainText('Promote your community')
       if (path === '/' && [390, 1440].includes(width)) await page.locator('#skool-community').screenshot({ path: testInfo.outputPath(`skool-community-${width}.png`), style: '.site-navigation, .site-sticky-cta, nextjs-portal { visibility: hidden !important; }' })
     }
   })

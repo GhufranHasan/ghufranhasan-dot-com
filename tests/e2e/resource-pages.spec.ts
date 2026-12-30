@@ -34,11 +34,19 @@ for (const path of guides) {
     const jump = page.getByRole('link', { name: 'Read the guide', exact: true })
     await jump.click()
     await expect(page).toHaveURL(new RegExp(`${anchors[0]}$`))
-    const question = page.locator('main details summary').first()
-    await question.focus()
-    await page.keyboard.press('Enter')
-    await expect(page.locator('main details').first()).toHaveAttribute('open', '')
-    await expect(page.locator('main a[href="/free-audit"]')).toHaveCount(1)
+    const questions = page.locator('#questions')
+    await questions.getByRole('tab', { name: 'All' }).press('End')
+    await expect(questions.getByRole('tab', { name: 'Process', selected: true })).toBeFocused()
+    const question = questions.getByRole('button')
+    await question.press('Enter')
+    await expect(question).toHaveAttribute('aria-expanded', 'true')
+    await expect(questions.getByRole('region')).toBeVisible()
+    const serviceLinks: Record<string, string> = {
+      '/linkedin-profile-optimization': '/linkedin-lead-generation#profile',
+      '/website-conversion-strategy': '/linkedin-website-funnel',
+      '/cta-funnel-clarity': '/pricing#audit',
+    }
+    await expect(page.locator(`main a[href="${serviceLinks[path]}"]`)).toHaveCount(1)
     await expect(page.locator('main a[href="/contact"]')).toHaveCount(0)
 
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://ghufranhasan.com${path}`)
@@ -101,7 +109,7 @@ for (const width of [360, 390, 412, 820, 1440]) {
         const figure = await page.locator('main figure img').boundingBox()
         expect(figure!.y, `${path}: illustration should begin above the mobile fold`).toBeLessThan(744)
       }
-      const overflow = await page.locator('main h1, main h2, main h3, main p, main img, main summary, main a').evaluateAll((elements) => elements.filter((element) => {
+      const overflow = await page.locator('main h1, main h2, main h3, main p, main img, main button, main a').evaluateAll((elements) => elements.filter((element) => {
         const rect = element.getBoundingClientRect()
         return rect.width > 0 && (rect.left < -1 || rect.right > window.innerWidth + 1 || element.scrollWidth > element.clientWidth + 2)
       }).map((element) => ({ tag: element.tagName, text: element.textContent?.slice(0, 90) })))
@@ -136,8 +144,10 @@ test('guide text, contents links, and questions work without JavaScript', async 
     await page.goto(path)
     await expect(page.locator('main h1')).toBeVisible()
     await expect(page.getByRole('navigation', { name: 'On this page' })).toBeVisible()
-    await page.locator('main summary').first().click()
-    await expect(page.locator('main details').first()).toHaveAttribute('open', '')
+    await expect(page.locator('#questions [role=tablist]')).toBeHidden()
+    const answers = page.locator('#questions [role=region]')
+    await expect(answers).toHaveCount(3)
+    for (const answer of await answers.all()) await expect(answer).toBeVisible()
   }
   await context.close()
 })

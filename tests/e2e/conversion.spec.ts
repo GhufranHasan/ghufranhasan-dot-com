@@ -49,12 +49,15 @@ for (const [width, height] of [
     await page.goto('/')
     await expect(banner(page)).toHaveCount(1)
     await expect(page.locator('h1')).toHaveText(
-      'Turn LinkedIn visits into qualified agency enquiries.'
+      'Turn LinkedIn visits into conversions.'
     )
     const home = page.locator('#home')
-    await expect(home).toContainText('For founder-led B2B agencies')
+    await expect(home).toContainText('For founders and community builders')
     await expect(home).toContainText(
-      'I’ll compare your LinkedIn profile with your website. You’ll get an email showing where a buyer might hesitate and one fix to try.'
+      'I build bridge websites that turn LinkedIn attention into qualified enquiries, free Skool sign-ups or paid memberships.'
+    )
+    await expect(home).toContainText(
+      'Get one reason visitors hesitate and one practical fix by email.'
     )
     await expect(home).toContainText(
       'No call required. No website yet? I can review your profile alone.'
@@ -115,7 +118,7 @@ test('sample, work, pricing, locked paid intents, history and ambiguous links', 
   const example = page.locator('#audit-examples')
   await expect(example).toContainText('Fictional agency')
   await expect(example).toContainText('Neither version was run with live traffic.')
-  await example.locator('summary').click()
+  await example.getByRole('button', { name: 'What would I measure?' }).click()
   await expect(example.getByText(/no measured conversion result/)).toBeVisible()
   await example.locator('[data-example-link]').click()
   await route(page).toHaveURL(/\/free-audit$/)

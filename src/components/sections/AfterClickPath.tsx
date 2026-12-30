@@ -90,7 +90,7 @@ export default function AfterClickPath() {
                   visible: { opacity: 1, y: 0 },
                 }}
                 transition={{ duration: 0.45, ease: 'easeOut' }}
-                className="group rounded-lg border border-orange-500/20 bg-purple-950/50 shadow-[0_18px_48px_rgba(0,0,0,0.2)] transition-colors hover:border-orange-500/45 hover:bg-orange-500/8 focus-within:border-orange-400"
+                className="group rounded-lg border border-orange-500/20 bg-purple-950/50 shadow-[0_18px_48px_rgba(5,8,20,0.2)] transition-colors hover:border-orange-500/45 hover:bg-orange-500/8 focus-within:border-orange-400"
               >
                 <Link href={card.href} prefetch={false} className="block h-full rounded-lg p-5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-400">
                 <div className="mb-5 flex items-center justify-between gap-4">

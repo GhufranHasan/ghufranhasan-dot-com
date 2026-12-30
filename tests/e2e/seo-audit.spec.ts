@@ -45,24 +45,29 @@ test('new service and identity pages render their headings without JavaScript', 
 test('navigation exposes the real routes and hero audience is stable', async ({ page }) => {
   await page.goto('/')
   const nav = page.locator('.site-navigation')
-  await nav.getByRole('button', { name: 'Open navigation menu' }).click()
+  await expect(nav.getByRole('button', { name: 'Open navigation menu' })).toHaveCount(0)
+  await nav.locator('summary').filter({ hasText: 'Services' }).click()
   for (const [name, href] of [
     ['Development', '/nextjs-developer'],
     ['LinkedIn services', '/linkedin-lead-generation'],
+    ['Skool growth', '/#skool-community'],
+    ['About', '/about'],
+    ['Process', '/process'],
     ['Work', '/work'],
     ['Pricing', '/pricing'],
   ]) {
     await expect(nav.getByRole('link', { name, exact: true })).toHaveAttribute('href', href)
   }
-  await expect(page.locator('#home')).toContainText('For founder-led B2B agencies')
+  await expect(page.locator('#home')).toContainText('For founders and community builders')
   await expect(page.locator('#home h1')).toHaveText(
-    'Turn LinkedIn visits into qualified agency enquiries.'
+    'Turn LinkedIn visits into conversions.'
   )
   await expect(page.locator('#home a[href="/#audit-examples"]')).toBeVisible()
   await expect(page.locator('main a[href="/work"]')).toBeVisible()
   await expect(page.locator('main a[href="/proof"]').first()).toBeVisible()
   await expect(page.locator('main a[href="/pricing"]').first()).toBeVisible()
-  await expect(page.locator('#home [aria-live]')).toHaveCount(0)
+  await expect(page.locator('#home h1[aria-live]')).toHaveCount(0)
+  await expect(page.locator('#home [aria-roledescription=carousel] [aria-live]')).toHaveCount(1)
   await expect(page.locator('meta[name="geo.region"]')).toHaveAttribute('content', 'PK')
   await expect(page.locator('meta[name="geo.placename"]')).toHaveAttribute('content', 'Islamabad')
 })

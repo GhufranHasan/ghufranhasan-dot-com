@@ -1,244 +1,88 @@
-'use client'
-
-
-
-import { motion, useInView } from 'framer-motion'
-
-import { useRef } from 'react'
-
-import { CheckCircle2, Clock, Quote, Target, TrendingUp } from 'lucide-react'
-
-import Link from 'next/link'
-
 import Image from 'next/image'
-
+import Link from 'next/link'
+import { ArrowRight, Globe, Linkedin, Users, UserRound } from 'lucide-react'
+import BrandBackdrop from '@/components/visuals/BrandBackdrop'
 import SectionBadge from '@/components/ui/SectionBadge'
+import portrait from '../../../public/images/ghufran-portrait.png'
 
-
-
-const stats = [
-
-  { value: '24K+', label: 'LinkedIn followers', icon: TrendingUp },
-
-  { value: '1', label: 'Specialist offer', icon: Target },
-
-  { value: '10', label: 'Day launch sprint', icon: Clock },
-
+const path = [
+  { label: 'LinkedIn Profile', question: 'What promise earned the click?', icon: Linkedin },
+  { label: 'Bridge Website', question: 'Can visitors see what they’ll get?', icon: Globe },
+  { label: 'Skool Community', question: 'Why would your members return?', icon: Users },
 ]
 
+export function AboutPortrait({ featured = false }: { featured?: boolean }) {
+  return (
+    <Image
+      src={portrait}
+      alt="Ghufran Hasan"
+      sizes="(min-width: 1280px) 460px, (min-width: 768px) 38vw, 320px"
+      loading={featured ? 'eager' : 'lazy'}
+      className={`mx-auto h-auto w-full self-center object-contain [mask-image:linear-gradient(to_bottom,var(--color-background)_80%,transparent)] md:max-w-none ${
+        featured ? 'max-w-[17rem] md:col-start-1 md:[grid-row:1/span_2] lg:[grid-row:1/span_3]' : 'max-w-xs xl:self-end'
+      }`}
+    />
+  )
+}
 
-
-const thinkingSteps = [
-
-  'Audit where LinkedIn attention loses clarity before it becomes a qualified action.',
-
-  'Align the profile promise with the website headline and offer.',
-
-  'Design one intake-first path toward a qualified audit request.',
-
-]
-
-
+export function AboutPath({ heading: Heading }: { heading: 'h2' | 'h3' }) {
+  return (
+    <ol id="lead-path" className="grid scroll-mt-28 gap-5 border-y border-white/15 py-7 sm:grid-cols-3 lg:gap-7">
+      {path.map(({ label, question, icon: Icon }, index) => (
+        <li key={label} className="relative grid grid-cols-[2.75rem_1fr] gap-x-4 sm:block">
+          <span className="row-span-2 grid size-11 place-items-center rounded-full border border-orange-500/50 bg-orange-500/10 text-orange-500">
+            <Icon size={20} aria-hidden="true" />
+          </span>
+          {index < path.length - 1 && (
+            <ArrowRight
+              aria-hidden="true"
+              className="absolute top-12 left-3.5 size-4 rotate-90 text-orange-500 sm:top-3 sm:right-1/4 sm:left-auto sm:size-5 sm:rotate-0"
+            />
+          )}
+          <Heading className="font-medium text-white sm:mt-4">{label}</Heading>
+          <p className="mt-1 text-sm leading-6 text-pretty text-white/75">{question}</p>
+        </li>
+      ))}
+    </ol>
+  )
+}
 
 export default function About() {
-
-  const ref = useRef(null)
-
-  const isInView = useInView(ref, { once: true, amount: 0.2 })
-
-
-
   return (
-
-    <section ref={ref} id="about" className="texture-dots neon-magenta relative overflow-hidden py-20 md:py-28">
-
-      <div className="container-custom">
-
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-
-          <motion.div
-
-            initial={{ opacity: 0, scale: 0.95 }}
-
-            animate={isInView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.95 }}
-
-            transition={{ duration: 0.6 }}
-
-            className="relative"
-
-          >
-
-            <div className="hero-dark-canvas-card group relative overflow-hidden rounded-[2rem] border border-white/10 bg-gradient-to-b from-purple-950/40 via-[#0d031a]/85 to-[#07010f]/98 p-3 pb-0 shadow-[0_24px_70px_rgba(0,0,0,0.55)] backdrop-blur-2xl transition-all duration-500 hover:border-orange-500/25">
-
-              <div
-
-                className="pointer-events-none absolute -top-12 left-1/2 h-64 w-64 -translate-x-1/2 rounded-full bg-gradient-to-br from-orange-500/15 via-purple-600/20 to-transparent blur-3xl"
-
-                aria-hidden="true"
-
-              />
-
-              <div className="relative flex items-end justify-center pt-2">
-
-                <Image
-
-                  src="/images/ghufran-about.png"
-
-                  alt="Ghufran Hasan"
-
-                  width={560}
-
-                  height={680}
-
-                  className="relative z-10 h-auto w-full max-w-md object-contain drop-shadow-[0_20px_35px_rgba(0,0,0,0.65)]"
-
-                />
-
-              </div>
-
-            </div>
-
-          </motion.div>
-
-
-
-          <motion.div
-
-            initial={{ opacity: 0, y: 30 }}
-
-            animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
-
-            transition={{ duration: 0.6 }}
-
-            className="space-y-6"
-
-          >
-
-            <SectionBadge icon={Quote}>My story</SectionBadge>
-
-
-
-            <h2 className="text-3xl md:text-4xl font-bebas leading-tight">
-
-              I am not just building websites.
-
-              <br />
-
-              <span className="text-orange-500">I am building the bridge between attention and action.</span>
-
-            </h2>
-
-
-
-            <div className="space-y-4 text-white/70">
-
-              <p>
-
-                I am Ghufran, a website strategist and builder focused on pages that do more than look good. They clarify the offer, support authority, and help warm prospects take the next step.
-
-              </p>
-
-              <p>
-
-                At this stage, my personal brand is the front face because people trust people before they trust a new agency name. The work stays focused around one specialist LinkedIn-to-website path.
-
-              </p>
-
-              <p>
-
-              I combine conversion strategy, website messaging, and LinkedIn positioning for one focused offer: LinkedIn-to-Website Conversion for high-value service businesses.
-
-              </p>
-
-            </div>
-
-
-
-            <div className="bg-orange-500/5 rounded-xl p-5 border-l-4 border-orange-500">
-
-              <p className="text-white/90 text-sm font-medium mb-3">My audit process:</p>
-
-              <div className="space-y-3 text-sm text-white/70">
-
-                {thinkingSteps.map((step, index) => (
-
-                  <div key={step} className="flex items-start gap-2">
-
-                    <CheckCircle2 size={14} className="text-orange-500 mt-0.5 shrink-0" />
-
-                    <span><strong className="text-white">Step {index + 1}:</strong> {step}</span>
-
-                  </div>
-
-                ))}
-
-              </div>
-
-            </div>
-
-
-
-            <div className="relative p-5 bg-orange-500/5 border-l-4 border-orange-500 rounded-r-xl">
-
-              <Quote size={24} className="text-orange-500/30 absolute top-3 right-3" />
-
-              <p className="text-white font-medium text-base leading-relaxed">
-
-                &quot;Do not hide behind a generic agency brand too early. Build trust as a person, then make the offer feel like a repeatable system.&quot;
-
-              </p>
-
-              <div className="mt-2 text-orange-500 font-semibold text-sm">- Ghufran Hasan</div>
-
-            </div>
-
-
-
-            <div className="grid grid-cols-3 gap-4 pt-2">
-
-              {stats.map((stat) => (
-
-                <div key={stat.label} className="text-center p-3 rounded-xl glass-card">
-
-                  <stat.icon size={20} className="text-orange-500 mx-auto mb-1" />
-
-                  <div className="text-xl font-bold text-white">{stat.value}</div>
-
-                  <div className="text-xs text-white/50">{stat.label}</div>
-
-                </div>
-
-              ))}
-
-            </div>
-
-
-
-            <div className="pt-2">
-
-              <Link
-
-                href="/linkedin-website-funnel"
-
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-linear-to-r from-orange-500 to-orange-600 text-white font-semibold hover:shadow-glow-hover transition-all group"
-
-              >
-
-                Explore the Specialist Offer
-
-              </Link>
-
-            </div>
-
-          </motion.div>
-
+    <section id="about" aria-labelledby="about-title" className="relative isolate scroll-mt-20 border-y border-white/10 bg-background">
+      <BrandBackdrop />
+      <div className="container-custom relative grid items-center gap-6 pt-10 md:grid-cols-[2fr_3fr] md:gap-10 md:pt-0 xl:gap-16">
+        <AboutPortrait />
+        <div className="pb-14 md:py-16 lg:py-20">
+          <SectionBadge icon={UserRound}>About me</SectionBadge>
+          <h2 id="about-title" className="mt-5 font-bebas text-4xl leading-tight font-medium text-white lg:text-5xl">
+            I’m Ghufran Hasan<span className="text-orange-500">.</span>
+          </h2>
+          <p className="mt-3 max-w-xl font-medium leading-7 text-pretty text-white/85">
+            I&apos;m the Software Engineer, Full Stack Next.js Web Developer, Personal Branding Strategist, Funnel Strategist.
+          </p>
+          <p className="mt-6 max-w-xl font-bebas text-2xl leading-snug text-pretty text-white lg:text-3xl">
+            Your LinkedIn profile starts a conversation. <em className="text-orange-500">Your website should continue it.</em>
+          </p>
+          <p className="mt-4 max-w-xl leading-7 text-pretty text-white/80">
+            I start with the question your visitor is already asking: “Is this for me?”
+            I sharpen your LinkedIn message, write the page and build a clear path to
+            a project enquiry or a first win in your Skool community.
+          </p>
+          <div className="mt-8">
+            <AboutPath heading="h3" />
+          </div>
+          <div className="mt-5 flex flex-wrap items-center gap-x-7">
+            <a href="#funnels" className="inline-flex min-h-11 items-center gap-2 font-medium text-orange-500 hover:underline">
+              See my funnel diagrams <ArrowRight size={17} aria-hidden="true" />
+            </a>
+            <Link className="inline-flex min-h-11 items-center gap-2 text-white/85 hover:text-orange-500" href="/about">
+              More about me <ArrowRight size={17} aria-hidden="true" />
+            </Link>
+          </div>
         </div>
-
       </div>
-
     </section>
-
   )
-
 }
 

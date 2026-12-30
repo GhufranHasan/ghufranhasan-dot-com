@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
 import { communityFaqs } from '../../src/data/faqs'
-import { SKOOL_COMMUNITY_URL, skoolAccess } from '../../src/data/community'
+import { SKOOL_SERVICES_URL, skoolServices } from '../../src/data/community'
 
 test.beforeEach(async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
@@ -11,25 +11,29 @@ test.beforeEach(async ({ page }) => {
   await page.route(/https:\/\/.*(googletagmanager|google-analytics)\.com\//, (route) => route.abort())
 })
 
-test('community is a secondary path with real, crawlable links and unchanged primary actions', async ({ page, request }) => {
+test('Skool growth services describe client-owned communities and link to the review and onboarding', async ({ page, request }) => {
   await page.goto('/')
   await expect(page.locator('html')).toHaveCSS('scroll-behavior', 'auto')
   const hero = page.locator('#home')
-  await expect(hero.locator('h1')).toHaveText('Turn LinkedIn visits into qualified agency enquiries.')
+  await expect(hero.locator('h1')).toHaveText('Turn LinkedIn visits into conversions.')
   await expect(hero.getByRole('link', { name: 'Get my free review' })).toHaveAttribute('href', '/free-audit')
   await expect(hero.getByRole('link', { name: 'See a sample review' })).toHaveAttribute('href', '/#audit-examples')
-  await page.getByRole('button', { name: 'Open navigation menu' }).click()
+  await page.locator('.site-navigation summary').filter({ hasText: 'Services' }).click()
   const community = page.locator('#skool-community')
   await expect(community).toHaveCount(1)
-  await expect(community.locator('ul > li')).toHaveCount(4)
+  await expect(community.locator('ul > li h3')).toHaveText([
+    'Promote your community',
+    'Onboard new members',
+    'Grow paid memberships',
+    'Keep members active',
+  ])
+  await expect(community).toContainText('custom add-on')
+  await expect(community).toContainText('You run the community.')
   expect(await community.evaluate((section) => section.previousElementSibling?.id)).toBe('packages')
-  await expect(page.locator('footer').getByRole('link', { name: 'Skool Community', exact: true })).toHaveAttribute('href', SKOOL_COMMUNITY_URL)
-  if (SKOOL_COMMUNITY_URL === '/#skool-community-link') {
-    await expect(page.locator('#skool-community-link')).toHaveCount(1)
-    await expect(community.getByRole('link', { name: 'Ask about community access' })).toHaveAttribute('href', /^mailto:ghufran@ghufranhasan.com\?subject=Skool/)
-  }
+  await expect(page.locator('footer').getByRole('link', { name: 'Skool growth', exact: true })).toHaveAttribute('href', SKOOL_SERVICES_URL)
+  await expect(community.getByRole('link', { name: 'Discuss Skool onboarding' })).toHaveAttribute('href', '/contact#add-ons')
 
-  const navigation = page.locator('nav.site-navigation').getByRole('link', { name: 'Community', exact: true })
+  const navigation = page.locator('nav.site-navigation').getByRole('link', { name: 'Skool growth', exact: true })
   await navigation.focus()
   await navigation.press('Enter')
   await expect(page).toHaveURL(/\/#skool-community$/)
@@ -40,19 +44,19 @@ test('community is a secondary path with real, crawlable links and unchanged pri
   expect(await response.text()).toContain('id="request-audit"')
 })
 
-test('homepage and detailed pricing agree on each package access level', async ({ page }) => {
+test('homepage and detailed pricing agree on the scope of Skool growth services', async ({ page }) => {
   for (const path of ['/', '/pricing']) {
     await page.goto(path)
     const cards = page.locator('#packages article')
     await expect(cards).toHaveCount(3)
     const extras = page.locator('#packages #addons')
     await extras.locator('summary').click()
-    for (const access of Object.values(skoolAccess)) {
-      await expect(extras).toContainText(access.label)
-      await expect(extras).toContainText(access.description)
+    for (const service of Object.values(skoolServices)) {
+      await expect(extras).toContainText(service.label)
+      await expect(extras).toContainText(service.description)
     }
     await expect(cards.nth(0)).toContainText('Free Funnel Review')
-    await expect(extras.getByRole('link', { name: 'Apply for community access' })).toHaveAttribute('href', SKOOL_COMMUNITY_URL)
+    await expect(page.locator('main')).not.toContainText(/my (own )?(Skool )?community|community access|join the Skool community/i)
     await expect(cards.nth(1)).toContainText('$300')
     await expect(cards.nth(1)).toContainText('2–3 business days')
     await expect(cards.nth(2)).toContainText('From $1,200')
@@ -60,17 +64,15 @@ test('homepage and detailed pricing agree on each package access level', async (
     await expect(cards.nth(2)).toContainText('one page for one offer')
     await expect(extras).toContainText('Custom')
     await expect(page.locator('#skool-community')).toHaveCount(1)
-    if (SKOOL_COMMUNITY_URL === '/#skool-community-link') {
-      await extras.getByRole('link', { name: 'Apply for community access' }).click()
-      await expect(page).toHaveURL(/\/#skool-community-link$/)
-      await expect(page.locator('#skool-access-title')).toBeInViewport()
-    }
+    await extras.getByRole('link', { name: 'Explore Skool growth services' }).click()
+    await expect(page).toHaveURL(path + '#skool-community')
+    await expect(page.locator('#skool-community-title')).toBeInViewport()
   }
 })
 
 test('all eight home FAQs work by keyboard and match structured data; full FAQ includes the new answers', async ({ page }) => {
   await page.goto('/')
-  const buttons = page.locator('#faqs button[aria-controls]')
+  const buttons = page.locator('#faqs button[aria-expanded]')
   await expect(buttons).toHaveCount(8)
   for (const faq of communityFaqs) {
     const button = page.locator('#faqs').getByRole('button', { name: new RegExp(faq.question.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')) })
@@ -92,7 +94,7 @@ test('all eight home FAQs work by keyboard and match structured data; full FAQ i
     return nodes.filter((item) => item['@type'] === 'FAQPage').flatMap((item) => item.mainEntity ?? [])
   }))
   expect(structuredFaqs).toHaveLength(8)
-  expect(structuredFaqs.map((faq) => faq.name)).toEqual(await buttons.evaluateAll((items) => items.map((item) => item.querySelector('span.block')?.textContent)))
+  expect(structuredFaqs.map((faq) => faq.name)).toEqual(await buttons.evaluateAll((items) => items.map((item) => item.querySelector('[data-question]')?.textContent)))
 
   await page.goto('/faq')
   for (const faq of communityFaqs) await expect(page.getByRole('heading', { name: faq.question, exact: true })).toBeVisible()
@@ -105,13 +107,16 @@ for (const width of [360, 390, 412, 820, 1024, 1440]) {
     const errors: string[] = []
     page.on('pageerror', (error) => errors.push(error.message))
     await page.goto('/')
-    if (width < 1024) {
+    if (width < 881) {
       const toggle = page.getByRole('button', { name: 'Open navigation menu' })
       await toggle.click()
-      const link = page.locator('#mobile-navigation').getByRole('link', { name: 'Community', exact: true })
+      const link = page.locator('#mobile-navigation').getByRole('link', { name: 'Skool growth', exact: true })
       await link.click()
       await expect(toggle).toHaveAttribute('aria-expanded', 'false')
       await expect(page).toHaveURL(/\/#skool-community$/)
+    } else {
+      await expect(page.locator('button[aria-controls=mobile-navigation]')).toBeHidden()
+      await expect(page.locator('.site-navigation summary')).toHaveText(['Services', 'Resources'])
     }
     for (const selector of ['.site-navigation', '#home', '#packages', '#skool-community', '#faqs']) {
       const section = page.locator(selector)
@@ -149,7 +154,7 @@ test('community remains reachable in the navigation on a short mobile viewport',
   await page.setViewportSize({ width: 360, height: 480 })
   await page.goto('/')
   await page.getByRole('button', { name: 'Open navigation menu' }).click()
-  const community = page.locator('#mobile-navigation').getByRole('link', { name: 'Community', exact: true })
+  const community = page.locator('#mobile-navigation').getByRole('link', { name: 'Skool growth', exact: true })
   await community.focus()
   await community.press('Enter')
   await expect(page).toHaveURL(/\/#skool-community$/)
@@ -161,7 +166,7 @@ test('community section and navigation pass accessibility checks', async ({ page
   await page.goto('/')
   await page.locator('#skool-community').scrollIntoViewIfNeeded()
   await page.locator('#faqs').scrollIntoViewIfNeeded()
-  await page.locator('#faqs button[aria-controls]').nth(5).click()
+  await page.locator('#faqs button[aria-expanded]').nth(5).click()
   const { violations } = await new AxeBuilder({ page })
     .include('#skool-community').include('#faqs').include('.site-navigation')
     .withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze()

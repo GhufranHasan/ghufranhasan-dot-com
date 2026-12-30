@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next'
 import { resourceGuides, resourceUpdatedDate } from '@/data/resourceGuides'
 import { rankingUpdatedIsoDate } from '@/data/linkedinWebsiteExamples'
 import { siteUrl } from '@/lib/seo/metadata'
+import { personalRebuild } from '@/data/personalRebuild'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   // These pages received substantive scope, intake, architecture or identity changes.
@@ -15,7 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/pricing', modified: '2026-12-28', priority: 0.85 },
     { path: '/process', modified: '2026-12-27', priority: 0.8 },
     { path: '/work', modified: '2026-12-28', priority: 0.8 },
-    { path: '/proof', modified: '2026-12-27', priority: 0.8 },
+    { path: '/proof', modified: personalRebuild.updated, priority: 0.8 },
     { path: '/about', modified: '2026-12-27', priority: 0.8 },
     { path: '/contact', modified: '2026-12-27', priority: 0.8 },
     { path: '/faq', modified: '2026-12-28', priority: 0.75 },

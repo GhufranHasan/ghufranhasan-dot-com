@@ -112,7 +112,7 @@ export default function CookieBanner({ contained = false }: { contained?: boolea
           />
         )}
         {failed && (
-          <p role="alert" className="mt-3 text-red-200">
+          <p role="alert" className="mt-3 text-orange-500">
             {privacy.error}
           </p>
         )}

@@ -21,7 +21,7 @@ const tracking = loadServerModule('src/lib/tracking-events.ts', {
 const engine = loadServerModule('src/lib/conversion-engine.ts', {
   mocks: {
     '@/data/enquiries': enquiries,
-    '@/data/community': { SKOOL_COMMUNITY_URL: '/#skool-community-link' },
+    '@/data/community': { SKOOL_SERVICES_URL: '/#skool-community' },
   },
 })
 const lead = loadServerModule('src/lib/lead-scoring.ts', {
@@ -173,7 +173,8 @@ test('funnel rules distinguish paid diagnosis, sprint, guide review and communit
   assert.equal(engine.recommendAction(curious).intent, 'review')
   const community = profile()
   activity.recordRoute(community, '/linkedin-website-examples')
-  assert.equal(engine.recommendAction(community).secondaryHref, '/#skool-community-link')
+  assert.equal(engine.recommendAction(community).secondaryHref, '/#skool-community')
+  assert.equal(engine.recommendAction(community).secondaryLabel, 'Explore Skool growth services')
 })
 test('a started or completed enquiry suppresses prompts; explicit intent is strict and manual choices can win', () => {
   const data = profile()

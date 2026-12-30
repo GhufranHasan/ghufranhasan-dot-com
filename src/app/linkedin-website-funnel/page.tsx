@@ -2,9 +2,11 @@ import Link from 'next/link'
 import { ArrowRight, Route } from 'lucide-react'
 import JsonLd from '@/components/JsonLd'
 import ResourcePageHeader from '@/components/resources/ResourcePageHeader'
+import ServiceQuestions from '@/components/sections/ServiceQuestions'
+import { faqItem } from '@/data/faqs'
 import { createPageMetadata, personId, siteUrl } from '@/lib/seo/metadata'
 import { enquiryLinks } from '@/data/enquiries'
-import { skoolAccess } from '@/data/community'
+import { SKOOL_SERVICES_URL, skoolServices } from '@/data/community'
 
 export const metadata = createPageMetadata({
   title: 'LinkedIn Landing Page Sprint for B2B',
@@ -12,6 +14,15 @@ export const metadata = createPageMetadata({
     'One landing page, conversion copy, an enquiry flow and tracking in about 10 business days. The LinkedIn conversion sprint starts from $1,200.',
   path: '/linkedin-website-funnel',
 })
+
+const sprintQuestions = [
+  faqItem('Process', 'What needs to be ready?',
+    'An active offer, your current profile and website if available, approved source material, access to the agreed tools, and a person who can give timely feedback. Scope, materials and approvals are agreed before the sprint starts; missing inputs or expanded scope can change the schedule.'),
+  faqItem('Services', 'What is outside this scope?',
+    'Custom software, a multi-page platform, managed outbound outreach, daily posting, paid ads, unlimited revisions and guaranteed leads are not included. Extra pages and complex automation need a separate quote.'),
+  faqItem('General', 'Can I use the sprint for a community instead of a booking page?',
+    'Yes. The page can invite visitors to join your free or paid Skool community. Lead magnet setup, onboarding, membership upgrades and email follow-up are quoted separately.'),
+]
 
 export default function LinkedinWebsiteFunnelPage() {
   return (
@@ -69,7 +80,7 @@ export default function LinkedinWebsiteFunnelPage() {
       <section className="texture-dots neon-purple py-14 md:py-20">
         <div className="container-custom">
           <h2 className="text-3xl font-bebas text-white md:text-4xl">
-            What will you receive in about 10 business days?
+            Your deliverables in about 10 business days
           </h2>
           <div className="mt-8 grid gap-6 md:grid-cols-3">
             {[
@@ -100,43 +111,24 @@ export default function LinkedinWebsiteFunnelPage() {
           </Link>
         </div>
       </section>
-      <section className="neon-deep py-14 md:py-20">
-        <div className="container-custom grid gap-9 md:grid-cols-2">
-          <div>
-            <h2 className="text-3xl font-bebas text-white">What needs to be ready?</h2>
-            <p className="mt-4 leading-7 text-white/70">
-              An active offer, your current profile and website if available, approved source
-              material, access to the agreed tools, and a person who can give timely feedback.
-              Scope, materials and approvals are agreed before the sprint starts; missing inputs or
-              expanded scope can change the schedule.
-            </p>
-          </div>
-          <div>
-            <h2 className="text-3xl font-bebas text-white">What is outside this scope?</h2>
-            <p className="mt-4 leading-7 text-white/70">
-              Custom software, a multi-page platform, managed outbound outreach, daily posting, paid
-              ads, unlimited revisions and guaranteed leads are not included. Extra pages and
-              complex automation need a separate quote.
-            </p>
-            <Link
-              href="/nextjs-developer"
-              className="mt-5 inline-flex min-h-11 items-center text-orange-300 hover:underline"
-            >
-              Need an app or client portal instead?
-            </Link>
-          </div>
-        </div>
-      </section>
+      <ServiceQuestions title="Before the sprint starts" items={sprintQuestions}>
+        <Link href="/nextjs-developer" className="mt-5 inline-flex min-h-11 items-center text-orange-500 hover:underline">
+          Need an app or client portal instead?
+        </Link>
+      </ServiceQuestions>
       <section className="texture-band neon-magenta py-14">
         <div className="container-custom grid gap-8 md:grid-cols-2">
           <div>
-            <h2 className="text-3xl font-bebas text-white">{skoolAccess.sprint.label}</h2>
-            <p className="mt-4 leading-7 text-white/75">{skoolAccess.sprint.description}</p>
+            <h2 className="text-3xl font-bebas text-white">Promote your Skool community</h2>
+            <p className="mt-4 leading-7 text-white/75">
+              {skoolServices.sprint.description} If visitors need a preview first, I can
+              set up a lead magnet and follow-up sequence as a custom add-on.
+            </p>
             <Link
-              href="/#skool-community"
+              href={SKOOL_SERVICES_URL}
               className="mt-5 inline-flex min-h-11 items-center text-orange-300 hover:underline"
             >
-              Why Skool is included
+              Explore Skool growth services
             </Link>
           </div>
           <div>

@@ -1,6 +1,8 @@
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import Breadcrumbs from '@/components/ui/Breadcrumbs'
+import ServiceQuestions from '@/components/sections/ServiceQuestions'
+import { faqItem } from '@/data/faqs'
 import CookieBanner from '@/components/CookieBanner'
 import { personal } from '@/data/conversion'
 import { enquiryLinks } from '@/data/enquiries'
@@ -12,6 +14,15 @@ export const metadata = createPageMetadata({
     'Inspect Ghufran Hasan’s personal website rebuild and independent website comparison study. Each item identifies its scope, contribution and evidence limits.',
   path: '/work',
 })
+
+const workQuestions = [
+  faqItem('Process', 'How did you check the links?', personal.method),
+  faqItem('General', 'What can I inspect on the live site?',
+    'You can follow the public journey from the homepage to the review form, inspect the mobile layout and compare it with the screenshots. Private records and the admin dashboard are not part of the demo.'),
+  faqItem('Services', 'Can you check the same issue on my website?',
+    'Yes. Send your LinkedIn profile and a link to the page you want reviewed. I’ll check the next step on mobile and email one specific change to try.'),
+]
+
 export default function WorkPage() {
   return (
     <article className="pt-20">
@@ -37,13 +48,7 @@ export default function WorkPage() {
               <p className="mt-4 leading-7 text-white/80">{personal.after}</p>
             </section>
           </div>
-          <details className="my-6 border-y border-white/15 py-2">
-            <summary className="min-h-11 cursor-pointer py-3 font-semibold text-orange-300">
-              Scope and measurement
-            </summary>
-            <p className="max-w-3xl pb-3 leading-7 text-white/75">{personal.method}</p>
-          </details>
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
             <Link
               data-work-review
               href={enquiryLinks.review}
@@ -58,13 +63,12 @@ export default function WorkPage() {
               {personal.detail}
             </Link>
           </div>
-          <p className="mt-4 max-w-3xl text-sm leading-6 text-white/70">
-            The personal website is an implemented build. Public flows are inspectable; private
-            records are not a demo.
-          </p>
         </div>
       </header>
-      <section className="texture-dots neon-purple py-14">
+      <ServiceQuestions title="Scope and measurement" items={workQuestions}>
+        <p className="mt-4 max-w-md leading-7 text-white/75">This check measured whether visitors could tap a link, not whether they became clients.</p>
+      </ServiceQuestions>
+      <section className="texture-grid neon-deep py-14">
         <div className="container-custom">
           <h2 className="font-bebas text-3xl">{personal.research}</h2>
           <p className="mt-4 max-w-3xl leading-7 text-white/80">{personal.researchBody}</p>

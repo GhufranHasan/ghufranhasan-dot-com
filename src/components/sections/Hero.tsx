@@ -1,86 +1,60 @@
 import Link from 'next/link'
-import { ArrowDown, ArrowRight, FileSearch, Linkedin, PenLine } from 'lucide-react'
+import { ArrowDown, ArrowRight, CircleCheck, Linkedin } from 'lucide-react'
 import SectionBadge from '@/components/ui/SectionBadge'
+import BrandBackdrop from '@/components/visuals/BrandBackdrop'
 import HeroJourneyScene from '@/components/visuals/HeroJourneyScene'
-import { hero, sample } from '@/data/conversion'
+import HeroAudience from './HeroAudience'
+import { hero } from '@/data/conversion'
 import { enquiryLinks } from '@/data/enquiries'
 
 export default function Hero() {
-  const emphasis = hero.headline.indexOf('qualified')
+  const emphasis = hero.headline.indexOf('conversions')
   return (
     <section
       id="home"
       aria-labelledby="hero-title"
-      className="hero-editorial relative overflow-hidden border-b border-white/10 pb-9 pt-28 sm:pb-14 lg:pb-20 lg:pt-40"
+      className="hero-editorial relative overflow-hidden border-b border-white/10 bg-background pb-12 pt-28 sm:pb-16 min-[881px]:pt-36 xl:pb-20 xl:pt-36"
     >
-      <div className="hero-premium-bg" aria-hidden="true">
-        <div className="hero-silk" />
-        <div className="hero-scanline" />
-        <div className="hero-vignette" />
-      </div>
+      <BrandBackdrop />
       <HeroJourneyScene />
-      <div className="container-custom relative z-10 grid items-center gap-9 min-[881px]:grid-cols-[1.2fr_1fr] xl:gap-20">
-        <div>
+      <div className="container-custom relative z-10 grid items-center gap-12 min-[881px]:grid-cols-[1fr_1.04fr] min-[881px]:gap-9 xl:gap-20">
+        <div className="min-w-0 max-w-2xl max-[880px]:mx-auto">
           <SectionBadge icon={Linkedin}>{hero.audience}</SectionBadge>
           <h1
             id="hero-title"
-            className="hero-headline mt-5 font-bebas text-4xl leading-[1.08] font-medium text-white sm:text-5xl xl:text-6xl"
+            className="hero-headline mt-5 font-bebas text-[2.125rem] leading-[1.08] font-medium text-white min-[375px]:text-[2.5rem] sm:text-6xl min-[881px]:text-[2.875rem] lg:text-[3.375rem] xl:text-[4.125rem]"
           >
             {hero.headline.slice(0, emphasis)}
-            <span className="hero-gradient-text">{hero.headline.slice(emphasis)}</span>
+            <span className="block text-orange-500 italic">{hero.headline.slice(emphasis)}</span>
           </h1>
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-white/80 lg:text-lg">
+          <p className="mt-5 max-w-lg text-base leading-relaxed text-pretty text-white/90 lg:mt-6 lg:text-xl">
             {hero.summary}
           </p>
-          <div className="mt-6 flex flex-col gap-3 min-[641px]:flex-row min-[641px]:flex-wrap">
+          <p className="mt-3 max-w-lg leading-relaxed text-pretty text-white/75">
+            {hero.review}
+          </p>
+          <div className="mt-6 flex flex-col gap-3 min-[520px]:flex-row min-[520px]:flex-wrap lg:mt-8">
             <Link
               data-hero="free"
               href={enquiryLinks.review}
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-orange-500 px-5 py-3 text-center font-semibold text-purple-950 hover:bg-orange-600 hover:shadow-glow"
+              className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-orange-500 px-4 py-3 font-semibold text-purple-950 shadow-glow hover:bg-white hover:shadow-glow-hover motion-safe:transition-colors min-[881px]:max-lg:text-sm xl:min-h-14 xl:px-6"
             >
-              {hero.primary} <ArrowRight aria-hidden="true" size={18} />
+              {hero.primary} <ArrowRight aria-hidden="true" size={18} className="motion-safe:transition-transform motion-safe:group-hover:translate-x-1" />
             </Link>
             <Link
               data-hero="sample"
               href="/#audit-examples"
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-orange-400/60 px-5 py-3 text-center font-semibold text-white hover:bg-orange-500/10"
+              className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-white/25 bg-white/5 px-4 py-3 font-semibold text-white hover:border-orange-500/70 hover:bg-orange-500/10 motion-safe:transition-colors min-[881px]:max-lg:text-sm xl:min-h-14 xl:px-6"
             >
-              {hero.secondary} <ArrowDown aria-hidden="true" size={18} />
+              {hero.secondary} <ArrowDown aria-hidden="true" size={18} className="text-orange-500 motion-safe:transition-transform motion-safe:group-hover:translate-y-1" />
             </Link>
           </div>
-          <p className="mt-4 text-sm leading-6 text-white/75">{hero.note}</p>
+          <p className="mt-4 flex items-start gap-2 text-sm leading-6 text-pretty text-white/75">
+            <CircleCheck size={16} aria-hidden="true" className="mt-1 shrink-0 text-orange-500" />
+            {hero.note}
+          </p>
         </div>
-        <aside
-          aria-label="Example review excerpt"
-          className="hidden rounded-lg border border-white/15 bg-purple-950/90 p-7 shadow-2xl min-[881px]:block xl:p-9"
-        >
-          <div className="flex items-center justify-between gap-3 border-b border-white/15 pb-5">
-            <span className="inline-flex items-center gap-2 font-semibold">
-              <FileSearch aria-hidden="true" className="text-orange-400" size={21} />
-              Sample review
-            </span>
-            <span className="text-sm text-white/65">Illustrative</span>
-          </div>
-          <dl className="mt-6 space-y-6">
-            <div>
-              <dt className="text-sm text-white/65">LinkedIn promise</dt>
-              <dd className="mt-1 text-lg">{sample.profile}</dd>
-            </div>
-            <div>
-              <dt className="text-sm text-white/65">Website today</dt>
-              <dd className="mt-1 text-lg text-white/80 line-through decoration-orange-400/80">
-                {sample.before}
-              </dd>
-            </div>
-            <div className="border-l-2 border-orange-400 pl-5">
-              <dt className="flex items-center gap-2 text-sm font-medium text-orange-300">
-                <PenLine size={16} aria-hidden="true" />
-                Suggested headline
-              </dt>
-              <dd className="mt-2 font-bebas text-2xl leading-tight xl:text-3xl">{sample.after}</dd>
-            </div>
-          </dl>
-        </aside>
+        <HeroAudience />
       </div>
     </section>
   )

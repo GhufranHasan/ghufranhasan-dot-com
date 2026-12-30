@@ -3,13 +3,15 @@ import { ArrowRight, Code2, Database, GitPullRequest, Route } from 'lucide-react
 import JsonLd from '@/components/JsonLd'
 import ResourcePageHeader from '@/components/resources/ResourcePageHeader'
 import MvpBrief from '@/components/resources/MvpBrief'
+import ServiceQuestions from '@/components/sections/ServiceQuestions'
 import { contactEmail, projectBriefUrl } from '@/data/enquiries'
+import { faqItem } from '@/data/faqs'
 import { createPageMetadata, personId, siteUrl } from '@/lib/seo/metadata'
 
 export const metadata = createPageMetadata({
   title: 'Freelance Next.js Developer for Startups',
   description:
-    'Remote Next.js and React development from Islamabad for startup websites, SaaS MVPs and client portals, with PostgreSQL and Supabase when needed.',
+    'Remote Next.js and React development for startup websites, SaaS MVPs and client portals, with PostgreSQL and Supabase when needed.',
   path: '/nextjs-developer',
   image: {
     url: '/images/resources/website-decision-path-3d-social.jpg',
@@ -18,6 +20,15 @@ export const metadata = createPageMetadata({
     alt: 'Conceptual 3D website panels illustrating a user journey',
   },
 })
+
+const developmentQuestions = [
+  faqItem('General', 'Where can I see a working example?',
+    'This website is a personal project, not a client result. The review form connects to Supabase, email notifications and a protected dashboard. You can inspect the public pages and form, but private records and credentials stay private.'),
+  faqItem('Services', 'Does my project need Supabase?',
+    'Not necessarily. A marketing page may not need a database. Supabase can handle sign-in, PostgreSQL data and file storage when the project needs them.'),
+  faqItem('Process', 'How do we work across time zones?',
+    'I work remotely from Pakistan (UTC+5). We agree on review windows before kickoff and use written decisions, previews and handover notes so you can review progress on your schedule.'),
+]
 
 const deliverables = [
   {
@@ -98,7 +109,7 @@ export default function NextjsDeveloperPage() {
       <section id="mvp" className="texture-dots neon-purple scroll-mt-28 py-14 md:py-20">
         <div className="container-custom">
           <h2 className="text-3xl font-bebas text-white md:text-4xl">
-            What can I build with Next.js and React?
+            Startup websites, MVPs and client portals
           </h2>
           <div className="mt-8 grid gap-6 md:grid-cols-3">
             {[
@@ -124,17 +135,12 @@ export default function NextjsDeveloperPage() {
               </article>
             ))}
           </div>
-          <p className="mt-7 max-w-3xl leading-7 text-white/70">
-            Supabase can support authentication, PostgreSQL data and file storage. A simple
-            marketing page may not need it. The brief determines the tools, not the other way
-            around.
-          </p>
         </div>
       </section>
       <section className="neon-deep py-14 md:py-20">
         <div className="container-custom">
           <h2 className="text-3xl font-bebas text-white md:text-4xl">
-            What can you inspect before handover?
+            What you can inspect before handover
           </h2>
           <div className="mt-8 divide-y divide-white/12">
             {deliverables.map((item) => (
@@ -164,43 +170,21 @@ export default function NextjsDeveloperPage() {
           </div>
         </div>
       </section>
-      <section className="texture-band neon-magenta py-14 md:py-20">
-        <div className="container-custom grid gap-8 md:grid-cols-2">
-          <div>
-            <h2 className="text-3xl font-bebas text-white">A real build to inspect</h2>
-            <p className="mt-4 leading-7 text-white/70">
-              This website is a personal project, not a client result. Its public pages, review
-              intake, Supabase-backed records, email integration and protected dashboard demonstrate
-              an implemented journey. Private records and credentials are not exposed as a demo.
-            </p>
-            <Link
-              href="/proof"
-              className="mt-5 inline-flex min-h-11 items-center gap-2 text-orange-300 hover:underline"
-            >
-              Inspect the personal rebuild <ArrowRight size={17} aria-hidden="true" />
-            </Link>
-          </div>
-          <div>
-            <h2 className="text-3xl font-bebas text-white">Remote collaboration from Pakistan</h2>
-            <p className="mt-4 leading-7 text-white/70">
-              I am based in Islamabad, Pakistan (UTC+5), working remotely with teams in Pakistan,
-              the United States, United Kingdom and Germany. We agree review windows and
-              international time-zone overlap before kickoff. Written decisions, previews and
-              handover notes support asynchronous work.
-            </p>
-            <p className="mt-4 leading-7 text-white/70">
-              Include your goal, current build, deadline and budget range. I will confirm scope and
-              availability before proposing an estimate.
-            </p>
-            <a
-              href={projectBriefUrl}
-              className="mt-5 inline-flex min-h-11 items-center break-all text-orange-300 hover:underline"
-            >
-              {contactEmail}
-            </a>
-          </div>
-        </div>
-      </section>
+      <ServiceQuestions title="Before we scope your build" items={developmentQuestions}>
+        <Link
+          href="/proof"
+          className="mt-5 inline-flex min-h-11 items-center gap-2 text-orange-300 hover:underline"
+        >
+          Inspect the personal rebuild <ArrowRight size={17} aria-hidden="true" />
+        </Link>
+        <p className="mt-4 leading-7 text-white/70">
+          Include your goal, current build, deadline and budget range. I will confirm scope and
+          availability before proposing an estimate.
+        </p>
+        <a href={projectBriefUrl} className="mt-2 inline-flex min-h-11 items-center break-all text-orange-300 hover:underline">
+          {contactEmail}
+        </a>
+      </ServiceQuestions>
       <MvpBrief />
     </article>
   )

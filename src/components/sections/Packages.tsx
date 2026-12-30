@@ -5,7 +5,7 @@ import Breadcrumbs from '@/components/ui/Breadcrumbs'
 import CookieBanner from '@/components/CookieBanner'
 import { conversionOffers } from '@/data/offers'
 import { pricing } from '@/data/conversion'
-import { SKOOL_COMMUNITY_URL, skoolAccess } from '@/data/community'
+import { skoolServices } from '@/data/community'
 
 export default function Packages({ detailed = false }: { detailed?: boolean }) {
   const Heading = detailed ? 'h1' : 'h2'
@@ -50,7 +50,7 @@ export default function Packages({ detailed = false }: { detailed?: boolean }) {
               <Link
                 data-choice={offer.id}
                 href={offer.href}
-                className={`mt-5 inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border px-3 py-3 text-center font-semibold ${offer.id === 'review' ? 'border-orange-500 bg-orange-500 text-purple-950 hover:bg-orange-600' : 'border-orange-400/60 text-white hover:bg-orange-500/10'}`}
+                className={`mt-5 inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border px-3 py-3 text-center font-semibold ${offer.id === 'review' ? 'border-orange-500 bg-orange-500 text-purple-950 hover:bg-white' : 'border-orange-400/60 text-white hover:bg-orange-500/10'}`}
               >
                 {offer.cta} <ArrowRight size={17} aria-hidden="true" className="shrink-0" />
               </Link>
@@ -63,7 +63,7 @@ export default function Packages({ detailed = false }: { detailed?: boolean }) {
           </summary>
           <p className="mt-2 max-w-3xl leading-7 text-white/80">{pricing.extraBody}</p>
           <dl className="my-5 grid gap-5 sm:grid-cols-2">
-            {Object.values(skoolAccess).map(({ label, description }) => (
+            {Object.values(skoolServices).map(({ label, description }) => (
               <div key={label}>
                 <dt className="font-medium">{label}</dt>
                 <dd className="mt-1 text-sm leading-6 text-white/75">{description}</dd>
@@ -76,10 +76,10 @@ export default function Packages({ detailed = false }: { detailed?: boolean }) {
           </p>
           <div className="mt-2 flex flex-wrap gap-x-6 text-orange-300">
             <Link
-              href={SKOOL_COMMUNITY_URL}
+              href="#skool-community"
               className="inline-flex min-h-11 items-center hover:underline"
             >
-              Apply for community access
+              Explore Skool growth services
             </Link>
             <Link
               href="/contact#add-ons"

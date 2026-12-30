@@ -1,3 +1,5 @@
+import PainAgitation from '@/components/sections/PainAgitation'
+import FitCheck from '@/components/sections/FitCheck'
 import Link from 'next/link'
 import { ArrowRight, Code2, Linkedin, Route } from 'lucide-react'
 import ResourcePageHeader from '@/components/resources/ResourcePageHeader'
@@ -6,7 +8,7 @@ import { createPageMetadata } from '@/lib/seo/metadata'
 export const metadata = createPageMetadata({
   title: 'Next.js Development & LinkedIn Services',
   description:
-    'Choose a Next.js website or web app build, inbound LinkedIn profile support, or a focused landing page conversion sprint for your B2B offer.',
+    'Explore web development and inbound lead generation with Ghufran Hasan. Connect your LinkedIn profile to a website, lead magnet or Skool membership offer.',
   path: '/services',
 })
 const services = [
@@ -20,16 +22,16 @@ const services = [
   },
   {
     icon: Linkedin,
-    title: 'Improve inbound LinkedIn enquiries',
-    text: 'Clarify your founder profile, About section and Featured link, then connect the promise to a useful website enquiry path.',
-    scope: 'Profile and post-click work, not managed outbound outreach.',
+    title: 'Generate inbound leads from LinkedIn',
+    text: 'I align your profile and Featured link with a website that invites an enquiry or offers a useful lead magnet, such as a checklist or template.',
+    scope: 'Inbound support only. Lead magnet setup and email follow-up are custom add-ons.',
     href: '/linkedin-lead-generation',
     label: 'Explore LinkedIn support',
   },
   {
     icon: Route,
     title: 'Build a conversion landing page',
-    text: 'Align one main offer, conversion copy, responsive page design, an enquiry flow and basic tracking.',
+    text: 'I build and track one page for your main offer. For a Skool community, it previews the member experience and directs visitors to your free or paid tier.',
     scope: 'Starts from $1,200. About 10 business days after inputs are ready.',
     href: '/linkedin-website-funnel',
     label: 'Explore the conversion sprint',
@@ -40,7 +42,7 @@ export default function ServicesPage() {
     <article className="pt-20">
       <ResourcePageHeader
         title="Web development and LinkedIn services for founders"
-        description="Different business problems need different starting points. Choose a software project, inbound LinkedIn support or a focused conversion page build."
+        description="I build websites and apps for founders. For inbound lead generation, I connect LinkedIn to a focused website where visitors can enquire, download a resource or join your Skool community."
         badge="Services"
         icon={Route}
         breadcrumbs={[
@@ -106,6 +108,8 @@ export default function ServicesPage() {
           </div>
         </div>
       </section>
+      <PainAgitation />
+      <FitCheck />
     </article>
   )
 }
