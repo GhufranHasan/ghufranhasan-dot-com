@@ -11,6 +11,7 @@ import { socialLinks } from '@/data/socialLinks'
 import { createPageMetadata } from '@/lib/seo/metadata'
 import portrait from '../../../public/images/ghufran-portrait.png'
 import CopyEmail from './CopyEmail'
+import ContactScheduler from './ContactScheduler'
 
 export const metadata = createPageMetadata({
   title: 'Contact Ghufran Hasan | Web Projects & LinkedIn',
@@ -140,6 +141,7 @@ export default function ContactPage() {
           </div>
         </div>
       </section>
+      <ContactScheduler branded={process.env.CALENDLY_BRANDED_EMBED === 'true'} />
     </article>
   )
 }

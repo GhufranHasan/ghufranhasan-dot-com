@@ -188,12 +188,15 @@ test('crawler policy and meaningful guide/research dates are preserved', () => {
   const robots = loadServerModule('src/app/robots.ts').default()
   assert.equal(robots.rules.userAgent, '*')
   assert.equal(JSON.stringify(robots.rules.disallow), JSON.stringify(['/api/', '/dashboard/']))
-  const guides = loadServerModule('src/data/resourceGuides.ts')
+  const guides = loadServerModule('src/data/resourceGuides.ts', {
+    mocks: { './faqs': loadServerModule('src/data/faqs.ts') },
+  })
   const study = loadServerModule('src/data/linkedinWebsiteExamples.ts', { mocks: { '@/data/websiteTechnicalReview': { technicalCriteria: [] } } })
   const sitemap = loadServerModule('src/app/sitemap.ts', {
     mocks: {
       '@/data/resourceGuides': guides,
       '@/data/linkedinWebsiteExamples': study,
+      '@/data/personalRebuild': loadServerModule('src/data/personalRebuild.ts'),
       '@/lib/seo/metadata': metadata,
     },
   }).default()
@@ -203,6 +206,7 @@ test('crawler policy and meaningful guide/research dates are preserved', () => {
   assert.ok(find('/nextjs-developer'))
   assert.ok(find('/about'))
   assert.equal(find('/case-studies'), undefined)
+  assert.equal(find('/newsletter/confirm'), undefined)
   assert.equal(new Set(sitemap.map((entry) => entry.url)).size, sitemap.length)
 })
 

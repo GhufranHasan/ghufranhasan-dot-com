@@ -27,6 +27,7 @@ test('Proof stays in the main navigation and the homepage previews link to the o
     const link = nav.getByRole('link', { name: 'Proof', exact: true })
     await expect(link).toBeVisible()
     await expect(link).toHaveAttribute('href', '/proof')
+    await expect(link.locator('img, svg')).toHaveCount(0)
     if (width < 881) await page.keyboard.press('Escape')
     else await expect(link).toBeInViewport({ ratio: 1 })
     expect(await nav.locator('.nav-shell').evaluate(n => n.scrollWidth <= n.clientWidth)).toBe(true)

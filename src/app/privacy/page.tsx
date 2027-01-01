@@ -29,7 +29,15 @@ const sections = [
   ],
   [
     'Storage and email',
-    'Applications are stored in Supabase. Resend handles the owner notification and your transactional confirmation email. A saved application can still exist if notification delivery fails. Sending an enquiry does not automatically subscribe you to a newsletter. Newsletter signup, where available, is separate.',
+    'Applications are stored in Supabase. Resend handles the owner notification and your transactional confirmation email. A saved application can still exist if notification delivery fails. Sending an enquiry does not automatically subscribe you to a newsletter.',
+  ],
+  [
+    'Conversion Notes and DevHacks',
+    'When you request Conversion Notes, Supabase stores your email, a hashed confirmation token and a pseudonymous request identifier for abuse prevention. Links expire after one hour. Pending records older than 24 hours are cleared on subsequent requests. Resend sends the confirmation email. Only after you confirm do we record your subscription and add you to the Conversion Notes segment for the welcome email and twice-monthly issues. Use the unsubscribe link in those emails to stop delivery. DevHacks is separate: LinkedIn manages that subscription and this form never sends your address to LinkedIn.',
+  ],
+  [
+    'Scheduling a call',
+    'Calendly handles availability, booking details, reminders and its own cookie choices. Calendly loads only when you choose to open it or show available times. Booking a call does not subscribe you to either newsletter. A written review is available without a call.',
   ],
   [
     'Project briefs',

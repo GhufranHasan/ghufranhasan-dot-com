@@ -13,6 +13,9 @@ export default function AppShell({ children, footer }: { children: React.ReactNo
   const pathname = usePathname()
   const isDashboard = pathname?.startsWith('/dashboard')
 
+  // The confirmation link contains a one-time fragment. Keep all trackers off this page.
+  if (pathname === '/newsletter/confirm') return <main>{children}</main>
+
   if (isDashboard) {
     return <>{children}</>
   }

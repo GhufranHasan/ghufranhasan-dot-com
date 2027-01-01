@@ -69,7 +69,10 @@ function PersonalRebuildStudy({ number }: { number?: number }) {
             qualitative: it is not an A/B test, a promised outcome or measured client growth.
           </p>
           <p className="mt-4 text-sm text-white/60">
-            Screenshots updated <time dateTime={personalRebuild.updated}>29 December 2026</time>.{' '}
+            Screenshots updated{' '}
+            <time dateTime={personalRebuild.updated}>
+              {new Date(personalRebuild.updated).toLocaleDateString('en-GB', { dateStyle: 'long', timeZone: 'UTC' })}
+            </time>.{' '}
             <Link href="/about" rel="author" className="text-orange-300 hover:underline">
               By Ghufran Hasan
             </Link>

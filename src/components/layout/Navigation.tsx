@@ -5,7 +5,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { usePathname } from 'next/navigation'
 import { motion, AnimatePresence } from 'framer-motion'
-import { ChevronDown, Images, Menu, X } from 'lucide-react'
+import { ChevronDown, Menu, X } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import { SKOOL_SERVICES_URL } from '@/data/community'
 import { useModal } from '@/contexts/ModalContext'
@@ -50,10 +50,7 @@ function Destination({ item, current, className, onClick }: {
   const pathname = usePathname()
   return pathname === '/' && item.href.startsWith('/#')
     ? <a {...props}>{item.name}</a>
-    : <Link {...props} prefetch={false}>
-        {item.href === '/proof' && <Images size={16} aria-hidden="true" className="mr-1 hidden text-orange-500 xl:block" />}
-        {item.name}
-      </Link>
+    : <Link {...props} prefetch={false}>{item.name}</Link>
 }
 
 export default function Navigation() {

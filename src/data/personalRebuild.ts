@@ -1,5 +1,5 @@
 export const personalRebuild = {
-  updated: '2026-12-29',
+  updated: '2027-01-01',
   title: 'How I rebuilt my own website path',
   before:
     'The site behaved like a portfolio: skills, sections, resources, and visuals, but no single buyer decision path.',

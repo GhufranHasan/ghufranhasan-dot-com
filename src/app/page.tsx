@@ -11,6 +11,7 @@ import JsonLd from '@/components/JsonLd'
 import { personSchema, websiteSchema } from '@/lib/seo/entities'
 import FAQ from '@/components/sections/FAQ'
 import Contact from '@/components/sections/Contact'
+import Newsletter from '@/components/sections/Newsletter'
 import { getFaqPlainAnswer, homepageFaqs } from '@/data/faqs'
 import { createPageMetadata, personId, siteUrl } from '@/lib/seo/metadata'
 
@@ -115,6 +116,7 @@ export default function Home() {
       <SkoolCommunity />
       <FAQ />
       <Contact />
+      <Newsletter />
     </>
   )
 }
