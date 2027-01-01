@@ -5,7 +5,9 @@ import { PGlite } from '@electric-sql/pglite'
 import { loadServerModule } from './helpers/server-module.mjs'
 
 const form = loadServerModule('src/lib/freeReview.ts')
-const { intakeIntent } = loadServerModule('src/data/enquiries.ts')
+const { intakeIntent } = loadServerModule('src/data/enquiries.ts', {
+  mocks: { '@/config/cta': loadServerModule('src/config/cta.ts') },
+})
 const security = loadServerModule('src/lib/security/request.ts', {
   env: { NODE_ENV: 'production' },
 })

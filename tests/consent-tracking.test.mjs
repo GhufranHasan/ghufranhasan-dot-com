@@ -3,7 +3,9 @@ import { test } from 'node:test'
 import { loadServerModule } from './helpers/server-module.mjs'
 
 const consent = loadServerModule('src/lib/consent.ts')
-const enquiries = loadServerModule('src/data/enquiries.ts')
+const enquiries = loadServerModule('src/data/enquiries.ts', {
+  mocks: { '@/config/cta': loadServerModule('src/config/cta.ts') },
+})
 const activity = loadServerModule('src/lib/activity-tracker.ts', {
   mocks: {
     '@/lib/consent': consent,
@@ -20,6 +22,7 @@ const tracking = loadServerModule('src/lib/tracking-events.ts', {
 })
 const engine = loadServerModule('src/lib/conversion-engine.ts', {
   mocks: {
+    '@/config/cta': loadServerModule('src/config/cta.ts'),
     '@/data/enquiries': enquiries,
     '@/data/community': { SKOOL_SERVICES_URL: '/#skool-community' },
   },

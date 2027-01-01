@@ -1,3 +1,4 @@
+import { CTA } from '@/config/cta'
 import Link from 'next/link'
 import { ArrowRight, ArrowUpRight, Globe, PenLine, Users, UserRound } from 'lucide-react'
 import { AboutPath, AboutPortrait } from '@/components/sections/About'
@@ -87,8 +88,8 @@ export default function AboutPage() {
                 with me from the first draft through launch.
               </p>
               <div className="mt-6 flex flex-wrap items-center gap-x-7 gap-y-3">
-                <Link href="/free-audit" className="inline-flex min-h-12 items-center gap-2 rounded-lg bg-orange-500 px-5 font-semibold text-background hover:bg-white motion-safe:transition-colors">
-                  Get my free review <ArrowRight size={17} aria-hidden="true" />
+                <Link href={CTA.freeReview.href} className="inline-flex min-h-12 items-center gap-2 rounded-lg bg-orange-500 px-5 font-semibold text-background hover:bg-white motion-safe:transition-colors">
+                  {CTA.freeReview.label} <ArrowRight size={17} aria-hidden="true" />
                 </Link>
                 <Link href="/work" className="inline-flex min-h-11 items-center gap-2 text-white/85 hover:text-orange-500">
                   Inspect my work <ArrowRight size={17} aria-hidden="true" />

@@ -1,3 +1,4 @@
+import { CTA } from '@/config/cta'
 import Link from 'next/link'
 import { ArrowRight, ClipboardCheck } from 'lucide-react'
 import JsonLd from '@/components/JsonLd'
@@ -66,10 +67,10 @@ export default function LinkedinWebsiteFunnelChecklistPage() {
               Start the checklist <ArrowRight size={17} aria-hidden="true" />
             </a>
             <Link
-              href="/free-audit"
+              href={CTA.freeReview.href}
               className="inline-flex min-h-11 items-center text-orange-300 hover:underline"
             >
-              Request Free Review
+              {CTA.freeReview.label}
             </Link>
           </div>
           <p className="mt-5 text-sm leading-7 text-white/65">
@@ -85,21 +86,21 @@ export default function LinkedinWebsiteFunnelChecklistPage() {
             <h2 className="text-3xl font-bebas text-white">Want a second look at your journey?</h2>
             <p className="mt-4 leading-7 text-white/70">
               The free review flags one visible obstacle and one practical next step. It is
-              different from the $300 recorded audit and the implementation sprint.
+              different from the $300 Starter Audit and the Conversion Sprint.
             </p>
           </div>
           <div className="flex shrink-0 flex-col gap-3">
             <Link
-              href="/free-audit"
+              href={CTA.freeReview.href}
               className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-orange-500 px-5 py-3 font-semibold text-purple-950 hover:bg-orange-600"
             >
-              Request a Free Funnel Review <ArrowRight size={17} aria-hidden="true" />
+              {CTA.freeReview.label} <ArrowRight size={17} aria-hidden="true" />
             </Link>
             <Link
               href="/pricing#audit"
               className="inline-flex min-h-11 items-center text-orange-300 hover:underline"
             >
-              See the $300 recorded audit
+              See the $300 Starter Audit
             </Link>
           </div>
         </div>

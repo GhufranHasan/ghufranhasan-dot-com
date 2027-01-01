@@ -1,3 +1,4 @@
+import { CTA } from '@/config/cta'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 
@@ -23,16 +24,16 @@ export default function Contact() {
         </div>
         <div className="flex shrink-0 flex-col gap-3">
           <Link
-            href="/free-audit"
+            href={CTA.freeReview.href}
             className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-orange-500 px-6 py-3 font-semibold text-purple-950 hover:bg-white"
           >
-            Request Free Review <ArrowRight size={17} aria-hidden="true" />
+            {CTA.freeReview.label} <ArrowRight size={17} aria-hidden="true" />
           </Link>
           <Link
-            href="/pricing"
+            href={CTA.pricing.href}
             className="inline-flex min-h-11 items-center justify-center text-sm text-orange-300 hover:underline"
           >
-            Compare the review, audit and sprint
+            {CTA.pricing.label}
           </Link>
         </div>
       </div>

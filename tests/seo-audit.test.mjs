@@ -2,7 +2,9 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { loadServerModule } from './helpers/server-module.mjs'
 
-const enquiries = loadServerModule('src/data/enquiries.ts')
+const enquiries = loadServerModule('src/data/enquiries.ts', {
+  mocks: { '@/config/cta': loadServerModule('src/config/cta.ts') },
+})
 const options = loadServerModule('src/data/auditOptions.ts')
 const security = loadServerModule('src/lib/security/request.ts', {
   env: { NODE_ENV: 'production' },
@@ -56,7 +58,7 @@ function application(overrides = {}) {
     desiredOutcome: options.desiredOutcomes[0],
     timeline: options.improvementTimelines[0],
     implementationBudget: options.implementationBudgets[0],
-    engagementIntent: enquiries.enquiryOptions[0].label,
+    engagementIntent: enquiries.enquiryOptions[0].storageLabel,
     whatTried: 'Reviewed the offer message.',
     ...overrides,
   }
@@ -127,7 +129,7 @@ test('paid intent reaches the stored record and transactional emails without cla
   assert.equal(result.status, 201)
   assert.equal(saved.engagementIntent, 'Conversion Audit')
   assert.equal(emails.length, 2)
-  assert.match(emails[0].subject, /Conversion Audit/)
+  assert.match(emails[0].subject, /Starter Audit/)
   assert.match(emails[1].html, /before paid work begins/)
   assert.match(emails[0].html, /Not provided \(profile-only request\)/)
 })

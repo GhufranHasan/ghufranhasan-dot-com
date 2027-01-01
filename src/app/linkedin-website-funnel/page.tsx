@@ -32,7 +32,7 @@ export default function LinkedinWebsiteFunnelPage() {
           '@context': 'https://schema.org',
           '@type': 'Service',
           '@id': `${siteUrl}/#conversion-sprint`,
-          name: 'LinkedIn-to-Website Conversion Sprint',
+          name: 'Conversion Sprint',
           serviceType: 'LinkedIn landing page implementation',
           url: `${siteUrl}/linkedin-website-funnel`,
           provider: { '@id': personId },

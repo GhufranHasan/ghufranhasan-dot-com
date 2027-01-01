@@ -1,3 +1,4 @@
+import { CTA } from '@/config/cta'
 import { conversionOffers } from '@/data/offers'
 
 const outputs = [
@@ -16,7 +17,7 @@ export default function OfferComparison() {
     <section id="compare" className="neon-deep scroll-mt-28 py-14 md:py-20">
       <div className="container-custom">
         <h2 className="text-3xl font-bebas text-white md:text-4xl">
-          Free review vs. $300 audit vs. conversion sprint
+          {CTA.freeReview.shortLabel} vs. {CTA.audit.label} vs. {CTA.sprint.label}
         </h2>
         <p className="mt-4 max-w-3xl leading-7 text-white/70">
           A review flags a visible issue. An audit diagnoses it in depth. A sprint implements the

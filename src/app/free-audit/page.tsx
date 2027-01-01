@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { CTA } from '@/config/cta'
 import { redirect } from 'next/navigation'
 import CookieBanner from '@/components/CookieBanner'
 import FreeReviewForm from '@/components/audit/FreeReviewForm'
@@ -11,9 +12,9 @@ import { conversionOffers } from '@/data/offers'
 import { createPageMetadata, personId, siteUrl } from '@/lib/seo/metadata'
 
 export const metadata = createPageMetadata({
-  title: 'Funnel Review, Audit & Sprint Intake',
+  title: 'Free review, Starter Audit & Conversion Sprint',
   description:
-    'Get one fix by email with a free LinkedIn profile review. Website optional. Also request a $300 recorded audit or a conversion sprint from $1,200.',
+    'Get one fix by email with a free review of your LinkedIn profile. Website optional. Or request a $300 Starter Audit or a Conversion Sprint from $1,200.',
   path: '/free-audit',
 })
 
@@ -67,7 +68,11 @@ export default async function FreeAuditPage({ searchParams }: Props) {
             }
           >
             <header className="max-w-2xl">
-              <h1 className="text-3xl font-bebas leading-tight text-white md:text-5xl">
+              <h1
+                id={intent === 'review' ? 'free-review-heading' : undefined}
+                tabIndex={-1}
+                className="scroll-mt-28 text-[1.625rem] min-[390px]:text-3xl font-bebas leading-tight text-white focus-visible:outline-2 focus-visible:outline-offset-4 md:text-5xl"
+              >
                 {offer?.heading ?? 'Choose your request'}
               </h1>
               <p className="mt-2 leading-6 text-white/80 md:mt-4 md:text-lg">
@@ -105,7 +110,7 @@ export default async function FreeAuditPage({ searchParams }: Props) {
               href="/contact#development"
               className="inline-flex min-h-11 items-center text-orange-300 hover:underline"
             >
-              Send a Next.js brief
+              {CTA.development.label}
             </Link>
           </nav>
         </div>

@@ -1,3 +1,4 @@
+import { CTA } from '@/config/cta'
 import Link from 'next/link'
 import { ArrowRight, Check, ScanSearch } from 'lucide-react'
 
@@ -11,7 +12,7 @@ export default function LeadMagnet() {
         <ScanSearch size={20} aria-hidden="true" />
         A clearer next step
       </div>
-      <h2 id="footer-review-title" className="text-2xl font-medium leading-tight text-white">Free Funnel Review</h2>
+      <h2 id="footer-review-title" className="text-2xl font-medium leading-tight text-white">{CTA.freeReview.shortLabel}</h2>
       <p className="mt-3 text-sm leading-7 text-white/75">
         See what might stop LinkedIn visitors from enquiring or joining your community.
       </p>
@@ -21,10 +22,10 @@ export default function LeadMagnet() {
         ))}
       </ul>
       <Link
-        href="/free-audit#request-audit"
+        href={CTA.freeReview.href}
         className="flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-orange-500 px-4 py-3 text-center text-sm font-semibold text-purple-950 transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-300"
       >
-        Request free review <ArrowRight size={17} aria-hidden="true" />
+        {CTA.freeReview.label} <ArrowRight size={17} aria-hidden="true" />
       </Link>
       <p className="mt-3 text-center text-xs leading-6 text-white/60">One fix by email. No call required.</p>
     </aside>

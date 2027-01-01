@@ -15,7 +15,7 @@ test('Skool growth services describe client-owned communities and link to the re
   await page.goto('/')
   await expect(page.locator('html')).toHaveCSS('scroll-behavior', 'auto')
   const hero = page.locator('#home')
-  await expect(hero.locator('h1')).toHaveText('Turn LinkedIn visits into conversions.')
+  await expect(hero.locator('h1')).toHaveText('Turn LinkedIn attention into qualified enquiries.')
   await expect(hero.getByRole('link', { name: 'Get my free review' })).toHaveAttribute('href', '/free-audit')
   await expect(hero.getByRole('link', { name: 'See a sample review' })).toHaveAttribute('href', '/#audit-examples')
   await page.locator('.site-navigation summary').filter({ hasText: 'Services' }).click()
@@ -30,10 +30,10 @@ test('Skool growth services describe client-owned communities and link to the re
   await expect(community).toContainText('custom add-on')
   await expect(community).toContainText('You run the community.')
   expect(await community.evaluate((section) => section.previousElementSibling?.id)).toBe('packages')
-  await expect(page.locator('footer').getByRole('link', { name: 'Skool growth', exact: true })).toHaveAttribute('href', SKOOL_SERVICES_URL)
+  await expect(page.locator('footer').getByRole('link', { name: 'Skool Growth', exact: true })).toHaveAttribute('href', SKOOL_SERVICES_URL)
   await expect(community.getByRole('link', { name: 'Discuss Skool onboarding' })).toHaveAttribute('href', '/contact#add-ons')
 
-  const navigation = page.locator('nav.site-navigation').getByRole('link', { name: 'Skool growth', exact: true })
+  const navigation = page.locator('nav.site-navigation').getByRole('link', { name: 'Skool Growth', exact: true })
   await navigation.focus()
   await navigation.press('Enter')
   await expect(page).toHaveURL(/\/#skool-community$/)
@@ -55,7 +55,7 @@ test('homepage and detailed pricing agree on the scope of Skool growth services'
       await expect(extras).toContainText(service.label)
       await expect(extras).toContainText(service.description)
     }
-    await expect(cards.nth(0)).toContainText('Free Funnel Review')
+    await expect(cards.nth(0)).toContainText('Free review')
     await expect(page.locator('main')).not.toContainText(/my (own )?(Skool )?community|community access|join the Skool community/i)
     await expect(cards.nth(1)).toContainText('$300')
     await expect(cards.nth(1)).toContainText('2–3 business days')
@@ -110,13 +110,14 @@ for (const width of [360, 390, 412, 820, 1024, 1440]) {
     if (width < 881) {
       const toggle = page.getByRole('button', { name: 'Open navigation menu' })
       await toggle.click()
-      const link = page.locator('#mobile-navigation').getByRole('link', { name: 'Skool growth', exact: true })
+      await page.locator('#mobile-navigation summary').filter({ hasText: 'Services' }).click()
+      const link = page.locator('#mobile-navigation').getByRole('link', { name: 'Skool Growth', exact: true })
       await link.click()
       await expect(toggle).toHaveAttribute('aria-expanded', 'false')
       await expect(page).toHaveURL(/\/#skool-community$/)
     } else {
       await expect(page.locator('button[aria-controls=mobile-navigation]')).toBeHidden()
-      await expect(page.locator('.site-navigation summary')).toHaveText(['Services', 'Resources'])
+      await expect(page.locator('.site-navigation summary')).toHaveText(['Services', 'Work', 'Resources'])
     }
     for (const selector of ['.site-navigation', '#home', '#packages', '#skool-community', '#faqs']) {
       const section = page.locator(selector)
@@ -144,7 +145,7 @@ test('community value stack is readable without JavaScript', async ({ browser, b
     await page.goto('/')
     await expect(page.locator('#skool-community h2')).toBeVisible()
     await expect(page.locator('#skool-community ul > li')).toHaveCount(4)
-    await expect(page.locator('#skool-community').getByRole('link', { name: 'Request Free Review' })).toHaveAttribute('href', '/free-audit#request-audit')
+    await expect(page.locator('#skool-community').getByRole('link', { name: 'Get my free review' })).toHaveAttribute('href', '/free-audit')
   } finally {
     await context.close()
   }
@@ -154,7 +155,8 @@ test('community remains reachable in the navigation on a short mobile viewport',
   await page.setViewportSize({ width: 360, height: 480 })
   await page.goto('/')
   await page.getByRole('button', { name: 'Open navigation menu' }).click()
-  const community = page.locator('#mobile-navigation').getByRole('link', { name: 'Skool growth', exact: true })
+  await page.locator('#mobile-navigation summary').filter({ hasText: 'Services' }).click()
+  const community = page.locator('#mobile-navigation').getByRole('link', { name: 'Skool Growth', exact: true })
   await community.focus()
   await community.press('Enter')
   await expect(page).toHaveURL(/\/#skool-community$/)

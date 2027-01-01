@@ -115,10 +115,10 @@ for (const width of [360, 390, 412, 820, 1440]) {
     if (width === 390 || width === 1440) {
       await review.screenshot({ path: testInfo.outputPath(`footer-review-${width}.png`), style: 'nav.fixed, body > div.fixed, nextjs-portal { visibility: hidden !important; }' })
     }
-    await expect(review.getByRole('link', { name: 'Request free review' })).toBeVisible()
-    await review.getByRole('link', { name: 'Request free review' }).click()
-    await expect(page).toHaveURL(/\/free-audit#request-audit$/)
-    await expect(page.getByRole('button', { name: 'Request my review', exact: true })).toBeVisible()
+    await expect(review.getByRole('link', { name: 'Get my free review' })).toBeVisible()
+    await review.getByRole('link', { name: 'Get my free review' }).click()
+    await expect(page).toHaveURL(/\/free-audit$/)
+    await expect(page.getByRole('button', { name: 'Request my free review', exact: true })).toBeVisible()
     expect(problems).toEqual([])
   })
 }

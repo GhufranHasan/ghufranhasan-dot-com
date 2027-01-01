@@ -59,14 +59,18 @@ test.beforeEach(async ({ page }) => {
   await page.route('**/api/site-events', (route) => route.fulfill({ json: {} }))
 })
 
-test('role examples rotate in view, pause, and respect a live change to reduced motion', async ({ page }) => {
+test('role examples stay still until played, pause, and respect a live change to reduced motion', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.emulateMedia({ reducedMotion: 'no-preference' })
   await page.goto('/')
-  const figure = page.locator('#home [aria-roledescription=carousel]')
+  const figure = page.locator('#visitor-path [aria-roledescription=carousel]')
   const current = figure.locator('[aria-live] > [aria-hidden=false]')
   await figure.scrollIntoViewIfNeeded()
   const initial = await current.textContent()
+  await expect(figure.getByRole('button', { name: 'Play examples' })).toBeVisible()
+  await page.waitForTimeout(10_200)
+  await expect(current).toHaveText(initial!)
+  await figure.getByRole('button', { name: 'Play examples' }).click()
   await expect(current).not.toHaveText(initial!, { timeout: 16_000 })
   await figure.getByRole('button', { name: 'Pause examples' }).click()
   await expect(figure.getByRole('button', { name: 'Play examples' })).toBeVisible()
@@ -134,10 +138,12 @@ for (const width of [360, 390, 820, 1024, 1440]) {
   test(`bridge and FAQ cards fit at ${width}px`, async ({ page }, info) => {
     await page.setViewportSize({ width, height: width < 640 ? 844 : 960 })
     await page.goto('/')
-    const figure = page.locator('#home [aria-roledescription=carousel]')
-    await expect(figure.getByRole('button')).toHaveCount(examples.length)
+    const figure = page.locator('#visitor-path [aria-roledescription=carousel]')
+    const control = figure.getByRole('combobox', { name: 'Choose a profession' })
+    await expect(control.locator('option')).toHaveCount(examples.length)
+    await expect(page.locator('#home [aria-roledescription=carousel]')).toHaveCount(0)
     const sections = await page.locator('main > section[id]').evaluateAll((nodes) => nodes.slice(0, 4).map((node) => node.id))
-    expect(sections).toEqual(['home', 'audit-examples', 'about', 'process'])
+    expect(sections).toEqual(['home', 'visitor-path', 'audit-examples', 'about'])
     const journey = ['LinkedIn Profile', 'Bridge Website', 'Skool Community']
     await expect(page.locator('#lead-path h3')).toHaveText(journey)
     await expect(page.locator('#about')).toContainText(
@@ -167,13 +173,12 @@ for (const width of [360, 390, 820, 1024, 1440]) {
     await page.locator('#home').screenshot({ path: info.outputPath('hero.png') })
     const invitations = new Set<string>()
     for (const [i, [role, headline, hook]] of examples.entries()) {
-      const control = figure.getByRole('button', { name: `Show ${role} example` })
-      await control.click()
-      await expect(control).toHaveAttribute('aria-current', 'true')
+      await control.selectOption({ label: role })
+      await expect(control).toHaveValue(String(i))
       const current = figure.locator('[aria-live] > [aria-hidden=false]')
-      await expect(current).toContainText(`${String(i + 1).padStart(2, '0')} / 10`)
+      await expect(current).toHaveAccessibleName(role + ', ' + (i + 1) + ' of 10')
       await expect(current.locator('p')).toHaveText([
-        'Visitor path example', role, journey[0], headline, journey[1], hook, journey[2], /\S+/,
+        journey[0], headline, journey[1], hook, journey[2], /\S+/,
       ])
       invitations.add(await current.locator('p').last().innerText())
       expect((await figure.boundingBox())!.height).toBe(height)

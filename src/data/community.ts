@@ -6,11 +6,11 @@ export const skoolServices = {
     description: 'I follow your LinkedIn invitation and email one fix for a point where a potential member might hesitate.',
   },
   audit: {
-    label: '$300 audit · Prioritise changes',
+    label: '$300 Starter Audit · Prioritise changes',
     description: 'I record a walkthrough of your profile, membership offer and sign-up steps, with fixes ranked for your team.',
   },
   sprint: {
-    label: 'Website sprint · Promote your community',
+    label: 'Conversion Sprint · Promote your community',
     description: 'I build one page for your offer, show what members get and track clicks to your existing Skool sign-up page.',
   },
   addons: {

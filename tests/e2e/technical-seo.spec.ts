@@ -254,7 +254,7 @@ for (const width of [360, 390, 412]) {
       // The closed menu remains mounted briefly for its exit animation.
       await expect(menu).toHaveCount(0)
     }
-    const submit = page.getByRole('button', { name: 'Request My Conversion Audit', exact: true })
+    const submit = page.getByRole('button', { name: 'Request my Starter Audit', exact: true })
     await submit.scrollIntoViewIfNeeded()
     await expect(submit).toBeVisible()
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)

@@ -1,3 +1,4 @@
+import { CTA } from '@/config/cta'
 import Link from 'next/link'
 import { ArrowRight, Code2, Database, GitPullRequest, Route } from 'lucide-react'
 import JsonLd from '@/components/JsonLd'
@@ -85,12 +86,12 @@ export default function NextjsDeveloperPage() {
       <ResourcePageHeader
         title="Freelance Next.js developer for startups and B2B teams"
         description="I build websites and web applications with Next.js and React. Send the first task your customer needs to complete; we can use it to scope the interface, data model and release."
-        badge="Development"
+        badge={CTA.development.label}
         icon={Code2}
         breadcrumbs={[
           { label: 'Home', href: '/' },
           { label: 'Services', href: '/services' },
-          { label: 'Next.js development', href: '/nextjs-developer' },
+          { label: CTA.development.label, href: CTA.development.href },
         ]}
         image="/images/resources/website-decision-path-header.webp"
         imageAlt="Conceptual 3D website panels connected through a clear user journey."

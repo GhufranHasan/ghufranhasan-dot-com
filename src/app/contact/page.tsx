@@ -1,3 +1,4 @@
+import { CTA } from '@/config/cta'
 import Image from 'next/image'
 import Link from 'next/link'
 import {
@@ -24,7 +25,7 @@ const options = [
   {
     id: 'development',
     icon: FilePenLine,
-    title: 'Website or app',
+    title: CTA.development.label,
     text: 'Share what you want to build, who will use it, your budget and timing. I scope software projects individually. No LinkedIn profile needed.',
     href: '/nextjs-developer#mvp-brief',
     label: 'Plan my brief',
@@ -34,8 +35,8 @@ const options = [
     icon: ScanSearch,
     title: 'LinkedIn conversion',
     text: 'Get one fix by email with a free review. For a deeper diagnosis or a page built for you, compare the $300 audit and the sprint from $1,200.',
-    href: '/pricing',
-    label: 'Compare options',
+    href: CTA.pricing.href,
+    label: CTA.pricing.label,
   },
   {
     id: 'add-ons',
@@ -69,8 +70,8 @@ export default function ContactPage() {
                 <a href={projectBriefUrl} className="inline-flex min-h-12 items-center justify-center gap-3 rounded-lg bg-orange-500 px-5 py-3 font-semibold text-background hover:bg-white motion-safe:transition-colors">
                   Send a project brief <ArrowUpRight size={18} aria-hidden="true" />
                 </a>
-                <Link href="/free-audit" className="inline-flex min-h-12 items-center justify-center gap-3 rounded-lg border border-white/30 bg-white/5 px-5 py-3 font-semibold text-white hover:border-orange-500 hover:text-orange-500 motion-safe:transition-colors">
-                  Request Free Review <ArrowRight size={18} aria-hidden="true" />
+                <Link href={CTA.freeReview.href} className="inline-flex min-h-12 items-center justify-center gap-3 rounded-lg border border-white/30 bg-white/5 px-5 py-3 font-semibold text-white hover:border-orange-500 hover:text-orange-500 motion-safe:transition-colors">
+                  {CTA.freeReview.label} <ArrowRight size={18} aria-hidden="true" />
                 </Link>
               </div>
               <div className="mt-7 flex max-w-xl flex-wrap items-center gap-x-6 gap-y-1 border-t border-white/15 pt-4">

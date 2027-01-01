@@ -36,7 +36,7 @@ test('new service and identity pages render their headings without JavaScript', 
   }
   await page.goto('/free-audit?intent=audit', { waitUntil: 'domcontentloaded' })
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(
-    'Request a $300 conversion audit'
+    'Request a $300 Starter Audit'
   )
   await expect(page.locator('[data-mode=audit]')).toHaveAttribute('aria-current','page')
   await context.close()
@@ -48,26 +48,28 @@ test('navigation exposes the real routes and hero audience is stable', async ({ 
   await expect(nav.getByRole('button', { name: 'Open navigation menu' })).toHaveCount(0)
   await nav.locator('summary').filter({ hasText: 'Services' }).click()
   for (const [name, href] of [
-    ['Development', '/nextjs-developer'],
-    ['LinkedIn services', '/linkedin-lead-generation'],
-    ['Skool growth', '/#skool-community'],
+    ['Custom Development', '/nextjs-developer'],
+    ['LinkedIn Services', '/linkedin-lead-generation'],
+    ['Skool Growth', '/#skool-community'],
     ['About', '/about'],
     ['Process', '/process'],
-    ['Work', '/work'],
+    ['Contact', '/contact'],
     ['Pricing', '/pricing'],
   ]) {
     await expect(nav.getByRole('link', { name, exact: true })).toHaveAttribute('href', href)
   }
+  await nav.locator('summary').filter({ hasText: 'Work' }).click()
+  await expect(nav.getByRole('link', { name: 'Case studies' })).toHaveAttribute('href', '/work')
   await expect(page.locator('#home')).toContainText('For founders and community builders')
   await expect(page.locator('#home h1')).toHaveText(
-    'Turn LinkedIn visits into conversions.'
+    'Turn LinkedIn attention into qualified enquiries.'
   )
   await expect(page.locator('#home a[href="/#audit-examples"]')).toBeVisible()
   await expect(page.locator('main a[href="/work"]')).toBeVisible()
   await expect(page.locator('main a[href="/proof"]').first()).toBeVisible()
   await expect(page.locator('main a[href="/pricing"]').first()).toBeVisible()
   await expect(page.locator('#home h1[aria-live]')).toHaveCount(0)
-  await expect(page.locator('#home [aria-roledescription=carousel] [aria-live]')).toHaveCount(1)
+  await expect(page.locator('#visitor-path [aria-roledescription=carousel] [aria-live]')).toHaveCount(1)
   await expect(page.locator('meta[name="geo.region"]')).toHaveAttribute('content', 'PK')
   await expect(page.locator('meta[name="geo.placename"]')).toHaveAttribute('content', 'Islamabad')
 })
@@ -84,16 +86,16 @@ test('paid CTAs preselect the offer, keep a clean canonical and allow manual swi
   ).toHaveAttribute('href', '/free-audit?intent=audit#request-audit')
   await page.getByRole('link', { name: 'Plan my sprint', exact: true }).click()
   await expect(page).toHaveURL(/\/free-audit\?intent=sprint$/)
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Plan your conversion sprint')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Plan your Conversion Sprint')
   await expect(page.locator('[data-mode=sprint]')).toHaveAttribute('aria-current','page')
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
     'href',
     'https://ghufranhasan.com/free-audit'
   )
   await page.locator('[data-mode=review]').click()
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Request a free review')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Request your free review')
   await expect(
-    page.getByRole('button', { name: 'Request my review', exact: true })
+    page.getByRole('button', { name: 'Request my free review', exact: true })
   ).toBeVisible()
 })
 
@@ -117,7 +119,7 @@ test('profile-only paid audit preserves answers on error and confirms the actual
     await field.press('Home')
     await field.press('Enter')
   }
-  const submit = page.getByRole('button', { name: 'Request My Conversion Audit', exact: true })
+  const submit = page.getByRole('button', { name: 'Request my Starter Audit', exact: true })
   await page.route('**/api/audit-requests', (route) =>
     route.fulfill({
       status: 503,
@@ -147,7 +149,7 @@ test('profile-only paid audit preserves answers on error and confirms the actual
   await submit.click()
   await saved
   await expect(page).toHaveURL(/\/thank-you\?intent=audit$/, { timeout: 15_000 })
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('Conversion Audit')
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Starter Audit')
   await expect(page.locator('main')).toContainText('not a payment receipt')
   await expect(
     page.getByRole('link', { name: 'Book a Free Clarity Call', exact: true })
@@ -175,7 +177,7 @@ test('checklist has no verdict until all ten answers and resets without a negati
   await expect(status).toContainText('Answer all 10 questions')
   await expect(page.locator('main a[href*="calendly.com"]')).toHaveCount(0)
   await expect(
-    page.getByRole('link', { name: 'Request a Free Funnel Review', exact: true })
+    page.locator('main').getByRole('link', { name: 'Get my free review', exact: true }).last()
   ).toHaveAttribute('href', '/free-audit')
   await page.emulateMedia({ media: 'print' })
   await expect(page.locator('.site-navigation')).toBeHidden()
@@ -280,7 +282,7 @@ test('crawler files contain only current public destinations and preserve resear
   ).toContain('2026-10-28')
   expect(
     urls.find((entry) => entry.url?.endsWith('/linkedin-website-examples'))?.modified
-  ).toContain('2026-12-27')
+  ).toContain('2027-01-02')
   expect(urls.some((entry) => entry.url?.includes('/case-studies'))).toBeFalsy()
   const llms = await (await request.get('/llms.txt')).text()
   const destinations = [
@@ -325,7 +327,7 @@ test('entity graph and developer schema match the visible person, service and br
   expect(breadcrumbs.itemListElement.map((item: { name: string }) => item.name)).toEqual([
     'Home',
     'Services',
-    'Next.js development',
+    'Custom Development',
   ])
 })
 

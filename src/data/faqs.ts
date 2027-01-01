@@ -84,11 +84,11 @@ export const serviceFaqs: FAQItem[] = [
   },
   {
     category: 'Services',
-    question: 'What does the $300 Conversion Audit include?',
+    question: 'What does the $300 Starter Audit include?',
     answer: [
       {
         kind: 'paragraph',
-        text: 'A recorded diagnosis, suggested copy and CTA changes, and a list of fixes in priority order, usually delivered in 2-3 business days after scope and inputs are confirmed. It is not a website build. The separate one-page conversion sprint starts from $1,200. Audit credit applies only when confirmed in the written scope.',
+        text: 'A recorded diagnosis, suggested copy and CTA changes, and a list of fixes in priority order, usually delivered in 2-3 business days after scope and inputs are confirmed. It is not a website build. The separate one-page Conversion Sprint starts from $1,200. Audit credit applies only when confirmed in the written scope.',
       },
     ],
   },
@@ -98,15 +98,15 @@ export const faqs: FAQItem[] = [
   ...serviceFaqs,
   {
     category: 'Services',
-    question: 'What is the difference between the Free Funnel Review and Conversion Audit?',
+    question: 'What is the difference between the free review and Starter Audit?',
     answer: [
       {
         kind: 'paragraph',
-        text: 'The Free Funnel Review needs only your email and LinkedIn profile. Share a website if you have one. I’ll email one observation and one fix you can try.',
+        text: 'The free review needs only your email and LinkedIn profile. Share a website if you have one. I’ll email one observation and one fix you can try.',
       },
       {
         kind: 'paragraph',
-        text: 'The Conversion Audit is the deeper paid diagnosis. You receive a recorded breakdown, copy recommendations, CTA fixes, and a practical roadmap you can implement yourself or use before a conversion sprint.',
+        text: 'The Starter Audit is the deeper paid diagnosis. You receive a recorded breakdown, copy recommendations, CTA fixes, and a practical roadmap you can implement yourself or use before a Conversion Sprint.',
       },
       {
         kind: 'paragraph',
@@ -142,7 +142,7 @@ export const faqs: FAQItem[] = [
       },
       {
         kind: 'paragraph',
-        text: 'The Funnel Review and paid audit help identify where that gap is happening.',
+        text: 'The free review and Starter Audit help identify where that gap is happening.',
       },
     ],
   },
@@ -152,11 +152,11 @@ export const faqs: FAQItem[] = [
     answer: [
       {
         kind: 'paragraph',
-        text: 'Start with the Free Funnel Review first. It gives you a quick view of one observable conversion risk without committing to a paid project.',
+        text: 'Start with the free review first. It gives you a quick view of one observable conversion risk without committing to a paid project.',
       },
       {
         kind: 'paragraph',
-        text: 'If the issue is deeper, the Conversion Audit gives you a clear roadmap before you invest in the full LinkedIn-to-Website Conversion Sprint.',
+        text: 'If the issue is deeper, the Starter Audit gives you a clear roadmap before you invest in the full Conversion Sprint.',
       },
     ],
   },
@@ -296,7 +296,7 @@ export const faqs: FAQItem[] = [
   },
   {
     category: 'Process',
-    question: 'What happens after I request the Free Funnel Review?',
+    question: 'What happens after I request the free review?',
     answer: [
       {
         kind: 'paragraph',

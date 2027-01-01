@@ -1,3 +1,4 @@
+import { CTA } from '@/config/cta'
 import { createPageMetadata } from '@/lib/seo/metadata'
 import Link from 'next/link'
 import { ArrowRight, ClipboardList } from 'lucide-react'
@@ -9,7 +10,7 @@ import DeliverablesPreview from '@/components/sections/DeliverablesPreview'
 
 export const metadata = createPageMetadata({
   title: 'LinkedIn Landing Page Process',
-  description: 'A detailed look at the audit, strategy, design, build, launch, and tracking process behind the LinkedIn-to-Website Conversion Sprint.',
+  description: 'A detailed look at the audit, strategy, design, build, launch, and tracking process behind the Conversion Sprint.',
   path: "/process",
 })
 
@@ -46,17 +47,17 @@ export default function ProcessPage() {
       <section className="texture-band neon-deep py-16 md:py-20">
         <div className="container-custom text-center">
           <h2 className="text-3xl font-bebas text-white md:text-5xl">
-            Start with the Funnel Review application
+            Start with a free review
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-white/68">
             The form gives enough context to decide whether this process is the
             right fit before a paid project begins.
           </p>
           <Link
-            href="/free-audit#request-audit"
+            href={CTA.freeReview.href}
             className="mt-7 inline-flex items-center justify-center gap-2 rounded-lg bg-orange-500 px-7 py-4 font-bold text-background hover:bg-white transition-all hover:shadow-glow-hover"
           >
-            Request Free Review
+            {CTA.freeReview.label}
             <ArrowRight size={18} />
           </Link>
         </div>

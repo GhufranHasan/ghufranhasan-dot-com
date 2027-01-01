@@ -1,4 +1,6 @@
+import { CTA } from '@/config/cta'
 import CookieBanner from '@/components/CookieBanner'
+import HeroAudience from '@/components/sections/HeroAudience'
 import Hero from '@/components/sections/Hero'
 import About from '@/components/sections/About'
 import Process from '@/components/sections/Process'
@@ -54,14 +56,14 @@ const jsonLd = [
         {
           '@type': 'Offer',
           '@id': `${siteUrl}/#conversion-audit-offer`,
-          name: 'Conversion Audit',
+          name: CTA.audit.label,
           price: '300',
           priceCurrency: 'USD',
           url: `${siteUrl}/pricing#audit`,
           itemOffered: {
             '@type': 'Service',
             '@id': `${siteUrl}/#conversion-audit`,
-            name: 'Conversion Audit',
+            name: CTA.audit.label,
             serviceType: 'LinkedIn-to-website conversion audit',
             provider: { '@id': personId },
           },
@@ -69,7 +71,7 @@ const jsonLd = [
         {
           '@type': 'Offer',
           '@id': `${siteUrl}/#conversion-sprint-offer`,
-          name: 'LinkedIn-to-Website Conversion Sprint',
+          name: CTA.sprint.label,
           priceSpecification: {
             '@type': 'PriceSpecification',
             minPrice: '1200',
@@ -79,7 +81,7 @@ const jsonLd = [
           itemOffered: {
             '@type': 'Service',
             '@id': `${siteUrl}/#conversion-sprint`,
-            name: 'LinkedIn-to-Website Conversion Sprint',
+            name: CTA.sprint.label,
             serviceType: 'LinkedIn-to-website conversion sprint',
             provider: { '@id': personId },
           },
@@ -107,6 +109,7 @@ export default function Home() {
       <JsonLd data={{ '@context': 'https://schema.org', '@graph': jsonLd }} />
       <Hero />
       <CookieBanner />
+      <HeroAudience />
       <AuditExamples />
       <About />
       <Process />

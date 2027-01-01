@@ -1,0 +1,1782 @@
+[
+  {
+    "id": "link-up",
+    "name": "Link Up by Jasmin",
+    "url": "https://www.linkupbyjasmin.com/",
+    "model": "Community",
+    "summary": "A buyer can compare two commitments before scrolling.",
+    "page": 6,
+    "scores": [9.2, 9.4, 9.2, 9.5, 9.3, 9.7, 9.2, 8.1, 9.6, 9.3, 9.1, 8.3, 5.9, 10, 4, null],
+    "evidence": [
+      {
+        "finding": "Names personal branding and the community format immediately. “Award-winning” adds less than the stated category.",
+        "source": "The award-winning personal branding community"
+      },
+      {
+        "finding": "Founder counts and a separate exclusion section let visitors judge fit before committing.",
+        "source": "1,200+ • #foryou • #schedule"
+      },
+      {
+        "finding": "Faces, category and prices share one viewport. The concrete work members do appears lower down.",
+        "source": "Hero • 100+ COUNTRIES • two purchase buttons"
+      },
+      {
+        "finding": "Weekly live help, a course library and direct feedback distinguish membership from a recording bundle.",
+        "source": "#included • 190+ hours • 24/5"
+      },
+      {
+        "finding": "Both purchase options are clearly labelled. The filled annual button has visual priority.",
+        "source": "Become a member → #pricing • whop.com/checkout/"
+      },
+      {
+        "finding": "The term and price appear together. A country list and email instructions explain the discount.",
+        "source": "Access for a year ($1,199) • Access forever ($1,999)"
+      },
+      {
+        "finding": "Named members and a large testimonial section add credibility. Revenue claims remain self-reports.",
+        "source": "#wins • Ratna Juita • Wall of Love"
+      },
+      {
+        "finding": "There are specific client wins and member accounts. The starting conditions and attribution are thinner.",
+        "source": "#faqs • $4k first-client story • #wins"
+      },
+      {
+        "finding": "Replay availability, session times, refunds and country discounts cover concrete buying objections.",
+        "source": "#faqs • 30% • Pakistan"
+      },
+      {
+        "finding": "Contents, fit, coaches, terms and member evidence lead back to a purchase decision.",
+        "source": "#included → #team → #pricing → #faqs → #wins"
+      },
+      {
+        "finding": "Mint buttons stand out against dark teal. The small upper navigation is less legible than the pricing pair.",
+        "source": "Desktop • annual button left • lifetime right"
+      },
+      {
+        "finding": "The dedicated page explains membership. Its purchase links lead to Whop.",
+        "source": "/ • #pricing • whop.com"
+      },
+      {
+        "finding": "Jump links make the long sales page navigable. Few standalone learning destinations are apparent in the menu.",
+        "source": "#course • #included • #faqs"
+      }
+    ],
+    "seo": [true, true, true, true, true, true, true, true, true, true],
+    "headers": [true, true, false, false, true, true, false, false, false, false],
+    "consent": [
+      "A conversions endpoint was contacted. A purchase cannot be inferred. POST t.whop.tw/conversions · 25.6s · HTTP 200 POST www.linkupbyjasmin.com/api/census/render-batch · 24.6s · HTTP 200",
+      "No refusal control seen in this viewport. No dedicated notice link identified in the reviewed homepage controls. Further availability unverified.",
+      "No visible refusal was available in this sample. The choice outcome remains unverified."
+    ],
+    "seconds": 44.8,
+    "actions": [
+      {
+        "priority": "P2",
+        "url": "https://www.linkupbyjasmin.com/",
+        "criterion": 13,
+        "change": "Publish one member story and one sample workshop on standalone URLs. Link them from #wins and #included.",
+        "impact": "Medium",
+        "effort": "Medium",
+        "check": "Make evidence shareable before purchase. Track entry visits and pricing clicks."
+      }
+    ]
+  },
+  {
+    "id": "mentoria",
+    "name": "Mentoria Digitals",
+    "url": "https://www.mentoriadigitals.com/",
+    "model": "B2B acquisition",
+    "summary": "A sharp LinkedIn promise leads to an application with little cost context.",
+    "page": 8,
+    "scores": [9.4, 9.5, 9.2, 8.5, 9.4, 4.6, 8.6, 8.4, 8.1, 8.8, 8.7, 8.2, 5.8, 8, 3, null],
+    "evidence": [
+      {
+        "finding": "The headline connects LinkedIn to acquiring clients with little interpretation required.",
+        "source": "Turn LinkedIn Into Your #1 Client Acquisition Channel"
+      },
+      {
+        "finding": "Decision makers and pipeline issues are explicit. The displayed revenue range is ambiguous at its lower bound.",
+        "source": "B2B founders and executives • $250-$5M"
+      },
+      {
+        "finding": "One bright action and three outcome cards reinforce the promise. The largest figure lacks a time period here.",
+        "source": "Hero • $2M+ • 20M+ • 200+"
+      },
+      {
+        "finding": "The service combines positioning, content and inbound capture. A founder still has to apply for terms.",
+        "source": "#solution • #outcome • /book-a-call"
+      },
+      {
+        "finding": "A consistent application button leads to a relevant booking page, with no parallel checkout demand.",
+        "source": "Apply to work together → /book-a-call"
+      },
+      {
+        "finding": "The home and booking copy explain how to apply. The visible revenue statistic is not a fee or minimum spend.",
+        "source": "/book-a-call • $2M+ relates to client revenue"
+      },
+      {
+        "finding": "Named operators describe the work, but their quotes do not establish the aggregate revenue figure.",
+        "source": "Sam Dimond • Spotlight Sound • Ghassan Zeidan"
+      },
+      {
+        "finding": "An AI founder story states a starting problem, intervention and short result window. Lead criteria are unclear.",
+        "source": "#case-studies • 8 Qualified Inbound Leads in 4 Days"
+      },
+      {
+        "finding": "The FAQ targets founder time, speed and agency differentiation. A commercial threshold would help qualification.",
+        "source": "#faqs • time commitment and results questions"
+      },
+      {
+        "finding": "The progression from referral dependence through outcomes to applying is coherent. The cost decision is deferred.",
+        "source": "#solution → #case-studies → /book-a-call"
+      },
+      {
+        "finding": "The purple focal area directs attention toward the action. Smaller text on the luminous middle card is less distinct.",
+        "source": "Desktop • three staggered metric cards"
+      },
+      {
+        "finding": "The application has a dedicated site route. No submitted application or appointment was tested.",
+        "source": "/book-a-call • HTTP 200"
+      },
+      {
+        "finding": "The sitemap lists four destinations, including a legacy page. Case studies use a homepage anchor.",
+        "source": "/old-home • /book-a-call • /privacy-policy • #case-studies"
+      }
+    ],
+    "seo": [true, true, true, true, false, true, false, true, true, true],
+    "headers": [true, true, false, false, false, true, false, false, false, false],
+    "consent": [
+      "Clarity requests were attempted. Collection success remains unverified. POST h.clarity.ms/collect · 26.5s · attempt · ×3 POST events.framer.com/anonymous · 17.6s · HTTP 200",
+      "No refusal control seen in this viewport. Sitemap only in inspected paths. Retrieved notice · /privacy-policy · HTTP 200",
+      "No visible refusal was available in this sample. The choice outcome remains unverified."
+    ],
+    "seconds": 30.1,
+    "actions": [
+      {
+        "priority": "P1",
+        "url": "https://www.mentoriadigitals.com/book-a-call",
+        "criterion": 6,
+        "change": "Show a minimum commitment, billing interval and exclusions above the application.",
+        "impact": "High",
+        "effort": "Low",
+        "check": "Help founders self-qualify and monitor budget mismatches."
+      }
+    ]
+  },
+  {
+    "id": "webrahim",
+    "name": "Webrahim",
+    "url": "https://webrahim.com/",
+    "model": "Conversion design",
+    "summary": "Strong qualification for coaches, with an investment question left open.",
+    "page": 10,
+    "scores": [9.3, 9.7, 9.1, 9.1, 9.1, 5.1, 8.7, 7.6, 8.5, 9.1, 8.3, 8.6, 5.5, 6, 7, null],
+    "evidence": [
+      {
+        "finding": "A recognisable problem gives the supporting line room to name the service and the buyer.",
+        "source": "The Calls Draining Your Week? That's Your Funnel's Fault."
+      },
+      {
+        "finding": "Coaches with too many poor-fit calls are addressed in the promise and first qualification question.",
+        "source": "Hero • coaching business • Question 1 of 5"
+      },
+      {
+        "finding": "A problem-led headline, audience-specific explanation and a fit check form a coherent first screen.",
+        "source": "Hero • coach avatars • white fit button"
+      },
+      {
+        "finding": "The three offers build from a website to LinkedIn and ongoing content. Delivery steps are explicit.",
+        "source": "#offer-section • LAUNCH / SCALE / AURA"
+      },
+      {
+        "finding": "The fit check opened question one of five. It explains the possibility of a booking.",
+        "source": "See if we are a fit • Free Conversion Audit"
+      },
+      {
+        "finding": "The free audit call is described as 30 minutes. The projected pipeline example is not a package price.",
+        "source": "#offer-section • 30 min • $40,000 illustration"
+      },
+      {
+        "finding": "Named clients and video proof strengthen credibility. Two country totals should be reconciled.",
+        "source": "#video-section • Edward Curtain • 10 countries / 11 Countries"
+      },
+      {
+        "finding": "Website and profile examples demonstrate range. Hypothetical conversion increases are weaker than measured results.",
+        "source": "#portfolio-section • 1.5% to 4% scenario"
+      },
+      {
+        "finding": "Existing leads, design differences and post-launch support are discussed with specific responses.",
+        "source": "#faq-section • #workflow-section • 30 days"
+      },
+      {
+        "finding": "The page makes qualification part of the offer, then explains the review and launch sequence.",
+        "source": "#offer-section → #workflow-section → #testimonials"
+      },
+      {
+        "finding": "The headline holds focus against a moving gold field. The small floating quotes have uneven contrast.",
+        "source": "Desktop • left and right quote cards"
+      },
+      {
+        "finding": "A first-party qualification interface gives the business an entry route beyond social messages.",
+        "source": "/ • five-question audit • #footer-section"
+      },
+      {
+        "finding": "Sections are easy to jump to, but the reviewed sitemap mainly lists the home, policy and machine-readable files.",
+        "source": "#portfolio-section • /sitemap.xml • /index.md"
+      }
+    ],
+    "seo": [true, true, true, false, false, false, false, true, true, true],
+    "headers": [true, true, true, false, true, true, true, true, false, false],
+    "consent": [
+      "Google Analytics and Clarity endpoints were contacted. POST www.google-analytics.com/g/collect · 23.7s · HTTP 204 POST a.clarity.ms/collect · 35.4s · attempt",
+      "No refusal control seen in this viewport. Footer notice · /privacy-policy/ · HTTP 200",
+      "No visible refusal was available in this sample. The choice outcome remains unverified."
+    ],
+    "seconds": 37.1,
+    "actions": [
+      {
+        "priority": "P1",
+        "url": "https://webrahim.com/#offer-section",
+        "criterion": 6,
+        "change": "Show the minimum for LAUNCH and distinguish SCALE project fees from AURA retainers. Keep the pipeline example separate.",
+        "impact": "High",
+        "effort": "Low",
+        "check": "Decrease price-only questions. Measure qualified calls by tier."
+      },
+      {
+        "priority": "P2",
+        "url": "https://webrahim.com/robots.txt",
+        "criterion": 14,
+        "change": "Update the sitemap declaration to the working /sitemap.xml or restore the advertised file. Align the listed policy URL with the site link.",
+        "impact": "Medium",
+        "effort": "Low",
+        "check": "Eliminate the observed 404 from the declared route. Validate both XML and linked locations."
+      }
+    ]
+  },
+  {
+    "id": "literally",
+    "name": "Literally Academy",
+    "url": "https://www.literallyacademy.com/",
+    "model": "Free training",
+    "summary": "The free course is clear, but buyers meet the registration form after a large result graphic.",
+    "page": 12,
+    "scores": [8.9, 7.4, 7.5, 8.3, 7.9, 9.4, 8.1, 7, 5.8, 8.1, 7.5, 9, 5.2, 5, 3, 4],
+    "evidence": [
+      {
+        "finding": "The opening promise names LinkedIn, personal branding and a seven-day horizon. A specific success test is less clear.",
+        "source": "I will help you turn your LinkedIn into a powerful platform for your personal brand in just seven days"
+      },
+      {
+        "finding": "Six distinct roles have short use cases. The range leaves the primary participant broad.",
+        "source": "Coaches and Consultants • CEOs and Founders • Freelancers"
+      },
+      {
+        "finding": "The headline is legible. A large proof slide and cookie panel fill the remaining view before registration.",
+        "source": "Desktop • first slide • no registration control in first screen"
+      },
+      {
+        "finding": "The course duration, delivery method and first email timing are explained. Completion outcomes remain broad.",
+        "source": "7 days • email • two minutes"
+      },
+      {
+        "finding": "A simple first form and a repeated invitation give the page one goal, although the labels change.",
+        "source": "Register now • ACCESS YOUR FIRST TRAINING NOW"
+      },
+      {
+        "finding": "The entry cost is explicit and the form asks for a name and email. Later commercial terms were outside scope.",
+        "source": "100% free • Name • Email"
+      },
+      {
+        "finding": "Student volume and a named example add social context. The source of the audience count was not independently checked.",
+        "source": "3,000+ • 10 LinkedIn Top Voices • Alana Sparrow"
+      },
+      {
+        "finding": "The graph illustrates follower change. The first slide alone cannot establish training causality or business impact.",
+        "source": "Slide 1 of 4 • Alana Sparrow"
+      },
+      {
+        "finding": "Delivery timing and course topics are explained. Time commitment and prerequisites are harder to locate in the sales copy.",
+        "source": "First form • course topic list • support email"
+      },
+      {
+        "finding": "Proof precedes capture and the email form recurs. Visitors must scroll to reach it.",
+        "source": "Hero → slide → form → lessons → second form"
+      },
+      {
+        "finding": "Large white type reads clearly. The lower-left consent panel covers part of the first proof graphic.",
+        "source": "Desktop • brown gradient • graph and banner"
+      },
+      {
+        "finding": "An email signup gives a direct relationship outside LinkedIn. No test address was submitted.",
+        "source": "Two forms • name and email inputs"
+      },
+      {
+        "finding": "The public page explains lessons, but most linked internal routes are terms or policies. The source also contains placeholder copy.",
+        "source": "/privacy-policy • /sales-terms-conditions • HTML “Lorem ipsum”"
+      }
+    ],
+    "seo": [true, true, true, false, false, true, false, true, false, false],
+    "headers": [true, true, false, false, false, true, false, false, false, false],
+    "consent": [
+      "Advertising and analytics endpoints were contacted before a choice. POST stats.g.doubleclick.net/g/collect · 14.6s · HTTP 204 GET px.ads.linkedin.com/collect · 19.4s · HTTP 302 · ×3 POST www.google-analytics.com/g/s/collect · 21.7s · HTTP 204",
+      "Allow all cookies / Deny all / Cookie settings Learn more and Privacy Policy · /privacy-policy · HTTP 200",
+      "Deny all at 30.8s dismissed the panel. px.ads.linkedin.com/collect at 31.9s and px4.ads.linkedin.com/collect at 32.0s. _ga and _fbp were no longer present at follow-up. A slower retry was needed."
+    ],
+    "seconds": 40.4,
+    "actions": [
+      {
+        "priority": "P0",
+        "url": "https://www.literallyacademy.com/",
+        "criterion": 16,
+        "change": "Trace the DoubleClick and LinkedIn requests on a clean load and after Deny all. Gate optional tags and repeat with fresh storage.",
+        "impact": "High",
+        "effort": "Medium",
+        "check": "Confirm the refusal path respects the intended tag settings. Account for every remaining request."
+      },
+      {
+        "priority": "P2",
+        "url": "https://www.literallyacademy.com/",
+        "criterion": 14,
+        "change": "Remove the stray workout heading and placeholder blocks in source. Use one main heading and meaningful section headings.",
+        "impact": "Medium",
+        "effort": "Low",
+        "check": "Align source content with the course. Check H1 count and source text after publishing."
+      }
+    ]
+  },
+  {
+    "id": "nikolett",
+    "name": "Nikolett Jaksa",
+    "url": "https://www.nikolettjaksa.com/",
+    "model": "LinkedIn services",
+    "summary": "Strong personal authority competes with two simultaneous requests for attention.",
+    "page": 14,
+    "scores": [9, 8.6, 7.3, 9.1, 7, 7.2, 9.1, 8.4, 8, 8.2, 7.4, 9.2, 8.3, 8, 3, 4],
+    "evidence": [
+      {
+        "finding": "The benefit is direct, although paid services take longer to identify than the desired outcome.",
+        "source": "Hero • “seen, trusted and paid.”"
+      },
+      {
+        "finding": "Coaching and ghostwriting pages target decision makers more precisely than the general home promise.",
+        "source": "/ghostwriting-service • /coaching-service • founders and leaders"
+      },
+      {
+        "finding": "The underlying promise and portrait work well. A newsletter dialog dims the hero while the privacy panel remains visible.",
+        "source": "Desktop • Come backstage :) • privacy panel"
+      },
+      {
+        "finding": "Done-for-you content and coaching are presented as separate choices with dedicated detail pages.",
+        "source": "#services • /ghostwriting-service • /coaching-service"
+      },
+      {
+        "finding": "The service selector, free course and newsletter compete in the same visit.",
+        "source": "Explore ways to work together • I want in →"
+      },
+      {
+        "finding": "A coaching session has a concrete price. The main service comparison does not present aligned starting fees.",
+        "source": "/coaching-service • 60-minute Power Hour • $500"
+      },
+      {
+        "finding": "Named clients, figures over time and linked articles create several routes to assess credibility.",
+        "source": "Josh Miles • Forbes links • #testimonials"
+      },
+      {
+        "finding": "The page pairs clients with changes in reach and followers. Those measures do not quantify sales impact.",
+        "source": "Josh Miles • 1,096,893 • 5 months"
+      },
+      {
+        "finding": "There is useful application guidance and a priced coaching FAQ. The homepage source pairs a results question with contract copy.",
+        "source": "#faqs-2 • /coaching-service • contract paragraph in HTML"
+      },
+      {
+        "finding": "Separate service pages and email training support different readiness levels. The overlay adds a decision first.",
+        "source": "#services → /apply-to-work-together • /7-day-free-training"
+      },
+      {
+        "finding": "Pink accents and the speaker portrait create a consistent identity. Two overlays obscure part of the main message.",
+        "source": "Desktop • newsletter centered • consent lower left"
+      },
+      {
+        "finding": "Training, newsletter and application pages create multiple direct relationships outside social feeds.",
+        "source": "/newsletter • /7-day-free-training • /apply-to-work-together"
+      },
+      {
+        "finding": "Dedicated service and learning pages improve navigation. Some prominent editorial material leads outside the site.",
+        "source": "/speaking • /newsletter • forbes.com"
+      }
+    ],
+    "seo": [true, true, true, true, false, true, false, true, true, true],
+    "headers": [true, true, false, false, false, true, false, false, false, false],
+    "consent": [
+      "Analytics and Clarity endpoints were contacted while a choice was available. POST www.google-analytics.com/g/collect · 14.7s · HTTP 204 POST q.clarity.ms/collect · 21.3s · HTTP 204 · ×6",
+      "Customise / Reject All / Accept All Footer privacy policy · /privacy-policy · HTTP 200",
+      "Reject All at 29.6s dismissed the panel. POST l.clarity.ms/collect at 32.0s and 39.5s. CLID and MUID remained in the browser jar."
+    ],
+    "seconds": 34.8,
+    "actions": [
+      {
+        "priority": "P0",
+        "url": "https://www.nikolettjaksa.com/",
+        "criterion": 16,
+        "change": "Check when Clarity loads relative to the consent provider. Review the two post-rejection collect attempts and retest on reload.",
+        "impact": "High",
+        "effort": "Medium",
+        "check": "Make the purpose and timing of any retained telemetry explicit."
+      },
+      {
+        "priority": "P2",
+        "url": "https://www.nikolettjaksa.com/",
+        "criterion": 5,
+        "change": "Delay the newsletter dialog until after the privacy choice and an engagement signal. Keep the services route exposed.",
+        "impact": "Medium",
+        "effort": "Low",
+        "check": "Avoid overlapping decisions. Compare service visits and newsletter opt-ins."
+      }
+    ]
+  },
+  {
+    "id": "hristo",
+    "name": "Hristo Butchvarov",
+    "url": "https://hristobutchvarov.vercel.app/",
+    "model": "LinkedIn design",
+    "summary": "Clear deliverables and a concrete price lead buyers toward a social message.",
+    "page": 16,
+    "scores": [9, 9.4, 9, 9.3, 8.1, 8.7, 8.3, 6.7, 8.6, 8.1, 8.9, 6.7, 5.1, 6, 2, null],
+    "evidence": [
+      {
+        "finding": "The promise makes profile design and the desired shift easy to recognise.",
+        "source": "Turn Your DIY LinkedIn Profile Into a Premium Brand"
+      },
+      {
+        "finding": "The hero explicitly identifies three aligned professional segments.",
+        "source": "B2B founders, consultants & coaches"
+      },
+      {
+        "finding": "The offer, portrait, order button and secondary process link read in a clear sequence.",
+        "source": "Hero • Order Now • Learn the process"
+      },
+      {
+        "finding": "The default offer spells out banner assets, editable source format, turnaround and revisions.",
+        "source": "#Services • banner + 2 featured graphics • Photoshop"
+      },
+      {
+        "finding": "The hero navigates to services. A later order link moves to LinkedIn, which changes the expected next step.",
+        "source": "/#Services → linkedin.com/in/hristo-butchvarov/"
+      },
+      {
+        "finding": "A concrete amount and turnaround accompany the selected bundle. Alternate tab pricing was not tested.",
+        "source": "$149 • 5 Days Delivery"
+      },
+      {
+        "finding": "Substantial project counts accompany named testimonials. Counts alone cannot establish quality.",
+        "source": "10,000+ projects • 7,600+ reviews • Harry Phokou"
+      },
+      {
+        "finding": "Specific buyer accounts describe design work, but do not quantify lead generation after a profile change.",
+        "source": "#Testimonials • Harry Phokou • Mike Beckert"
+      },
+      {
+        "finding": "The revision answer distinguishes revisions from different designs. Format and file questions are also offered.",
+        "source": "#FAQs • Can I request revisions? • opened"
+      },
+      {
+        "finding": "A simple request, design and review sequence supports buying. The social handoff adds a platform dependency.",
+        "source": "#Process → #Services → LinkedIn"
+      },
+      {
+        "finding": "Amber highlights and a bold portrait distinguish the main action from the text link. Some Sanity assets failed to load.",
+        "source": "Desktop • lower metric strip • 21 failed requests"
+      },
+      {
+        "finding": "A newsletter incentive and email give alternatives to the LinkedIn order route. Signup delivery was not tested.",
+        "source": "Get templates • 10 templates • mailto link"
+      },
+      {
+        "finding": "The main navigation uses anchors. The template offer has no separate resource URL in the inspected navigation.",
+        "source": "/#Process • /#Services • /#FAQs"
+      }
+    ],
+    "seo": [true, true, true, false, true, true, false, true, false, false],
+    "headers": [true, true, false, false, false, false, false, false, false, false],
+    "consent": [
+      "No matching collection attempt in this sample. 21 requests failed, including Sanity assets.",
+      "No refusal control seen in this viewport. No dedicated notice link identified in the reviewed homepage controls. Further availability unverified.",
+      "No visible refusal was available in this sample. The choice outcome remains unverified."
+    ],
+    "seconds": 27.5,
+    "actions": [
+      {
+        "priority": "P1",
+        "url": "https://hristobutchvarov.vercel.app/#Services",
+        "criterion": 12,
+        "change": "Pair the selected bundle with an on-site enquiry form and keep LinkedIn as an optional route.",
+        "impact": "High",
+        "effort": "Medium",
+        "check": "Preserve purchase intent for buyers without LinkedIn. Compare enquiries by channel."
+      }
+    ]
+  },
+  {
+    "id": "muneeba",
+    "name": "Lead With Muneeba",
+    "url": "https://leadwithmuneeba.com/",
+    "model": "Personal brand design",
+    "summary": "Useful free tools and a strong gallery lack an easy way to estimate the paid engagement.",
+    "page": 18,
+    "scores": [8, 6.6, 8.3, 8, 7.5, 3.6, 8.6, 7.5, 4.2, 7.5, 8.5, 8.6, 7.3, 6, 2, null],
+    "evidence": [
+      {
+        "finding": "The headline identifies personal brand design. The nearby platform reference supplies more specificity.",
+        "source": "Helping People Build Powerful Personal Brands With My Designs"
+      },
+      {
+        "finding": "The first screen describes people generally. Leaders, coaches and entrepreneurs appear later.",
+        "source": "Hero • 50+ Personal Brands • closing pitch"
+      },
+      {
+        "finding": "A short testimonial, direct action and a large example give the promise substance before scrolling far.",
+        "source": "Hero • Zahoor Bargir • phone mockup"
+      },
+      {
+        "finding": "Design, writing and profile work have concrete examples. Quantities, lead times and bundles are less clear.",
+        "source": "#myoffer • LinkedIn Designs • profile optimization"
+      },
+      {
+        "finding": "The red button is prominent but sends visitors to Google Forms. The secondary button opens LinkedIn.",
+        "source": "Reserve your spot → docs.google.com/forms/ • #contact"
+      },
+      {
+        "finding": "The free downloads are labelled clearly. A paid starting fee and quote process are not visible in the offer block.",
+        "source": "#myoffer • #contact • Download Free"
+      },
+      {
+        "finding": "A named quote appears in the hero and longer client accounts describe specific design experiences.",
+        "source": "Zahoor Bargir • #testimonials"
+      },
+      {
+        "finding": "The gallery exposes banners, featured images and revamps. Business effects are harder to connect to each image.",
+        "source": "#myportfolio • /wp-content/uploads/2026/04/1-scaled.png"
+      },
+      {
+        "finding": "Testimonials address responsiveness. Buyers still need to ask about delivery, revisions and payment.",
+        "source": "#testimonials → #contact • Name / Phone / Message"
+      },
+      {
+        "finding": "Visitors can sample work before contacting the designer. The separate reservation and contact routes need clearer roles.",
+        "source": "#myoffer → #myportfolio → #contact"
+      },
+      {
+        "finding": "A restrained red primary button, centered type and a large work sample provide a clear visual hierarchy.",
+        "source": "Desktop • red action • white profile button"
+      },
+      {
+        "finding": "Three directly linked PDFs and a first-party contact form offer value without requiring a social conversation.",
+        "source": "#contact • /wp-content/uploads/2026/06/LinkedIn-Profile-Audit.pdf"
+      },
+      {
+        "finding": "Specific planning, outreach and audit assets are discoverable. They are linked as files rather than dedicated explanatory pages.",
+        "source": "30-Day-LinkedIn-Content-Planner.pdf • LinkedIn-DM-Outreach-Guide.pdf"
+      }
+    ],
+    "seo": [true, true, false, true, false, false, false, true, true, true],
+    "headers": [true, false, true, false, false, false, false, false, false, false],
+    "consent": [
+      "No matching collection attempt in this sample.",
+      "No refusal control seen in this viewport. No dedicated notice link identified in the reviewed homepage controls. Further availability unverified.",
+      "No visible refusal was available in this sample. The choice outcome remains unverified."
+    ],
+    "seconds": 30.1,
+    "actions": [
+      {
+        "priority": "P1",
+        "url": "https://leadwithmuneeba.com/#myoffer",
+        "criterion": 6,
+        "change": "Attach a starting price, delivery window and revision count to one banner package. Explain the quote process for writing.",
+        "impact": "High",
+        "effort": "Low",
+        "check": "Reduce generic enquiries and prompt offer-specific briefs."
+      },
+      {
+        "priority": "P2",
+        "url": "https://leadwithmuneeba.com/",
+        "criterion": 14,
+        "change": "Add a descriptive title and description for LinkedIn design, one H1 and a social preview with a portfolio image.",
+        "impact": "Medium",
+        "effort": "Low",
+        "check": "Give shared links and page source clearer context. Retest the HTML and preview."
+      }
+    ]
+  },
+  {
+    "id": "nehal",
+    "name": "Nehal Anees",
+    "url": "https://sites.google.com/view/nehal-anees/home?authuser=0&pli=1",
+    "model": "SEO and training",
+    "summary": "Prices are concrete, while training and implementation share a general contact route.",
+    "page": 20,
+    "scores": [7.5, 7.2, 6.6, 8.4, 6.8, 9, 6.9, 7.5, 5.6, 7, 6.8, 6.5, 6.7, 5, 6, null],
+    "evidence": [
+      {
+        "finding": "The opening names SEO and mentoring. Web design and writing emerge later.",
+        "source": "Your Trusted SEO Expert & Mentor of Successful Students"
+      },
+      {
+        "finding": "Pricing distinguishes bloggers and service sites. The homepage also addresses learners and small businesses.",
+        "source": "/view/nehal-anees/pricing-plans • blogging vs service websites"
+      },
+      {
+        "finding": "The top view is dominated by a personal introduction. The direct contact button sits at the bottom of the second portrait.",
+        "source": "Desktop • Contact here"
+      },
+      {
+        "finding": "Live training, article lengths, SEO work and website delivery have separate descriptions and inclusions.",
+        "source": "Pricing Plans • 1,000 words • 2,500 words • hosting"
+      },
+      {
+        "finding": "General contact links and a separate pricing page are available. The contact text does not carry a selected service.",
+        "source": "/view/nehal-anees/contact-us • wa.link/4d342o"
+      },
+      {
+        "finding": "Training is priced per session. Blogging and service-site SEO have different starting prices.",
+        "source": "PKR 8,000 per session • $150 • $200"
+      },
+      {
+        "finding": "Student volume and traffic are self-reported. The numerical claims lack a reporting window in this section.",
+        "source": "About me • 1,500+ • 4.32 million"
+      },
+      {
+        "finding": "Linked articles and web projects make the work more tangible than totals alone. Results are not mapped to individual projects.",
+        "source": "Fashion niche article • Nexuslinkagency.com • Glowbyfatima.com"
+      },
+      {
+        "finding": "Package inclusions answer hosting questions. Turnaround, ownership and ongoing support are less apparent.",
+        "source": "Pricing Plans • Hosting & Domain (1 Year)"
+      },
+      {
+        "finding": "Services and examples lead to prices and contact. Several external links interrupt a linear path.",
+        "source": "Home → Pricing Plans → Contact Us"
+      },
+      {
+        "finding": "Black and yellow contrast is strong. Two large similar portraits leave the main offer and body copy less room.",
+        "source": "Desktop • upper right and lower left portraits"
+      },
+      {
+        "finding": "Google Sites provides a public portfolio and price page with email access. The main contact route also relies on WhatsApp.",
+        "source": "sites.google.com/view/nehal-anees/ • mailto • wa.link"
+      },
+      {
+        "finding": "Dedicated portfolio, pricing and contact routes help browsing. Sample articles lead to Google Docs.",
+        "source": "/view/nehal-anees/portfolio • docs.google.com/document/"
+      }
+    ],
+    "seo": [true, true, false, false, false, true, false, true, true, false],
+    "headers": [true, false, true, false, true, true, true, false, false, true],
+    "consent": [
+      "Platform logging was visible. Its purpose and any site-owner use are unverified. POST sites.google.com/_/view/naLogImpressions · 19.8s · HTTP 200 · ×2 POST play.google.com/log · 19.8s · HTTP 200 · ×2",
+      "No refusal control seen in this viewport. No dedicated notice link identified in the reviewed homepage controls. Further availability unverified.",
+      "No visible refusal was available in this sample. The choice outcome remains unverified."
+    ],
+    "seconds": 33.4,
+    "actions": [
+      {
+        "priority": "P2",
+        "url": "https://sites.google.com/view/nehal-anees/home?authuser=0&pli=1",
+        "criterion": 3,
+        "change": "Place separate training and done-for-you links next to the first promise. Reuse the lower portrait space for package hints.",
+        "impact": "Medium",
+        "effort": "Low",
+        "check": "Let learners and businesses choose their route earlier. Compare clicks to pricing and contact."
+      }
+    ]
+  },
+  {
+    "id": "armish",
+    "name": "Armish Modest",
+    "url": "https://armishmodest.com/",
+    "model": "Modest fashion",
+    "summary": "A clear shop path reaches a product with concrete costs but limited self-service fit guidance.",
+    "page": 22,
+    "scores": [8.6, 8.9, 8.6, 9, 8.9, 9.4, 8.1, 7.8, 6.2, 8.5, 8.7, 9.1, 7.4, 6, 2, null],
+    "evidence": [
+      {
+        "finding": "The brand, abaya navigation and product image identify the category. The seasonal heading gives little differentiation.",
+        "source": "New Arrivals • Abayas"
+      },
+      {
+        "finding": "The founder story specifies women seeking modest clothing. Local delivery and pricing establish market context.",
+        "source": "About us • Pakistan • ₨"
+      },
+      {
+        "finding": "The clothing is immediately visible and the central action is clear. The category description is less prominent.",
+        "source": "Hero • Shop Now → #arrivals"
+      },
+      {
+        "finding": "Fabric, colour, size and purchase actions are identified on the featured black abaya page.",
+        "source": "/product/ayla-abaya-black/ • Premium Nida • 54, 56"
+      },
+      {
+        "finding": "The main action scrolls to arrivals. The item then offers cart and immediate purchase options.",
+        "source": "#arrivals → /product/ayla-abaya-black/ → Buy Now"
+      },
+      {
+        "finding": "The item price, advance payment and delivery terms are visible before a transaction.",
+        "source": "₨ 4,499.00 • PKR 500 advance • balance on delivery"
+      },
+      {
+        "finding": "Named customer reviews and source labels add context. The review provider’s verification statement was not independently checked.",
+        "source": "Posted on Google • Ayesha Mohsin • Trustindex"
+      },
+      {
+        "finding": "Three product views, fabric detail and review narratives help assessment. Size-specific measurements require more effort.",
+        "source": "/product/ayla-abaya-black/ • 1 / 3 • 2–3 cm tolerance"
+      },
+      {
+        "finding": "Exchange assistance is offered, but the sampled policy sends buyers to support for terms. No fixed deadline appears there.",
+        "source": "/exchange-policy/ • WhatsApp • Size Guide"
+      },
+      {
+        "finding": "An arrival card leads to a page with purchase controls. The fit question can move a buyer to chat.",
+        "source": "#arrivals → product → Add to cart"
+      },
+      {
+        "finding": "The centered wordmark and large photographic crop make the apparel dominant. White type overlays a textured scene.",
+        "source": "Desktop • two garments • centered white button"
+      },
+      {
+        "finding": "Catalog, product choices and bag sit on the same domain. Chat supplements the product flow.",
+        "source": "/product-category/abayas/ • /cart/"
+      },
+      {
+        "finding": "Product and category routes support browsing. A dedicated fit resource was less visible than the chat prompt.",
+        "source": "/shipping-policy/ • /exchange-policy/ • /product/ayla-abaya-black/"
+      }
+    ],
+    "seo": [true, true, true, false, false, false, false, true, true, true],
+    "headers": [true, false, true, false, false, false, false, false, false, false],
+    "consent": [
+      "An Analytics collection request preceded any choice. POST www.google-analytics.com/g/collect · 13.4s · HTTP 204",
+      "No refusal control seen in this viewport. No dedicated notice link identified in the reviewed homepage controls. Further availability unverified.",
+      "No visible refusal was available in this sample. The choice outcome remains unverified."
+    ],
+    "seconds": 28.5,
+    "actions": [
+      {
+        "priority": "P1",
+        "url": "https://armishmodest.com/exchange-policy/",
+        "criterion": 9,
+        "change": "Publish the confirmed exchange window, item condition, return cost and process. Link size-specific measurements from the product.",
+        "impact": "High",
+        "effort": "Low",
+        "check": "Resolve fit uncertainty before payment. Track sizing questions per product view."
+      },
+      {
+        "priority": "P2",
+        "url": "https://armishmodest.com/product/ayla-abaya-black/",
+        "criterion": 8,
+        "change": "Add length and width by size, a fabric close-up and a labelled on-body fit reference.",
+        "impact": "Medium",
+        "effort": "Medium",
+        "check": "Reduce uncertainty about selecting 54 versus 56. Monitor fit-related support messages."
+      }
+    ]
+  },
+  {
+    "id": "faisal",
+    "name": "Faisal Shabbir",
+    "url": "https://faisalshabbir.pk/",
+    "model": "Creator and agency",
+    "summary": "A strong portfolio and priced service menu serve several buyer types at once.",
+    "page": 24,
+    "scores": [8.1, 7.2, 8.7, 8.9, 8.1, 9.1, 8.1, 7.6, 5.7, 8.2, 8.7, 8.4, 7.6, 5, 2, null],
+    "evidence": [
+      {
+        "finding": "A confident creator identity is visible. The hero claim is broad across sponsorship, production and education.",
+        "source": "Viral Content. Real Brands. Real Results."
+      },
+      {
+        "finding": "The closing section names brands, creators and students. The first screen offers the same actions for all three.",
+        "source": "Hero • closing contact section • Skills Venture"
+      },
+      {
+        "finding": "Headline, face, experience and a portfolio action fit comfortably in the opening view.",
+        "source": "Desktop • Explore My Work • Let's Work"
+      },
+      {
+        "finding": "Separate editing packages and sponsorship formats make the services concrete.",
+        "source": "/services.php • Starter • Pro Edit • Cinematic"
+      },
+      {
+        "finding": "Portfolio exploration and contacting the creator are distinguishable. There is no format-specific entry in the hero.",
+        "source": "/portfolio.php • /contact.php"
+      },
+      {
+        "finding": "Editing tiers show amounts and video lengths. Sponsorships also have price ranges.",
+        "source": "/services.php • $250 / $400 / $700 • $1000-$3000"
+      },
+      {
+        "finding": "Named brands, team endorsements and a learner story provide different forms of proof. They concern different offers.",
+        "source": "Hostinger Team • Sara M. • 3M+"
+      },
+      {
+        "finding": "Portfolio entries state project types and reach. Measurement sources and baselines are limited in the visible descriptions.",
+        "source": "/portfolio.php • AI Tools for Beginners • 200K+ views"
+      },
+      {
+        "finding": "Package length and format help, but the reviewed copy gives limited detail on revisions, usage and licensing.",
+        "source": "/services.php • 5-minute and 10-minute tiers"
+      },
+      {
+        "finding": "Visitors can progress from work to service pricing and contact. Education and agency branches compete for the same audience.",
+        "source": "/portfolio.php → /services.php → /contact.php"
+      },
+      {
+        "finding": "The gradient typography, portrait and primary button have high visual contrast. The upper menu is dense.",
+        "source": "Desktop • black background • red gradient"
+      },
+      {
+        "finding": "Service, work, contact and venture pages create a useful path independent of social feeds.",
+        "source": "/services.php • /brands.php • /contact.php"
+      },
+      {
+        "finding": "There are dedicated portfolio, awards and brand routes, with less emphasis on educational how-to content in this navigation.",
+        "source": "/awards.php • /brands.php • /skills-venture.php"
+      }
+    ],
+    "seo": [true, true, true, false, true, false, false, true, false, false],
+    "headers": [true, false, true, false, false, false, false, false, false, false],
+    "consent": [
+      "No matching collection attempt in this sample.",
+      "No refusal control seen in this viewport. No dedicated notice link identified in the reviewed homepage controls. Further availability unverified.",
+      "No visible refusal was available in this sample. The choice outcome remains unverified."
+    ],
+    "seconds": 32.7,
+    "actions": [
+      {
+        "priority": "P2",
+        "url": "https://faisalshabbir.pk/services.php",
+        "criterion": 9,
+        "change": "Add turnaround, revision limits and licence terms for editing and sponsorships next to their prices.",
+        "impact": "Medium",
+        "effort": "Low",
+        "check": "Reduce pre-sale clarification. Review questions received with briefs."
+      }
+    ]
+  },
+  {
+    "id": "convertrium",
+    "name": "Convertrium",
+    "url": "https://www.convertrium.com/",
+    "model": "Conversion design",
+    "summary": "Live examples make the service inspectable. A written quote follows the call.",
+    "page": 26,
+    "scores": [9.4, 9.1, 9.2, 9.5, 8.9, 6.4, 9, 9.5, 8.9, 9.4, 9, 9.1, 6.4, 5, 2, null],
+    "evidence": [
+      {
+        "finding": "The opening connects a specific product pair with booked calls. The animated audience line can be caught mid-word.",
+        "source": "Interactive, High-Converting • LEAD MAGNETS • & WEBSITES"
+      },
+      {
+        "finding": "Coaches and founders are named above the headline. The later explanation adds consultants and other experts.",
+        "source": "Hero • Trusted by 20+ • #faq"
+      },
+      {
+        "finding": "The bright category type, concise supporting text and two levels of commitment fit in the first screen.",
+        "source": "Desktop • call button and audit alternative"
+      },
+      {
+        "finding": "The page separates a lead magnet launch from a combined website build, with timing and support for each.",
+        "source": "#pricing • 1–2 weeks / 2–3 weeks • 30 days"
+      },
+      {
+        "finding": "The filled action books a call and the outlined action offers a lower-commitment review. Both destinations are legible.",
+        "source": "Book a Free Strategy Call • /audit"
+      },
+      {
+        "finding": "The page describes custom pricing and a written plan. No entry amount was visible in the offers.",
+        "source": "#pricing • Final price tailored to your goals"
+      },
+      {
+        "finding": "Several client statements identify buyers and include messages about enquiries. These remain seller-selected accounts.",
+        "source": "#reviews • Emily Heird • Victoria Verlezza"
+      },
+      {
+        "finding": "Three stories connect a buyer problem to a solution and link out to real examples. Linked destinations were not tested.",
+        "source": "#case-studies • mcgeeandassociates.ca/assessment • assessment.sulista.ch"
+      },
+      {
+        "finding": "The page answers questions on using an existing site, revisions, setup and handover.",
+        "source": "#faq • 30 days of support"
+      },
+      {
+        "finding": "An example leads to an offer and then a call or audit. The audit shows a 48-hour expectation and two native required inputs.",
+        "source": "/audit • email • websiteUrl • 48 hours"
+      },
+      {
+        "finding": "High contrast and a strong central axis direct attention to the offer. The changing line briefly shows incomplete text.",
+        "source": "Desktop • coral display type • “For Cons” at last capture"
+      },
+      {
+        "finding": "The dedicated audit intake can start a relationship before scheduling through a third party.",
+        "source": "/audit • calendly.com/anishasaleem0/letsmeet"
+      },
+      {
+        "finding": "The audit is a useful standalone route. Case studies use anchors and live examples lead outside the domain.",
+        "source": "/audit • #case-studies • #faq"
+      }
+    ],
+    "seo": [true, true, true, false, false, true, false, true, false, false],
+    "headers": [true, true, false, false, false, false, false, false, false, false],
+    "consent": [
+      "Two Analytics collection requests preceded any choice. POST www.google-analytics.com/g/collect · 14.7s · HTTP 204 · ×2",
+      "No refusal control seen in this viewport. No dedicated notice link identified in the reviewed homepage controls. Further availability unverified.",
+      "No visible refusal was available in this sample. The choice outcome remains unverified."
+    ],
+    "seconds": 33.6,
+    "actions": [
+      {
+        "priority": "P1",
+        "url": "https://www.convertrium.com/",
+        "criterion": 6,
+        "change": "Add an approved starting range and exclusions for each package at #pricing, alongside the written-quote step.",
+        "impact": "High",
+        "effort": "Low",
+        "check": "Allow budget screening before booking. Check the proportion of calls that meet the minimum."
+      },
+      {
+        "priority": "P1",
+        "url": "https://www.convertrium.com/",
+        "criterion": 14,
+        "change": "Publish a matching canonical, consolidate the main heading, add accurate JSON-LD and serve the two discovery files. Include /audit.",
+        "impact": "Medium",
+        "effort": "Medium",
+        "check": "Make home and audit URLs easier to discover. Verify 200 responses and parsed locations."
+      }
+    ]
+  },
+  {
+    "id": "shajeel",
+    "name": "Shajeel Afzal",
+    "url": "https://shajeelafzal.com/",
+    "model": "Development and training",
+    "summary": "Service detail and educational content are easy to find, though buyers and learners share the hero.",
+    "page": 28,
+    "scores": [8.3, 6.9, 8.1, 9, 8.1, 8.9, 7.8, 7.6, 8.2, 8.2, 8.5, 9, 9.5, 10, 6, null],
+    "evidence": [
+      {
+        "finding": "The role and output are clear. Two identities compete for space in the main promise.",
+        "source": "Full-Stack Developer & Content Creator"
+      },
+      {
+        "finding": "The opening spans app buyers, developers seeking education and viewers, without choosing a primary business segment.",
+        "source": "Hero • /trainings • /services"
+      },
+      {
+        "finding": "The headline and service action are prominent. The sample project begins below them and changes with the carousel.",
+        "source": "Desktop • View my Services • Get in Touch"
+      },
+      {
+        "finding": "Five service categories have starting fees and detail links, from implementation to consulting.",
+        "source": "/services • /services/modern-react-website-development"
+      },
+      {
+        "finding": "Services have a prominent button, with scheduling and messaging offered beside it.",
+        "source": "/services • /schedule • wa.me"
+      },
+      {
+        "finding": "The service listing provides a starting investment for a React site. A complete project price still depends on details.",
+        "source": "/services • Modern React Website Development • Starting at $500"
+      },
+      {
+        "finding": "Project volume and named comments are visible. The basis of the success percentage is unclear in the summary.",
+        "source": "100+ projects • 98% • /testimonials"
+      },
+      {
+        "finding": "A named product link and a development description illustrate scope, but business outcomes are less visible.",
+        "source": "EvyAI Landing Page • evyai.com • project carousel"
+      },
+      {
+        "finding": "The FAQ spans capabilities, collaboration and consultation. An opened response offers remote and in-person options.",
+        "source": "/#faq • Lahore • Dubai • video calls"
+      },
+      {
+        "finding": "A visitor can compare services and schedule a meeting. Blog, training and messaging provide competing routes.",
+        "source": "/services → /schedule • /blog • /trainings"
+      },
+      {
+        "finding": "White and gradient type, yellow buttons and a project preview create hierarchy. The availability label has lower contrast.",
+        "source": "Desktop • central headline • lower project frame"
+      },
+      {
+        "finding": "Services, meeting options and a blog sit on the same domain and support acquisition beyond video channels.",
+        "source": "/services • /schedule • /blog"
+      },
+      {
+        "finding": "Separate article URLs, specialist services and training support both research and commercial intent.",
+        "source": "/blog/git-worktrees-ai-coding-agents • /blog/11-best-shadcn-react-libraries"
+      }
+    ],
+    "seo": [true, true, true, true, true, true, true, true, true, true],
+    "headers": [true, true, false, false, true, true, true, true, false, false],
+    "consent": [
+      "An Analytics collection request preceded any choice. POST www.google-analytics.com/g/collect · 14.9s · HTTP 204",
+      "No refusal control seen in this viewport. No dedicated notice link identified in the reviewed homepage controls. Further availability unverified.",
+      "No visible refusal was available in this sample. The choice outcome remains unverified."
+    ],
+    "seconds": 29.4,
+    "actions": [
+      {
+        "priority": "P2",
+        "url": "https://shajeelafzal.com/",
+        "criterion": 2,
+        "change": "Give app buyers and learners separate entry links with one outcome for each. Preserve the services and training destinations.",
+        "impact": "Medium",
+        "effort": "Low",
+        "check": "Improve self-selection. Compare service visits from commercial traffic."
+      }
+    ]
+  },
+  {
+    "id": "shahmeer",
+    "name": "Shahmeer Design",
+    "url": "https://shahmeerdesign.com/",
+    "model": "LinkedIn design",
+    "summary": "Clearly priced packages and a fast-turnaround offer need an easier way to compare their scope.",
+    "page": 30,
+    "scores": [9.1, 8.6, 8.7, 9.2, 8, 9.4, 9, 8.1, 9, 8.5, 8.2, 7.7, 7.2, 9, 2, null],
+    "evidence": [
+      {
+        "finding": "Profile and content design are named directly. The promised benefit is high-level visibility.",
+        "source": "LinkedIn Profiles and Content design that get you seen"
+      },
+      {
+        "finding": "Creators and founders are represented in the surrounding copy and proof cards. The first headline is less selective.",
+        "source": "#About • creators and founders"
+      },
+      {
+        "finding": "The core offer, booking link and client strip fit above the fold. The booking button blends into the dark background.",
+        "source": "Desktop • central button • creator row"
+      },
+      {
+        "finding": "Profile, single asset and monthly options show concrete deliverables, timing and revision differences.",
+        "source": "#Pricing • Starter • Growth Profile • Premium Profile"
+      },
+      {
+        "finding": "The booking button opens an external form. A second button promotes an accelerated package on the site.",
+        "source": "Book a slot to work with me • /72hrs-offer/"
+      },
+      {
+        "finding": "Three profile prices are easy to compare. The separate accelerated offer introduces another price and scope.",
+        "source": "#Pricing • $197 / $597 / $997 • /72hrs-offer/ $1297"
+      },
+      {
+        "finding": "Named client cards and many firsthand accounts provide strong recognition. Audience totals measure client reach.",
+        "source": "Jasmin Alic • Nikolett Jaksa • #Testimonials"
+      },
+      {
+        "finding": "The portfolio groups work by format. A buyer can inspect outputs more readily than the impact of a specific redesign.",
+        "source": "/portfolio/ • LinkedIn Brand Identities • banners"
+      },
+      {
+        "finding": "Payment methods, revisions, refund position and collaboration are discussed with concrete terms.",
+        "source": "FAQs • Payoneer • 50% upfront on larger work"
+      },
+      {
+        "finding": "Proof leads to packages, but a buyer needs to reconcile standard and express options before choosing.",
+        "source": "/portfolio/ → #Pricing • /72hrs-offer/"
+      },
+      {
+        "finding": "A restrained dark canvas makes the pale headline and avatar row distinctive. The main button has limited contrast.",
+        "source": "Desktop • charcoal button on dark field"
+      },
+      {
+        "finding": "Portfolio and express-offer pages are owned. The primary application hands off to Google Forms.",
+        "source": "/portfolio/ • /72hrs-offer/ • docs.google.com/forms/"
+      },
+      {
+        "finding": "Two commercial paths supplement the homepage. The portfolio is organised mostly by design format.",
+        "source": "/portfolio/ • /72hrs-offer/ • #Pricing"
+      }
+    ],
+    "seo": [true, true, true, true, true, false, true, true, true, true],
+    "headers": [true, false, true, false, false, false, false, false, false, false],
+    "consent": [
+      "An Analytics collection request preceded any choice. POST www.google-analytics.com/g/collect · 24.4s · HTTP 204",
+      "No refusal control seen in this viewport. No dedicated notice link identified in the reviewed homepage controls. Further availability unverified.",
+      "No visible refusal was available in this sample. The choice outcome remains unverified."
+    ],
+    "seconds": 39.4,
+    "actions": [
+      {
+        "priority": "P1",
+        "url": "https://shahmeerdesign.com/",
+        "criterion": 15,
+        "change": "Check HTTPS coverage before enabling HSTS. Test nosniff and a framing policy against the portfolio and external forms.",
+        "impact": "Medium",
+        "effort": "Medium",
+        "check": "Add browser safeguards. Confirm the headers and required integrations after deployment."
+      },
+      {
+        "priority": "P2",
+        "url": "https://shahmeerdesign.com/72hrs-offer/",
+        "criterion": 5,
+        "change": "Compare the express scope with the standard premium profile. Label the booking form with what happens after clicking.",
+        "impact": "Medium",
+        "effort": "Low",
+        "check": "Clarify the price difference. Check form starts by offer."
+      }
+    ]
+  },
+  {
+    "id": "neha",
+    "name": "Neha Shafiq",
+    "url": "https://nehashafiq.com/",
+    "model": "B2B SaaS writing",
+    "summary": "A distinctive introduction and a worked writing example lead to a LinkedIn conversation.",
+    "page": 32,
+    "scores": [7.5, 9, 7.6, 6.9, 6.7, 3.9, 6.1, 7.2, 4.7, 6.8, 9.2, 7.2, 8.1, 10, 2, null],
+    "evidence": [
+      {
+        "finding": "The greeting is memorable. The supporting sentence and later service line do more to identify the business.",
+        "source": "It starts with a hello • Writing · Positioning · Cold email"
+      },
+      {
+        "finding": "A specific business category appears in the first screen and continues into the venture description.",
+        "source": "B2B SaaS brands • /vortexify/"
+      },
+      {
+        "finding": "The opening creates a personal connection. The first action is smaller and less specific than the headline.",
+        "source": "Desktop • Have something in mind? → #contact"
+      },
+      {
+        "finding": "The practice spans writing, positioning and outreach. An initial engagement scope is harder to identify.",
+        "source": "#expertise • /vortexify/"
+      },
+      {
+        "finding": "The contact anchor is clear, but a reader must continue to LinkedIn to start a conversation.",
+        "source": "Let’s talk → #contact → linkedin.com/in/neha-s-3733081b6/"
+      },
+      {
+        "finding": "The playbook has a clear free label. The reviewed service and venture copy offers little paid budget guidance.",
+        "source": "Free · 97 pages • /vortexify/"
+      },
+      {
+        "finding": "The venture history and role are described. The site explains that client campaign performance is unpublished.",
+        "source": "#work • Vortexify • April 2024"
+      },
+      {
+        "finding": "A generic outreach message becomes a specific SaaS onboarding suggestion. The example is explicitly illustrative.",
+        "source": "#message-example • Draft → Conversation"
+      },
+      {
+        "finding": "The role and example clarify approach, but scope, timeline and the first paid step remain open questions.",
+        "source": "#expertise • #contact • /vortexify/"
+      },
+      {
+        "finding": "The narrative builds interest through work and writing, but a service enquiry requires a platform change.",
+        "source": "#work → #thoughts → #contact"
+      },
+      {
+        "finding": "Oversized typography, lilac space and a portrait establish a distinctive identity. The contact cue is comparatively quiet.",
+        "source": "Desktop • “hello.” on left • portrait on right"
+      },
+      {
+        "finding": "A hosted PDF and venture pages deliver value directly. LinkedIn remains central to the conversation.",
+        "source": "/sales-school/ • /vortexify/ • #contact"
+      },
+      {
+        "finding": "The hosted manual and venture pages create depth. Some notes point to social posts.",
+        "source": "/story/ • /wp-content/themes/neha-motion/assets/docs/linkedin-aura-farming-playbook-2026.pdf"
+      }
+    ],
+    "seo": [true, true, true, true, true, true, true, true, true, true],
+    "headers": [true, false, true, false, false, false, false, false, false, false],
+    "consent": [
+      "No matching collection attempt in this sample. A cookie name alone cannot identify a purpose.",
+      "No refusal control seen in this viewport. No dedicated notice link identified in the reviewed homepage controls. Further availability unverified.",
+      "No visible refusal was available in this sample. The choice outcome remains unverified."
+    ],
+    "seconds": 36.2,
+    "actions": [
+      {
+        "priority": "P1",
+        "url": "https://nehashafiq.com/#contact",
+        "criterion": 6,
+        "change": "Describe a paid SaaS writing engagement, a budget range or how a quote is produced, and the expected response time.",
+        "impact": "High",
+        "effort": "Low",
+        "check": "Give commercial visitors a concrete first step and monitor relevant briefs."
+      }
+    ]
+  },
+  {
+    "id": "hba",
+    "name": "HBA Services",
+    "url": "https://hbaservices.com/",
+    "model": "AI business education",
+    "summary": "Hosting and community pricing are clearer on the linked offer page than in the entry CTA.",
+    "page": 34,
+    "scores": [7.6, 7.5, null, 8.1, 6.4, 8.4, 8.5, 6.8, 8.3, 7.4, null, 8, 6.6, null, null, null],
+    "evidence": [
+      {
+        "finding": "The opening identifies an online-business objective. The next paragraphs narrow the path to AI tools and services.",
+        "source": "Build Skills. Build Authority. Get Clients."
+      },
+      {
+        "finding": "Newcomers are addressed directly. Freelancers, agency owners and marketing buyers are also invited.",
+        "source": "/ • introductory questions • one-to-one session"
+      },
+      {
+        "finding": "The browser received a verification page. Public text cannot establish which elements share the first viewport.",
+        "source": "HTTP 403 • challenge excluded"
+      },
+      {
+        "finding": "The linked offer presents a training community with a hosting bundle and direct access options.",
+        "source": "/ai • templates • live sessions • hosting"
+      },
+      {
+        "finding": "The lead button says access is free. The nearby Urdu text and next page introduce a hosting purchase.",
+        "source": "Claim Your Free Access → /ai"
+      },
+      {
+        "finding": "The next page separates an approximate hosting cost from annual and lifetime community access.",
+        "source": "/ai • ~ PKR 13,000 • PKR 15,000 • PKR 25,000"
+      },
+      {
+        "finding": "A named hosting representative and multiple learners describe outcomes. Broader performance claims remain unverified.",
+        "source": "/ • Ram MoniKantan • Hostinger"
+      },
+      {
+        "finding": "Member stories describe work and earnings, but comparable starting points and attribution are limited.",
+        "source": "/ • Ahmad Jutt • Muhammad Awais"
+      },
+      {
+        "finding": "The offer FAQ addresses the applicable plan, beginners, timing and access conditions.",
+        "source": "/ai • FAQ lines 396–409 in public text"
+      },
+      {
+        "finding": "The offer page connects the introductory CTA to multiple purchase choices. The free wording adds friction.",
+        "source": "/ → /ai → swiy.co or ai.hbaservices.com"
+      },
+      {
+        "finding": "The only directly rendered page was a verification screen. Its appearance does not describe the target design.",
+        "source": "HTTP 403 • Performing security verification"
+      },
+      {
+        "finding": "A dedicated community route provides a path beyond free videos. Hosting and booking links use other providers.",
+        "source": "/ai • youtube.com • mentoga.com"
+      },
+      {
+        "finding": "Course, masterclass and community links support exploration. Detailed free lessons also route to YouTube.",
+        "source": "/ai • YouTube Pro Academy • MasterClasses"
+      }
+    ],
+    "seo": [null, null, null, null, null, null, null, null, false, false],
+    "headers": [true, null, null, null, null, null, null, null, null, null],
+    "consent": [
+      "The challenge page was excluded. Its controls and requests cannot describe HBA’s site.",
+      "Challenge only. Site controls unverified. Public reader found /privacy-policy. Browser access unverified.",
+      "No interaction with the verification challenge."
+    ],
+    "seconds": 26.1,
+    "actions": [
+      {
+        "priority": "P1",
+        "url": "https://hbaservices.com/",
+        "criterion": 5,
+        "change": "State the qualifying hosting purchase beside the entry CTA. Link annual and lifetime alternatives on /ai.",
+        "impact": "High",
+        "effort": "Low",
+        "check": "Make the free-access condition clear before referral. Check onward clicks by option."
+      }
+    ]
+  },
+  {
+    "id": "zeesy",
+    "name": "Zeesy",
+    "url": "https://zeesy.pk/",
+    "model": "Jewellery retail",
+    "summary": "The product journey combines price, fit, delivery and customer evidence.",
+    "page": 36,
+    "scores": [8.7, 8, 9, 9.4, 8.7, 9.5, 9, 8.7, 9.3, 9.1, 9.2, 9.5, 9.5, 10, 5, null],
+    "evidence": [
+      {
+        "finding": "The brand and supporting line clarify the category quickly. The main headline is emotional and broadly applicable.",
+        "source": "Made to be Remembered. • Jewellery for every occasion."
+      },
+      {
+        "finding": "Occasions, bridal buyers and local payment eligibility create useful segments. The general promise spans many audiences.",
+        "source": "Bridal • Pakistan • international shopping"
+      },
+      {
+        "finding": "A strong product portrait, prominent category action and immediate delivery cues share the opening screen.",
+        "source": "Desktop • Explore Collections • New Arrivals"
+      },
+      {
+        "finding": "The sampled product identifies the pack choices, quantity, stock and buying action.",
+        "source": "/products/ring-size-adjuster • Single / Pack of Three / Pack of Four"
+      },
+      {
+        "finding": "Collection exploration has clear priority. Several sale and category routes compete above it.",
+        "source": "/collections/all-products • /collections/new-arrivals"
+      },
+      {
+        "finding": "The product lists an item price and delivery threshold. The store also explains the checkout currency.",
+        "source": "Rs. 350 • Rs. 5,000 threshold • Rs. 200 delivery • PKR"
+      },
+      {
+        "finding": "Product-level counts and a reviews destination provide specific reassurance, without verifying purchases.",
+        "source": "/products/ring-size-adjuster • 88 reviews • /pages/client-reviews"
+      },
+      {
+        "finding": "An eight-position gallery, material detail, dimensions and reviews support inspection. A fit demonstration would help.",
+        "source": "1 / 8 • 10cm • /products/ring-size-adjuster"
+      },
+      {
+        "finding": "Delivery, exchange exclusions, fitting and cross-border costs have explicit support routes.",
+        "source": "/pages/faqs • 3-day exchange • sale items excluded"
+      },
+      {
+        "finding": "Categories lead to a page with purchase options and delivery information. No order was placed.",
+        "source": "/collections/finger-rings • /products/ring-size-adjuster • Add to cart"
+      },
+      {
+        "finding": "Burgundy, ivory and gold support the portrait. The high-contrast button is readable above a compact service strip.",
+        "source": "Desktop • left-aligned copy • right portrait"
+      },
+      {
+        "finding": "Store, product selection, order tracking and physical outlet information form a direct retail path.",
+        "source": "/pages/track-your-order • /pages/contact"
+      },
+      {
+        "finding": "A journal, category pages, city guides and FAQs cover commercial and informational queries.",
+        "source": "/blogs/latest • /pages/artificial-jewellery-in-islamabad • /pages/faqs"
+      }
+    ],
+    "seo": [true, true, true, true, true, true, true, true, true, true],
+    "headers": [true, true, true, false, true, true, false, false, false, false],
+    "consent": [
+      "A TikTok pixel endpoint and a Google collection request appeared before choice. POST zeesy.pk/api/collect · 13.1s · HTTP 204 POST analytics.tiktok.com/api/v2/shopify_pixel · 28.9s · HTTP 200 · ×2 POST analytics.google.com/g/collect · 31.3s · attempt",
+      "No refusal control seen in this viewport. No dedicated notice link identified in the reviewed homepage controls. Further availability unverified.",
+      "No visible refusal was available in this sample. The choice outcome remains unverified."
+    ],
+    "seconds": 33.1,
+    "actions": [
+      {
+        "priority": "P1",
+        "url": "https://zeesy.pk/",
+        "criterion": 15,
+        "change": "Review platform controls for referrer and permissions policies. Test a script policy in report-only mode against checkout, payments and apps.",
+        "impact": "Medium",
+        "effort": "Medium",
+        "check": "Improve browser policy coverage while preserving retail functions. Validate returned headers and checkout tests."
+      }
+    ]
+  },
+  {
+    "id": "ghufran",
+    "name": "Ghufran Hasan",
+    "url": "https://ghufranhasan.com/",
+    "model": "LinkedIn conversion and community growth",
+    "summary": "The free review is easier to reach and the case examples are easier to inspect. The broader hero weakens the previous agency-specific promise.",
+    "page": 38,
+    "reviewed": "2027-01-01",
+    "scores": [9.2, 8.4, 9.1, 9.6, 9.4, 9.5, 4.5, 8, 9.4, 9.3, 9, 9.6, 9.3, 10, 8, 10],
+    "evidence": [
+      {
+        "finding": "The homepage covers enquiries, free sign-ups and paid memberships. The headline groups these outcomes under “conversions.”",
+        "source": "/ · “Turn LinkedIn visits into conversions.”"
+      },
+      {
+        "finding": "The audience now includes founders and community builders. The LinkedIn example on the proof page still addresses B2B agencies.",
+        "source": "/ · “For founders and community builders” · /proof#linkedin"
+      },
+      {
+        "finding": "The hero explains the email deliverable and profile-only option. Both links passed the mobile hit tests. Ten examples rotate.",
+        "source": "/#home · “Get my free review” · “See a sample review”"
+      },
+      {
+        "finding": "Buyer questions and delivery windows distinguish one observation, a recorded diagnosis and a page build.",
+        "source": "/pricing · 2–3 business days · about 10 business days"
+      },
+      {
+        "finding": "The hero, sample and Work review links led to the free review. The software brief has its own route.",
+        "source": "/free-audit · /#audit-examples · /work · /contact#development"
+      },
+      {
+        "finding": "The audit costs $300. The sprint starts at $1,200. Membership support beyond the page is priced separately.",
+        "source": "/pricing#review · #audit · #sprint"
+      },
+      {
+        "finding": "The previous 24K+ audience signal was absent from the sampled homepage text. Personal examples do not establish client outcomes.",
+        "source": "/work · /proof · personal work only"
+      },
+      {
+        "finding": "Six labelled scenarios, a mobile diagnosis and seven accessible screenshots show the decisions and limitations behind the work.",
+        "source": "/#audit-examples · /work · /proof#website"
+      },
+      {
+        "finding": "Three FAQ answers opened on mobile, covering Skool, required inputs and limits on promised outcomes.",
+        "source": "/#faq-question-5 · #faq-question-4 · #faq-question-2"
+      },
+      {
+        "finding": "The free review went from 14 required indicators to two. Selecting a paid service brought back the longer form. No enquiry was submitted.",
+        "source": "/free-audit · email · linkedinUrl · websiteUrl optional"
+      },
+      {
+        "finding": "The primary button and outlined sample link stayed clear of the privacy controls. The desktop navigation remains dense.",
+        "source": "360 × 800 · 390 × 844 · 430 × 932 · 1440 × 900"
+      },
+      {
+        "finding": "Visitors can request a review or join the newsletter on the website without relying on social platforms. Delivery was not tested.",
+        "source": "/free-audit · /#newsletters · /pricing"
+      },
+      {
+        "finding": "The resource index linked to the checklist and comparison study. Both public pages returned HTTP 200.",
+        "source": "/resources · /resources/linkedin-website-funnel-checklist · /linkedin-website-examples"
+      }
+    ],
+    "seo": [true, true, true, true, true, true, true, true, true, true],
+    "headers": [true, true, true, true, true, true, true, true, false, false],
+    "consent": [
+      "No matching collection attempt or cookie appeared in 42.71 seconds. All 23 requests went to ghufranhasan.com.",
+      "Reject / Accept / Customize · privacy notice and footer policy · /privacy · HTTP 200",
+      "Reject at 31.31s closed the panel. The only cookie stored was gh_consent. No further request appeared in the next 11.41 seconds."
+    ],
+    "seconds": 42.71,
+    "actions": [
+      {
+        "priority": "P1",
+        "url": "https://ghufranhasan.com/",
+        "criterion": 2,
+        "change": "Give agency visitors a headline about qualified enquiries and community builders a separate path to the Skool offer.",
+        "impact": "High",
+        "effort": "Low",
+        "check": "Compare qualified agency requests per eligible LinkedIn visit. Track community sign-ups separately."
+      },
+      {
+        "priority": "P1",
+        "url": "https://ghufranhasan.com/work",
+        "criterion": 8,
+        "change": "Replace the proposed layout on the Work page with the dated production retest, the three phone sizes and both links tested.",
+        "impact": "High",
+        "effort": "Low",
+        "check": "Report link reachability only. Keep personal work separate from client outcomes."
+      },
+      {
+        "priority": "P1",
+        "url": "https://ghufranhasan.com/free-audit",
+        "criterion": 10,
+        "change": "Keep the two-field path. Verify saving, confirmation, retries and paid-service routing on staging.",
+        "impact": "High",
+        "effort": "Medium",
+        "check": "Check delivery and compare confirmed requests and qualified enquiries over matched periods."
+      },
+      {
+        "priority": "P1",
+        "url": "https://ghufranhasan.com/pricing",
+        "criterion": 1,
+        "related": [2, 3],
+        "change": "Test an agency-specific headline alongside the sample review. Keep community growth separate and preserve the $300 audit and $1,200 sprint starting price.",
+        "impact": "High",
+        "effort": "Low",
+        "check": "Track qualified agency enquiries per LinkedIn visitor separately from membership sign-ups."
+      },
+      {
+        "priority": "P2",
+        "url": "https://ghufranhasan.com/",
+        "criterion": 3,
+        "change": "Test one static agency example against the rotating desktop examples. Keep the same two links and email promise.",
+        "impact": "Medium",
+        "effort": "Low",
+        "check": "Check whether agency readers understand the offer and can find the sample within five seconds."
+      },
+      {
+        "priority": "P2",
+        "url": "https://ghufranhasan.com/resources",
+        "criterion": 13,
+        "change": "Publish a guide that walks agency owners through a LinkedIn-to-enquiry diagnosis. Label any illustrative work and link to the sample and free review.",
+        "impact": "Medium",
+        "effort": "Medium",
+        "check": "Track visits from the guide to the sample and completed review requests."
+      }
+    ]
+  },
+  {
+    "id": "jannat",
+    "name": "Jannat Digital",
+    "url": "https://www.jannat.digital/",
+    "model": "LinkedIn management",
+    "summary": "The paid options are easy to distinguish. The free audit covers profile details more narrowly than the homepage promise suggests.",
+    "page": 46,
+    "endPage": 50,
+    "reviewed": "2027-01-01",
+    "scores": [9.3, 8.8, 9.2, 9.2, 8.8, 9.6, 8.6, 7.6, 9.1, 8.8, 9, 8.8, 7.2, 9, 2, null],
+    "evidence": [
+      {
+        "finding": "The headline names LinkedIn and qualified deals. The supporting line explains capture, outreach and email.",
+        "source": "Homepage H1 · “Pipeline as a Service on LinkedIn that turns attention into qualified deals”"
+      },
+      {
+        "finding": "The plan cards distinguish founders, B2B operators and teams. Visitors need to reach those cards to see which stage fits.",
+        "source": "/#offer · Core Pipeline / Growth Pipeline / Full-Stack PaaS"
+      },
+      {
+        "finding": "A prominent button leads to pricing. The 15-minute input claim suggests a low time commitment without specifying how often it is needed.",
+        "source": "/ · “Explore pipeline packages” · 15 minutes · message or email"
+      },
+      {
+        "finding": "Core covers lead capture and email. Growth adds research and Full-Stack adds lead handoff. Posting volume is less clear.",
+        "source": "/#offer · 30-day sequence · one month of Sales Navigator in Growth and above"
+      },
+      {
+        "finding": "The three hero links reached monthly plans, a free audit and a one-time revamp.",
+        "source": "/#offer · “Get a Free Pipeline Audit →” · /linkedin-audit · /#revamp"
+      },
+      {
+        "finding": "The paid buttons repeat the fees. The profile upgrade is a one-time purchase, separate from the monthly plans.",
+        "source": "/#revamp · $297 once · /#offer · $1,697 / $2,197 / $2,497 per month"
+      },
+      {
+        "finding": "A named recommendation describes profile and banner work. The identities and reported results were not independently verified.",
+        "source": "/ · Client Success Stories · recommendations and named roles"
+      },
+      {
+        "finding": "Profile designs and three analytics screenshots show examples of work. No linked case connected the charts to a specific change and qualified deals.",
+        "source": "/ · Visual Evidence · Content performance / Engagement / Track performance"
+      },
+      {
+        "finding": "Two FAQ answers explained plan selection and research access. The audit FAQ gave a delivery window, but cancellation terms required a separate visit.",
+        "source": "/linkedin-audit · 24–48 hours · /refund §4 · seven days before the next invoice"
+      },
+      {
+        "finding": "The audit showed three inputs and a visible submit button on mobile. The 15 checks focus on the profile, while the entry link promises a broader pipeline review.",
+        "source": "/linkedin-audit · first name, email and LinkedIn profile URL"
+      },
+      {
+        "finding": "The middle plan stands out on desktop. Three columns become one long stack of features on mobile.",
+        "source": "/#offer · 1440 × 900 and 360 × 800"
+      },
+      {
+        "finding": "The website hosts its audit form, offer and resource pages. Checkout links lead to Whop, and the articles open on LinkedIn.",
+        "source": "/linkedin-audit · /resources · whop.com/checkout/ · linkedin.com/pulse/"
+      },
+      {
+        "finding": "The toolkit discloses affiliate links. The sitemap includes a funnel service page, but all six article links lead off-site.",
+        "source": "/resources · /funnel-design · /sitemap.xml"
+      }
+    ],
+    "seo": [true, true, true, true, true, true, false, true, true, true],
+    "headers": [true, false, false, false, false, true, false, false, false, false],
+    "consent": [
+      "At 18.19 seconds the browser attempted requests to analytics.google.com/g/collect, stats.g.doubleclick.net/g/collect and www.google.com.pk/ads/ga-audiences.",
+      "The footer linked to a cookie notice at /privacy (HTTP 200). No refusal control was visible at the sampled times. Dismissing a promotion was not a consent decision.",
+      "At 430 × 932, the same paths appeared at 18.33 seconds. No refusal control appeared in the 53.34-second session, so post-refusal behaviour remains unverified. The requests alone do not establish ad use or legal compliance."
+    ],
+    "seconds": 53.13,
+    "actions": [
+      {
+        "priority": "P1",
+        "url": "https://www.jannat.digital/linkedin-audit",
+        "criterion": 4,
+        "related": [10],
+        "change": "Align the audit link with what the checklist covers. State that the visitor gets 15 LinkedIn profile checks by email in 24–48 hours.",
+        "impact": "High",
+        "effort": "Low",
+        "check": "Compare qualified requests and scope questions per 100 visits."
+      },
+      {
+        "priority": "P1",
+        "url": "https://www.jannat.digital/#offer",
+        "criterion": 4,
+        "related": [9],
+        "change": "Show posting frequency and reply coverage for each plan. Put the seven-day cancellation deadline beside recurring prices and link to the refund policy.",
+        "impact": "High",
+        "effort": "Low",
+        "check": "Check whether buyers can find the deadline and choose a suitable plan."
+      },
+      {
+        "priority": "P1",
+        "url": "https://www.jannat.digital/",
+        "criterion": 8,
+        "change": "Pair one analytics chart with a permissioned example covering the starting point, intervention, period, source and limits.",
+        "impact": "High",
+        "effort": "Medium",
+        "check": "Distinguish engagement from verified sales opportunities."
+      },
+      {
+        "priority": "P1",
+        "url": "https://www.jannat.digital/",
+        "criterion": 15,
+        "change": "Review browser policy support with the hosting provider. Stage changes before enforcing them on the final document.",
+        "impact": "High",
+        "effort": "Medium",
+        "check": "Retest the embedded form and Whop handoff alongside the final response."
+      },
+      {
+        "priority": "P2",
+        "url": "https://www.jannat.digital/resources",
+        "criterion": 13,
+        "related": [14],
+        "change": "Host a worked profile checklist, connect it to the free audit and add structured data that matches visible service information.",
+        "impact": "Medium",
+        "effort": "Medium",
+        "check": "Check discovery files, parsed markup and clicks through to the audit."
+      },
+      {
+        "priority": "P2",
+        "url": "https://www.jannat.digital/#offer",
+        "criterion": 5,
+        "related": [11],
+        "change": "Summarise the three monthly plans above the stacked mobile cards with prices, differences and links. Keep the $297 upgrade separate.",
+        "impact": "Medium",
+        "effort": "Low",
+        "check": "At 360px, check whether readers can compare fees without losing context."
+      }
+    ]
+  },
+  {
+    "id": "hi-five-gems",
+    "name": "Hi Five Gems",
+    "url": "https://highfivegemsofficial.com/",
+    "model": "Branding agency",
+    "summary": "The agency explains what it builds and leads readers from its guides to relevant services. The enquiry form loses the selected service, and the case-study link opens reviews rather than a project.",
+    "page": 51,
+    "endPage": 55,
+    "reviewed": "2027-01-02",
+    "scores": [9.1, 7.8, 9, 8.3, 7.4, 5.4, 8.2, 5.8, 8.2, 7.2, 8.7, 8.3, 9.4, 10, 3, null],
+    "evidence": [
+      {
+        "finding": "The headline explains that the agency builds brands from scratch. Existing businesses learn about rebranding further down.",
+        "source": "Homepage H1 · Branding Agency That Builds Brands From Scratch"
+      },
+      {
+        "finding": "Startups are named early. The FAQs also address SaaS and e-commerce buyers without matching their stage to a specific engagement.",
+        "source": "Home · FAQs 1–2 · /services/ · first FAQ"
+      },
+      {
+        "finding": "Both hero links were reachable across four screen sizes. The main button did not say it would open a calendar.",
+        "source": "Home · Build Your Brand With Us · Explore Our Services"
+      },
+      {
+        "finding": "Twelve service cards describe individual deliverables. Buyers can choose one service or a broader project, but timelines and limits are harder to compare.",
+        "source": "/services/ · Brand Audit · LinkedIn Branding & Ghostwriting"
+      },
+      {
+        "finding": "The hero led to booking and services. A later invitation returned to the top of the page, and the footer contact link pointed to another domain.",
+        "source": "Home · brand strategy button · Company footer links"
+      },
+      {
+        "finding": "The agency promises a price before work starts. The reviewed pages showed neither a starting fee nor a timeframe for an estimate.",
+        "source": "/services/ · /contact-us/"
+      },
+      {
+        "finding": "Named reviews describe work such as script research. The growth claim near the hero did not identify a period, sample or definition. Results were not verified.",
+        "source": "Home · growth claim · /#case-studies"
+      },
+      {
+        "finding": "The case-study link opened a testimonial slider with 20 slide elements and no project links. Buyers could not inspect the starting point, work or results.",
+        "source": "/#case-studies · Client Feedback · 390 × 844 and 1440 × 900"
+      },
+      {
+        "finding": "Nine homepage FAQs and three service FAQs address process, platforms, existing brands and buying one service. Timing remains unclear.",
+        "source": "Home · FAQ 8 expanded · /services/ · FAQs 1–3"
+      },
+      {
+        "finding": "Booking reached Calendly. Choosing LinkedIn branding on mobile opened a generic enquiry form with three required fields and no visible service selection.",
+        "source": "/services/ → /contact-us/ · 390 × 844"
+      },
+      {
+        "finding": "The illustration and contrasting actions kept the main choice clear. The page body extended 5 px beyond each phone viewport, and the footer described unrelated AI resources.",
+        "source": "Home · 360, 390 and 430 px · footer"
+      },
+      {
+        "finding": "The agency hosts its blog and form, while Calendly handles scheduling. The header contact link stayed on site but its footer counterpart did not.",
+        "source": "/blog/ · /contact-us/ · footer destination: agentiveaiagents.com/contact-us/"
+      },
+      {
+        "finding": "The SaaS branding guide connects positioning advice to the agency’s own service and contact pages. The post sitemap listed 132 URLs.",
+        "source": "/blog/ · /top-branding-strategies-for-saas-companies/ · /post-sitemap.xml"
+      }
+    ],
+    "seo": [true, true, true, true, true, true, true, true, true, true],
+    "headers": [true, false, true, false, false, false, false, true, false, false],
+    "consent": [
+      "The desktop browser requested the Google tag at 7.93 seconds and sent a Google Analytics collection request at 24.33 seconds, before any choice.",
+      "The privacy label was plain text on five pages. No refusal control was visible, so a post-refusal test was not possible. Calendly showed separate controls in a booking session.",
+      "At 430 × 932 an analytics request appeared at 24.32 seconds without interaction. Both sessions ended with _ga and _ga_FCSXB79CKR cookies. These observations alone do not establish compliance."
+    ],
+    "seconds": 46.9,
+    "actions": [
+      {
+        "priority": "P0",
+        "url": "https://highfivegemsofficial.com/",
+        "criterion": 5,
+        "related": [10],
+        "change": "Link the brand strategy button to the contact form with the topic selected. Use “Discuss my brand strategy” and keep booking separate.",
+        "impact": "High",
+        "effort": "Low",
+        "check": "Verify the destination on desktop and all three phone sizes."
+      },
+      {
+        "priority": "P0",
+        "url": "https://highfivegemsofficial.com/contact-us/",
+        "criterion": 5,
+        "related": [12],
+        "change": "Point the footer to the local About and Contact pages. Verify the intended recipients, then use mailto: and wa.me for direct contact.",
+        "impact": "High",
+        "effort": "Low",
+        "check": "Check where each link opens without sending a message."
+      },
+      {
+        "priority": "P1",
+        "url": "https://highfivegemsofficial.com/services/",
+        "criterion": 4,
+        "related": [10],
+        "change": "Carry each service into an editable topic field. Allow visitors who open Contact directly to start without a selection.",
+        "impact": "High",
+        "effort": "Medium",
+        "check": "Test all 12 cards and direct entry. Compare starts and completions by service."
+      },
+      {
+        "priority": "P1",
+        "url": "https://highfivegemsofficial.com/#case-studies",
+        "criterion": 7,
+        "related": [8],
+        "change": "Label the slider “Client reviews” until buyers can inspect a project shared with permission. Explain or remove the aggregate growth claim.",
+        "impact": "High",
+        "effort": "Medium",
+        "check": "Confirm that each project documents the brief, work, timeframe and source of every result."
+      },
+      {
+        "priority": "P1",
+        "url": "https://highfivegemsofficial.com/services/",
+        "criterion": 6,
+        "related": [9],
+        "change": "Show a confirmed starting fee or range, what changes it and when a buyer can expect a quote.",
+        "impact": "High",
+        "effort": "Low",
+        "check": "Ask buyers to find the price basis and timing before making contact."
+      },
+      {
+        "priority": "P1",
+        "url": "https://highfivegemsofficial.com/",
+        "criterion": 15,
+        "change": "Review transport, content type, framing and referrer policies with the host. Trial script restrictions in report-only mode and check integration requirements.",
+        "impact": "Medium",
+        "effort": "Medium",
+        "check": "Retest the final page, form, carousel and calendar before enforcement."
+      },
+      {
+        "priority": "P2",
+        "url": "https://highfivegemsofficial.com/",
+        "criterion": 11,
+        "change": "Constrain the two wide phone sections, limit clipping to the slider and replace the unrelated footer text with an agency summary.",
+        "impact": "Medium",
+        "effort": "Low",
+        "check": "Compare body and screen widths and recheck the navigation, slider and hero buttons."
+      }
+    ]
+  }
+]

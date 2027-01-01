@@ -37,7 +37,7 @@ const validTimelines = new Set<string>(improvementTimelines)
 const validImplementationBudgets = new Set<string>(implementationBudgets)
 const validEngagementIntents = new Set<string>([
   ...engagementIntents,
-  ...enquiryOptions.map((option) => option.label),
+  ...enquiryOptions.map((option) => option.storageLabel),
 ])
 
 const isValidEmail = (email: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
@@ -88,7 +88,7 @@ export async function POST(request: NextRequest) {
 
     if (honeypot) {
       return NextResponse.json(
-        { message: 'Your Funnel Review application has been received.' },
+        { message: 'Your request has been received.' },
         { status: 201 }
       )
     }
@@ -155,12 +155,12 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    const explicitOffer = enquiryOptions.find((option) => option.label === engagementIntent)
+    const explicitOffer = enquiryOptions.find((option) => option.storageLabel === engagementIntent)
     if (explicitOffer && !budgetsForIntent(explicitOffer.value).includes(implementationBudget)) {
       return NextResponse.json(
         {
           error:
-            'Choose a budget matching the selected paid service, or switch to the Free Funnel Review.',
+            'Choose a budget matching the selected paid service, or switch to the free review.',
         },
         { status: 400 }
       )
@@ -185,8 +185,7 @@ export async function POST(request: NextRequest) {
       whatTried,
     })
 
-    const requestedOffer =
-      enquiryOptions.find((option) => option.label === engagementIntent) ?? enquiryOptions[0]
+    const requestedOffer = explicitOffer ?? enquiryOptions[0]
     const leadContext = buildLeadContext(body.signals, request.headers)
     const fromEmail = cleanEnvValue(process.env.RESEND_FROM_EMAIL)
     let emailsSent = false

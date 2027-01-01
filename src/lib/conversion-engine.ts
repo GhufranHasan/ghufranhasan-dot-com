@@ -1,3 +1,4 @@
+import { CTA } from '@/config/cta'
 import type { VisitorSignal } from '@/lib/activity-tracker'
 import { enquiryLinks, projectBriefUrl } from '@/data/enquiries'
 import { SKOOL_SERVICES_URL } from '@/data/community'
@@ -53,7 +54,7 @@ export function recommendAction(signal: VisitorSignal | null): ConversionAction 
       segment: 'funnel',
       intent: 'audit',
       title: 'Want a deeper diagnosis first?',
-      description: 'The $300 recorded audit prioritises the copy, CTA and trust gaps to address.',
+      description: 'The $300 Starter Audit prioritises the copy, CTA and trust gaps to address.',
       label: 'Request the $300 Audit',
       href: enquiryLinks.audit,
       secondaryLabel: 'See audit scope',
@@ -72,8 +73,8 @@ export function recommendAction(signal: VisitorSignal | null): ConversionAction 
       intent: 'review',
       title: 'Find one practical next step',
       description:
-        'A free funnel review flags one visible obstacle, without committing you to a build.',
-      label: 'Request Free Funnel Review',
+        'A free review flags one visible obstacle, without committing you to a build.',
+      label: CTA.freeReview.label,
       href: enquiryLinks.review,
       secondaryLabel: 'Try the checklist',
       secondaryHref: '/resources/linkedin-website-funnel-checklist',

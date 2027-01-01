@@ -121,7 +121,7 @@ test('intake reports API errors and redirects only after a confirmed save', asyn
   await page.route('**/api/audit-requests', (route) => route.fulfill({
     status: 503, contentType: 'application/json', body: '{"error":"Please try again in a moment."}',
   }))
-  const submit = page.getByRole('button', { name: 'Request My Conversion Audit', exact: true })
+  const submit = page.getByRole('button', { name: 'Request my Starter Audit', exact: true })
   await submit.click()
   await expect(page.locator('form [role="alert"]')).toContainText('Please try again')
   await expect(page).toHaveURL(/\/free-audit\?intent=audit$/)

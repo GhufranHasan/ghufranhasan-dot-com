@@ -1,5 +1,6 @@
 'use client'
 
+import { CTA } from '@/config/cta'
 import { useState, useEffect } from 'react'
 import { usePathname } from 'next/navigation'
 import { ClipboardCheck, X } from 'lucide-react'
@@ -43,12 +44,12 @@ export default function StickyCTA() {
       <div className="bg-linear-to-r from-purple-900 to-purple-950 border border-orange-500/30 rounded-xl p-3 shadow-glow backdrop-blur-sm">
         <div className="flex items-center gap-2">
           <Button
-            href="/free-audit#request-audit"
+            href={CTA.freeReview.href}
             variant="primary"
             className="flex-1 whitespace-nowrap"
           >
             <ClipboardCheck size={16} />
-            Request Free Review
+            {CTA.freeReview.label}
           </Button>
           <button
             onClick={() => setIsVisible(false)}

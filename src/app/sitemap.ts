@@ -15,7 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/free-audit', modified: '2026-12-28', priority: 0.9 },
     { path: '/pricing', modified: '2026-12-28', priority: 0.85 },
     { path: '/process', modified: '2026-12-27', priority: 0.8 },
-    { path: '/work', modified: '2026-12-28', priority: 0.8 },
+    { path: '/work', modified: '2027-01-01', priority: 0.8 },
     { path: '/proof', modified: personalRebuild.updated, priority: 0.8 },
     { path: '/about', modified: '2026-12-27', priority: 0.8 },
     { path: '/contact', modified: '2026-12-27', priority: 0.8 },

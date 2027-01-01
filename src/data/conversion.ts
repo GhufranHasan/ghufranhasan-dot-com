@@ -1,12 +1,11 @@
+import { CTA } from '@/config/cta'
+
 export const hero = {
   audience: 'For founders and community builders',
-  headline: 'Turn LinkedIn visits into conversions.',
+  headline: 'Turn LinkedIn attention into qualified enquiries.',
   summary:
-    'I build bridge websites that turn LinkedIn attention into qualified enquiries, free Skool sign-ups or paid memberships.',
-  review: 'Get one reason visitors hesitate and one practical fix by email.',
-  primary: 'Get my free review',
-  secondary: 'See a sample review',
-  note: 'No call required. No website yet? I can review your profile alone.',
+    'I build conversion-focused websites that guide LinkedIn visitors toward project enquiries and community memberships.',
+  note: 'One practical fix by email. No call required. No website needed.',
 }
 
 export const pricing = {
@@ -22,7 +21,6 @@ export const sample = {
   title: 'Where the message changes',
   disclosure:
     'This is a copy exercise. Neither version was run with live traffic. The buttons are example text.',
-  cta: 'Review my LinkedIn journey',
 }
 
 export const reviewExamples = [
@@ -94,12 +92,11 @@ export const personal = {
   before:
     'In a fresh browser at 360 × 800, the privacy panel covered the centres of both hero links. At 390 × 844 it covered the sample link. Both were clear at 430 × 932.',
   after:
-    'Place the privacy choices below the hero in the document. Keep both links and all three choices available before anyone makes a selection.',
+    'On the live homepage, “Get my free review” and “See a sample review” passed all five tap checks each at 360 × 800, 390 × 844 and 430 × 932. Visitors could scroll to Reject, Accept and Customize before choosing.',
   method:
-    'The 28 December 2026 review checked which element received a tap at the centre of each link. The comparison is a layout test on my own page and a local implementation. It measures access to the links only.',
+    'On December 28, 2026, the review checked the centre of each link. On January 1, 2027, fresh browser sessions tested the centre and four points near the edges of each link before a privacy choice. This checked reachability only. No form was submitted.',
   disclosure:
     'Personal implementation work. No client project, A/B test or measured change in enquiries.',
-  cta: 'Get my free review',
   detail: 'Inspect the personal rebuild',
   research: 'Independent public-page research',
   researchBody:
@@ -116,7 +113,7 @@ export const intake = {
   linkedinUrl: 'LinkedIn profile URL',
   websiteUrl: 'Website URL (optional)',
   hint: 'No website yet? Leave this blank for a profile-only review.',
-  submit: 'Request my review',
+  submit: CTA.freeReview.submitLabel,
   busy: 'Sending your request…',
   notice:
     'I’ll use these details to review your request and reply by email. No newsletter sign-up.',

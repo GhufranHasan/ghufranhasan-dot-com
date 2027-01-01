@@ -1,3 +1,4 @@
+import { CTA } from '@/config/cta'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import Breadcrumbs from '@/components/ui/Breadcrumbs'
@@ -5,7 +6,6 @@ import ServiceQuestions from '@/components/sections/ServiceQuestions'
 import { faqItem } from '@/data/faqs'
 import CookieBanner from '@/components/CookieBanner'
 import { personal } from '@/data/conversion'
-import { enquiryLinks } from '@/data/enquiries'
 import { createPageMetadata } from '@/lib/seo/metadata'
 
 export const metadata = createPageMetadata({
@@ -40,21 +40,21 @@ export default function WorkPage() {
           <CookieBanner contained />
           <div className="mt-8 grid gap-6 md:grid-cols-2">
             <section className="rounded-lg border border-white/15 bg-purple-950/55 p-6">
-              <h2 className="text-2xl font-bebas">Before · Live observation</h2>
+              <h2 className="text-2xl font-bebas">Before · December 28, 2026</h2>
               <p className="mt-4 leading-7 text-white/80">{personal.before}</p>
             </section>
             <section className="rounded-lg border border-orange-400/40 bg-orange-500/10 p-6">
-              <h2 className="text-2xl font-bebas text-orange-300">After · Proposed layout</h2>
+              <h2 className="text-2xl font-bebas text-orange-300">Live retest · January 1, 2027</h2>
               <p className="mt-4 leading-7 text-white/80">{personal.after}</p>
             </section>
           </div>
           <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
             <Link
               data-work-review
-              href={enquiryLinks.review}
+              href={CTA.freeReview.href}
               className="inline-flex min-h-12 items-center gap-2 rounded-lg bg-orange-500 px-5 py-3 font-semibold text-purple-950 hover:bg-orange-600"
             >
-              {personal.cta} <ArrowRight size={17} aria-hidden="true" />
+              {CTA.freeReview.label} <ArrowRight size={17} aria-hidden="true" />
             </Link>
             <Link
               href="/proof"

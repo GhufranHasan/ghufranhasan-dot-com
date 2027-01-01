@@ -1,9 +1,9 @@
+import { CTA } from '@/config/cta'
 import Link from 'next/link'
 import { ArrowRight, FileSearch } from 'lucide-react'
 import AuditCarousel from './AuditCarousel'
 import SectionBadge from '@/components/ui/SectionBadge'
 import { sample } from '@/data/conversion'
-import { enquiryLinks } from '@/data/enquiries'
 
 export default function AuditExamples() {
   return (
@@ -21,10 +21,10 @@ export default function AuditExamples() {
         <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
           <Link
             data-example-link
-            href={enquiryLinks.review}
+            href={CTA.freeReview.href}
             className="inline-flex min-h-12 items-center gap-2 rounded-lg bg-orange-500 px-5 py-3 font-semibold text-purple-950 hover:bg-white"
           >
-            {sample.cta} <ArrowRight size={17} aria-hidden="true" />
+            {CTA.freeReview.label} <ArrowRight size={17} aria-hidden="true" />
           </Link>
           <Link href="/work" className="inline-flex min-h-11 items-center gap-2 text-white/85 hover:text-orange-500">
             See my own website review <ArrowRight size={17} aria-hidden="true" />

@@ -1,3 +1,4 @@
+import { CTA } from '@/config/cta'
 import Link from 'next/link'
 import { ArrowRight, Linkedin } from 'lucide-react'
 import JsonLd from '@/components/JsonLd'
@@ -5,7 +6,6 @@ import ResourcePageHeader from '@/components/resources/ResourcePageHeader'
 import ServiceQuestions from '@/components/sections/ServiceQuestions'
 import { faqItem } from '@/data/faqs'
 import { createPageMetadata, personId, siteUrl } from '@/lib/seo/metadata'
-import { enquiryLinks } from '@/data/enquiries'
 import { SKOOL_SERVICES_URL } from '@/data/community'
 
 export const metadata = createPageMetadata({
@@ -79,10 +79,10 @@ export default function LinkedInLeadGenerationPage() {
         imageAlt="Conceptual 3D LinkedIn profile connected to a website and enquiry path."
       >
         <Link
-          href={enquiryLinks.review}
+          href={CTA.freeReview.href}
           className="inline-flex min-h-12 items-center gap-2 rounded-lg bg-orange-500 px-5 py-3 font-semibold text-purple-950 hover:bg-orange-600"
         >
-          Request Free Review <ArrowRight size={17} aria-hidden="true" />
+          {CTA.freeReview.label} <ArrowRight size={17} aria-hidden="true" />
         </Link>
       </ResourcePageHeader>
       <section className="texture-dots neon-purple py-14 md:py-20">

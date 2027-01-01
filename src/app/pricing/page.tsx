@@ -7,14 +7,14 @@ import { faqItem } from '@/data/faqs'
 import { createPageMetadata } from '@/lib/seo/metadata'
 
 export const metadata = createPageMetadata({
-  title: 'Funnel Audit & Landing Page Pricing',
+  title: 'Starter Audit & Conversion Sprint Pricing',
   description:
-    'Compare a free funnel review, a $300 recorded audit and a LinkedIn landing page sprint starting from $1,200. Custom development is quoted separately.',
+    'Compare the free review, $300 Starter Audit and Conversion Sprint from $1,200. Custom Development is quoted separately.',
   path: '/pricing',
 })
 
 const pricingQuestions = [
-  faqItem('Services', 'Does the $300 audit include implementation?',
+  faqItem('Services', 'Does the $300 Starter Audit include implementation?',
     'No. It includes a recorded diagnosis, suggested copy and CTA changes, and prioritised fixes. The page build is a separate sprint from $1,200.'),
   faqItem('Process', 'When does the sprint timeline start?',
     'Plan for about 10 business days once scope, access and materials are ready. Extra pages, custom software and larger integrations require a separate estimate.'),

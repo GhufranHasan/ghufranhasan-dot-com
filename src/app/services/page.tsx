@@ -1,3 +1,4 @@
+import { CTA } from '@/config/cta'
 import PainAgitation from '@/components/sections/PainAgitation'
 import FitCheck from '@/components/sections/FitCheck'
 import Link from 'next/link'
@@ -14,7 +15,7 @@ export const metadata = createPageMetadata({
 const services = [
   {
     icon: Code2,
-    title: 'Build a website or web app',
+    title: CTA.development.label,
     text: 'Next.js and React development for startup websites, SaaS MVPs and client portals, with PostgreSQL and Supabase where needed.',
     scope: 'Custom scope and estimate. No LinkedIn profile required.',
     href: '/nextjs-developer',
@@ -30,7 +31,7 @@ const services = [
   },
   {
     icon: Route,
-    title: 'Build a conversion landing page',
+    title: CTA.sprint.label,
     text: 'I build and track one page for your main offer. For a Skool community, it previews the member experience and directs visitors to your free or paid tier.',
     scope: 'Starts from $1,200. About 10 business days after inputs are ready.',
     href: '/linkedin-website-funnel',
@@ -100,10 +101,10 @@ export default function ServicesPage() {
               Work index
             </Link>
             <Link
-              href="/pricing"
+              href={CTA.pricing.href}
               className="inline-flex min-h-11 items-center text-orange-300 hover:underline"
             >
-              Conversion pricing
+              {CTA.pricing.label}
             </Link>
           </div>
         </div>

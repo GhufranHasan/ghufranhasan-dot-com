@@ -3,14 +3,17 @@ import { useEffect, useRef, useState } from 'react'
 export default function useExampleCarousel(count: number, delay: number) {
   const root = useRef<HTMLDivElement>(null)
   const [index, setIndex] = useState(0)
-  const [paused, setPaused] = useState(false)
+  const [paused, setPaused] = useState(true)
   const [reducedMotion, setReducedMotion] = useState(false)
   const [hovered, setHovered] = useState(false)
   const playing = !paused && !reducedMotion
 
   useEffect(() => {
     const preference = window.matchMedia('(prefers-reduced-motion: reduce)')
-    const update = () => setReducedMotion(preference.matches)
+    const update = () => {
+      setReducedMotion(preference.matches)
+      if (preference.matches) setPaused(true)
+    }
     update()
     preference.addEventListener('change', update)
     return () => preference.removeEventListener('change', update)

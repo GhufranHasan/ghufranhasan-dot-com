@@ -1,3 +1,4 @@
+import { CTA } from '@/config/cta'
 import Link from 'next/link'
 import { ArrowRight, BadgeDollarSign } from 'lucide-react'
 import SectionBadge from '@/components/ui/SectionBadge'
@@ -21,7 +22,7 @@ export default function Packages({ detailed = false }: { detailed?: boolean }) {
           <Breadcrumbs
             items={[
               { label: 'Home', href: '/' },
-              { label: 'Pricing', href: '/pricing' },
+              { label: CTA.pricing.shortLabel, href: CTA.pricing.href },
             ]}
           />
         )}
@@ -90,12 +91,12 @@ export default function Packages({ detailed = false }: { detailed?: boolean }) {
           </div>
         </details>
         <Link
-          href={detailed ? '/nextjs-developer' : '/pricing'}
+          href={detailed ? CTA.development.href : CTA.pricing.href}
           className="mt-4 inline-flex min-h-11 items-center gap-2 text-orange-300 hover:underline"
         >
           {detailed
             ? 'Building an app? Development has a separate project estimate.'
-            : 'Compare scope, inputs and timing'}
+            : CTA.pricing.label}
           <ArrowRight size={17} aria-hidden="true" className="shrink-0" />
         </Link>
       </div>

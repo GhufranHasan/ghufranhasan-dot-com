@@ -1,3 +1,4 @@
+import { CTA } from '@/config/cta'
 import Link from 'next/link'
 import Image from 'next/image'
 import LeadMagnet from '@/components/sections/LeadMagnet'
@@ -9,16 +10,16 @@ import { CookieSettingsButton } from '@/components/CookieBanner'
 
 const services = [
   { label: 'Problem', href: '/services#problem' },
-  { label: 'Sample review', href: '/#audit-examples' },
+  { label: CTA.sampleReview.shortLabel, href: CTA.sampleReview.href },
   { label: 'Proof', href: '/proof' },
   { label: 'Services', href: '/services' },
-  { label: 'Development', href: '/nextjs-developer' },
+  { label: CTA.development.label, href: CTA.development.href },
   { label: 'LinkedIn Services', href: '/linkedin-lead-generation' },
-  { label: 'Skool growth', href: SKOOL_SERVICES_URL },
+  { label: 'Skool Growth', href: SKOOL_SERVICES_URL },
   { label: 'Process', href: '/process' },
   { label: 'Work', href: '/work' },
   { label: 'About', href: '/about' },
-  { label: 'Pricing', href: '/pricing' },
+  { label: CTA.pricing.shortLabel, href: CTA.pricing.href },
   { label: 'FAQ', href: '/faq' },
   { label: 'Contact', href: '/contact' },
 ]
@@ -31,7 +32,7 @@ const resources = [
   { label: 'LinkedIn Profile Optimization', href: '/linkedin-profile-optimization' },
   { label: 'CTA Funnel Clarity', href: '/cta-funnel-clarity' },
   { label: 'Website Comparison Study', href: '/linkedin-website-examples' },
-  { label: 'Free Funnel Review', href: '/free-audit' },
+  { label: CTA.freeReview.shortLabel, href: CTA.freeReview.href },
 ]
 
 export default async function Footer() {

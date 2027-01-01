@@ -31,11 +31,16 @@ export type WebsiteScores = {
   overall: number
 }
 
-export const rankingUpdatedDate = 'December 27, 2026'
-export const rankingUpdatedIsoDate = '2026-12-27'
+export const rankingUpdatedDate = 'January 2, 2027'
+export const rankingUpdatedIsoDate = '2027-01-02'
+export const peerReviewDate = 'December 28, 2026'
+export const peerReviewIsoDate = '2026-12-28'
+// Page 45 of the January retest: the original scores in rubric order.
+export const previousGhufranScores = [9.5, 9.7, 8.4, 9.2, 8.2, 9.5, 4.8, 6.5, 9, 7, 8.1, 9.4, 9.3, 10, 8, 10]
+export const technicalSnapshotDate = '2026-12-27'
 export const conversionBaselineDate = 'July 14, 2026'
 
-export const websiteExamples: WebsiteExample[] = [
+export const archivedExamples: WebsiteExample[] = [
   {
     name: 'Link Up by Jasmin',
     reviewId: 'link-up',

@@ -1,3 +1,4 @@
+import { CTA } from '@/config/cta'
 import Link from 'next/link'
 import { ArrowRight, CalendarDays, Focus, MousePointerClick, PanelsTopLeft, Tag, Target } from 'lucide-react'
 import SectionBadge from '@/components/ui/SectionBadge'
@@ -24,7 +25,7 @@ export default function Services() {
   return (
     <section id="services" aria-labelledby="sprint-title" className="texture-dots neon-purple scroll-mt-24 border-y border-white/10 py-14 md:py-20">
       <div className="container-custom">
-        <SectionBadge icon={Focus}>Conversion sprint</SectionBadge>
+        <SectionBadge icon={Focus}>{CTA.sprint.label}</SectionBadge>
         <div className="mt-5 grid items-end gap-5 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
           <h2 id="sprint-title" className="max-w-xl font-bebas text-4xl leading-tight font-medium text-balance text-white md:text-5xl">
             From a LinkedIn visit to <em className="text-orange-500">one clear action.</em>

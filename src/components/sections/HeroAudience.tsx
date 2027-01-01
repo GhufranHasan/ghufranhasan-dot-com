@@ -1,7 +1,7 @@
 'use client'
 
 import {
-  ArrowDown, Camera, Clapperboard, CodeXml, Fingerprint, Globe, Linkedin, Megaphone,
+  ArrowDown, ArrowLeft, ArrowRight, Camera, ChevronDown, Clapperboard, CodeXml, Fingerprint, Globe, Linkedin, Megaphone,
   Palette, Pause, PenLine, PenTool, Play, Smartphone, TextQuote, Users,
 } from 'lucide-react'
 import useExampleCarousel from './useExampleCarousel'
@@ -84,102 +84,97 @@ export default function HeroAudience() {
     useExampleCarousel(examples.length, 10_000)
 
   const toggleLabel = playing ? 'Pause examples' : 'Play examples'
+  const button = 'grid size-11 shrink-0 cursor-pointer place-items-center rounded-full border border-white/25 text-white hover:border-orange-500 hover:text-orange-500 focus-visible:outline-2 focus-visible:outline-offset-2 motion-safe:transition-colors'
+  const Icon = examples[index].icon
 
   return (
-    <div
-      ref={root}
-      role="group"
-      aria-roledescription="carousel"
-      aria-label="Visitor path: LinkedIn Profile to Bridge Website to Skool Community"
-      onPointerEnter={(event) => setHovered(event.pointerType === 'mouse')}
-      onPointerLeave={() => setHovered(false)}
-      onFocus={(event) => {
-        if (event.target.matches(':focus-visible') && !event.currentTarget.contains(event.relatedTarget)) {
-          setPaused(true)
-        }
-      }}
-      className="mx-auto w-full min-w-0 max-w-2xl border-t border-white/15 pt-7 min-[881px]:border-t-0 min-[881px]:border-l min-[881px]:pt-0 min-[881px]:pl-8 xl:pl-12"
-    >
-      {/* Overlap the examples so the longest pair determines the height before hydration. */}
-      <div className="grid gap-y-5" aria-live={playing ? 'off' : 'polite'} aria-atomic="true">
-        {examples.map(({ role, icon: Icon, headline, hook, invitation }, i) => (
-          <div
-            key={role}
-            role="group"
-            aria-roledescription="slide"
-            aria-label={`${i + 1} of ${examples.length}`}
-            aria-hidden={i !== index}
-            className="col-start-1 row-start-1 row-end-5 grid grid-rows-subgrid gap-y-5 aria-hidden:pointer-events-none aria-hidden:opacity-0 aria-hidden:select-none motion-safe:transition-opacity motion-safe:duration-[240ms]"
-          >
-            <div className="flex items-center justify-between gap-3 border-b border-white/15 pb-5">
-              <div>
-                <div className="flex flex-wrap items-center gap-x-3">
-                  <p className="text-sm font-medium text-white/70">Visitor path example</p>
-                  <span aria-hidden="true" className="text-xs tabular-nums text-white/65">
-                    <span className="text-orange-500">{String(i + 1).padStart(2, '0')}</span> / {examples.length}
-                  </span>
-                </div>
-                <p className="mt-1 font-bebas text-2xl font-medium text-balance text-white sm:text-3xl">{role}</p>
-              </div>
-              <Icon size={40} strokeWidth={1.3} aria-hidden="true" className="shrink-0 text-orange-500" />
+    <section id="visitor-path" aria-labelledby="visitor-heading" className="texture-band neon-purple scroll-mt-24 border-b border-white/10 py-12 md:py-16">
+      <div className="container-custom">
+        <div
+          ref={root}
+          role="group"
+          aria-roledescription="carousel"
+          aria-label="Visitor path: LinkedIn Profile to Bridge Website to Skool Community"
+          onPointerEnter={event => setHovered(event.pointerType === 'mouse')}
+          onPointerLeave={() => setHovered(false)}
+          onFocus={event => {
+            if (event.target.matches(':focus-visible') && !event.currentTarget.contains(event.relatedTarget)) setPaused(true)
+          }}
+        >
+          <div className="flex flex-wrap items-end justify-between gap-5 border-b border-white/15 pb-6">
+            <div>
+              <p className="text-sm font-medium text-orange-500">Illustrative examples</p>
+              <h2 id="visitor-heading" className="mt-2 font-bebas text-3xl font-medium text-balance text-white md:text-4xl">
+                From profile to community
+              </h2>
             </div>
-            {[
-              { icon: Linkedin, label: 'LinkedIn Profile', text: headline },
-              { icon: Globe, label: 'Bridge Website', text: hook },
-              { icon: Users, label: 'Skool Community', text: invitation },
-            ].map(({ icon: StepIcon, label, text }, step) => (
-              <div key={label} className="relative grid grid-cols-[2.75rem_1fr] gap-4">
-                <span className={`grid size-11 place-items-center rounded-full border ${step === 2
-                  ? 'border-orange-500 bg-orange-500 text-background'
-                  : 'border-orange-500/60 bg-background text-orange-500'}`}>
-                  <StepIcon size={20} aria-hidden="true" />
-                </span>
-                {step < 2 && (
-                  <span aria-hidden="true" className="absolute top-11 -bottom-4 left-[1.375rem] flex w-px items-end justify-center bg-orange-500/60">
-                    <ArrowDown size={16} className="shrink-0 translate-y-1 text-orange-500" />
-                  </span>
-                )}
-                <div>
-                  <p className="text-sm font-semibold text-orange-500">{label}</p>
-                  <p className={`mt-1.5 leading-snug text-pretty ${step === 1
-                    ? 'font-bebas text-lg font-medium text-white xl:text-[1.375rem]'
-                    : 'text-base text-white/85 xl:text-lg'}`}>
-                    {text}
-                  </p>
-                </div>
+            <div className="flex w-full min-w-0 flex-wrap items-center gap-3 sm:w-auto [@media(scripting:none)]:hidden">
+              <div className="relative w-full sm:w-80">
+                <Icon aria-hidden size={19} className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-orange-500" />
+                <select
+                  aria-label="Choose a profession"
+                  value={index}
+                  onChange={event => select(Number(event.target.value))}
+                  className="min-h-12 w-full cursor-pointer appearance-none truncate rounded-lg border border-orange-500/50 bg-purple-950 pr-9 pl-10 text-base text-white focus-visible:outline-2 focus-visible:outline-offset-2"
+                >
+                  {examples.map(({ role }, i) => <option key={role} value={i}>{role}</option>)}
+                </select>
+                <ChevronDown aria-hidden size={18} className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-orange-500" />
+              </div>
+              <span aria-hidden className="mr-auto text-sm tabular-nums text-white/70 sm:hidden">
+                {String(index + 1).padStart(2, '0')} / {examples.length}
+              </span>
+              <button className={button} type="button" title="Previous example" aria-label="Previous example" onClick={() => select(index - 1)}>
+                <ArrowLeft size={19} />
+              </button>
+              {!reducedMotion && (
+                <button className={button} type="button" title={toggleLabel} aria-label={toggleLabel} onClick={toggle}>
+                  {playing ? <Pause size={16} /> : <Play size={16} />}
+                </button>
+              )}
+              <button className={button} type="button" title="Next example" aria-label="Next example" onClick={() => select(index + 1)}>
+                <ArrowRight size={19} />
+              </button>
+            </div>
+          </div>
+          {/* Shared tracks reserve room for the longest example at each breakpoint. */}
+          <div className="mt-7 grid gap-y-6" aria-live={playing ? 'off' : 'polite'} aria-atomic="true">
+            {examples.map(({ role, headline, hook, invitation }, i) => (
+              <div
+                key={role}
+                role="group"
+                aria-roledescription="slide"
+                aria-label={`${role}, ${i + 1} of ${examples.length}`}
+                aria-hidden={i !== index}
+                className="col-start-1 row-start-1 row-end-4 grid grid-rows-subgrid gap-x-10 aria-hidden:pointer-events-none aria-hidden:opacity-0 aria-hidden:select-none motion-safe:transition-opacity motion-safe:duration-200 md:row-end-2 md:grid-cols-3"
+              >
+                {[
+                  { icon: Linkedin, label: 'LinkedIn Profile', text: headline },
+                  { icon: Globe, label: 'Bridge Website', text: hook },
+                  { icon: Users, label: 'Skool Community', text: invitation },
+                ].map(({ icon: Step, label, text }, step) => (
+                  <div key={label} className="relative grid grid-cols-[2.75rem_1fr] gap-4 md:block">
+                    <span className={`grid size-11 place-items-center rounded-full border ${step === 2
+                      ? 'border-orange-500 bg-orange-500 text-background'
+                      : 'border-orange-500/60 bg-background text-orange-500'}`}>
+                      <Step size={20} aria-hidden />
+                    </span>
+                    {step < 2 && (
+                      <span aria-hidden className="absolute top-11 -bottom-4 left-[1.375rem] flex w-px items-end justify-center bg-orange-500/60 md:top-[1.375rem] md:right-0 md:bottom-auto md:left-16 md:h-px md:w-auto md:items-center md:justify-end">
+                        <ArrowDown size={16} className="shrink-0 translate-y-1 text-orange-500 md:-rotate-90 md:translate-y-0 md:translate-x-1" />
+                      </span>
+                    )}
+                    <div className="md:mt-4">
+                      <p className="text-sm font-semibold text-orange-500">{label}</p>
+                      <p className="mt-2 text-base leading-snug text-pretty text-white/90 lg:text-lg">{text}</p>
+                    </div>
+                  </div>
+                ))}
               </div>
             ))}
           </div>
-        ))}
-      </div>
-      <div className="mt-5 flex items-center gap-1 border-t border-white/15 pt-2 sm:mt-7 sm:gap-5 [@media(scripting:none)]:hidden">
-        <div className="flex flex-1">
-          {examples.map(({ role }, i) => (
-            <button
-              key={role}
-              type="button"
-              aria-label={`Show ${role} example`}
-              title={role}
-              aria-current={index === i ? 'true' : undefined}
-              onClick={() => select(i)}
-              className="group flex h-11 flex-1 cursor-pointer items-center px-0.5 focus-visible:outline-orange-500"
-            >
-              <span className="h-1 w-full rounded-full bg-white/25 group-hover:bg-white/60 group-aria-current:bg-orange-500 motion-safe:transition-colors" />
-            </button>
-          ))}
         </div>
-        {!reducedMotion && (
-          <button
-            type="button"
-            onClick={toggle}
-            aria-label={toggleLabel}
-            title={toggleLabel}
-            className="grid size-11 cursor-pointer place-items-center rounded-full text-white/85 hover:bg-white/10 hover:text-orange-500 focus-visible:outline-orange-500"
-          >
-            {playing ? <Pause size={16} fill="currentColor" /> : <Play size={16} fill="currentColor" />}
-          </button>
-        )}
       </div>
-    </div>
+    </section>
   )
 }

@@ -1,3 +1,4 @@
+import { CTA } from '@/config/cta'
 import { createPageMetadata } from '@/lib/seo/metadata'
 import Link from 'next/link'
 import { ArrowRight, HelpCircle, MessageCircle } from 'lucide-react'
@@ -70,14 +71,14 @@ export default function FAQPage() {
                 Still want a direct read on your own path?
               </h2>
               <p className="mx-auto mt-4 max-w-2xl text-white/68">
-                Request the free Funnel Review and I will look at your profile,
-                website, and CTA flow with your actual business context.
+                I’ll review your LinkedIn profile and, if you have one, your website.
+                You’ll get one practical fix by email.
               </p>
               <Link
-                href="/free-audit#request-audit"
+                href={CTA.freeReview.href}
                 className="mt-7 inline-flex items-center justify-center gap-2 rounded-lg bg-orange-500 px-7 py-4 font-bold text-background hover:bg-white transition-all hover:shadow-glow-hover"
               >
-                Request Free Review
+                {CTA.freeReview.label}
                 <ArrowRight size={18} />
               </Link>
             </div>

@@ -1,3 +1,4 @@
+import { CTA } from '@/config/cta'
 import Link from 'next/link'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import JsonLd from '@/components/JsonLd'
@@ -114,8 +115,8 @@ function PersonalRebuildStudy({ number }: { number?: number }) {
             One homepage, four screen sizes
           </h2>
           <p className="mt-4 max-w-3xl leading-7 text-white/75">
-            On wider screens, a visitor journey sits beside the offer. On smaller screens, it moves
-            below the review buttons. These are screenshots of my latest local build at four browser widths.
+            These screenshots document an earlier version of the homepage at four browser widths.
+            The visitor examples now sit below the main offer on every screen.
           </p>
           <ProofGallery source="website" />
         </div>
@@ -179,7 +180,7 @@ function PersonalRebuildStudy({ number }: { number?: number }) {
           </ol>
           <div className="mt-7 flex flex-wrap gap-6">
             <Link
-              href="/free-audit"
+              href={CTA.freeReview.href}
               className="inline-flex min-h-11 items-center text-orange-300 hover:underline"
             >
               Inspect the public intake

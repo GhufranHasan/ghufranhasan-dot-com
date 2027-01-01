@@ -148,7 +148,7 @@ test('analytics-only records capped interest, no attribution or PII, and recomme
     tracked.events.every((event) => !event.path.includes('?') && !event.attribution)
   ).toBeTruthy()
   await page.goto('/free-audit')
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Request a free review')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Request your free review')
 })
 
 test('marketing can be revoked independently, then full withdrawal stops requests and clears signals', async ({
@@ -173,7 +173,7 @@ test('marketing can be revoked independently, then full withdrawal stops request
   const eventCount = tracked.events.length
   const googleCount = tracked.google.length
   await page.goto('/linkedin-lead-generation')
-  await page.getByRole('link', { name: 'Request Free Review', exact: true }).first().click()
+  await page.getByRole('link', { name: 'Get my free review', exact: true }).first().click()
   await page.waitForTimeout(600)
   expect(tracked.events.length).toBe(eventCount)
   expect(tracked.google.length).toBe(googleCount)
@@ -254,7 +254,7 @@ test('completed checklist recommends the paid audit, without storing answers or 
   await page.goto('/free-audit')
   await expect(page.locator('[data-mode=review]')).toHaveAttribute('aria-current', 'page')
   await page.getByLabel('Email address', { exact: true }).fill('private@example.test')
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Request a free review')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Request your free review')
   expect(JSON.stringify(await profile(page))).not.toContain('private@example.test')
   await expect(page.getByRole('complementary', { name: 'Suggested next step' })).toHaveCount(0)
 })
@@ -265,9 +265,9 @@ test('explicit development, audit and sprint queries win and retain the clean ca
   test.setTimeout(120_000)
   await intercept(page)
   for (const [intent, heading] of [
-    ['free', 'Request a free review'],
-    ['audit', 'Request a $300 conversion audit'],
-    ['sprint', 'Plan your conversion sprint'],
+    ['free', 'Request your free review'],
+    ['audit', 'Request a $300 Starter Audit'],
+    ['sprint', 'Plan your Conversion Sprint'],
   ]) {
     await page.goto(`/free-audit?intent=${intent}`)
     if (await banner(page).count())
@@ -349,7 +349,7 @@ test('form_start is once per form and generate_lead requires a successful saved 
     await field.press('Enter')
   }
   expect(tracked.events.filter((event) => event.eventName === 'form_start')).toHaveLength(1)
-  const button = page.getByRole('button', { name: 'Request My Conversion Audit', exact: true })
+  const button = page.getByRole('button', { name: 'Request my Starter Audit', exact: true })
   await page.route('**/api/audit-requests', (route) =>
     route.fulfill({
       status: 503,
@@ -412,9 +412,10 @@ test('the consent banner does not cover navigation on a short mobile viewport', 
   await expect(banner(page)).toBeVisible()
   await page.getByRole('button', { name: 'Open navigation menu' }).click()
   await expect(banner(page)).toBeHidden()
+  await page.locator('#mobile-navigation summary').filter({ hasText: 'Services' }).click()
   const community = page
     .locator('#mobile-navigation')
-    .getByRole('link', { name: 'Skool growth', exact: true })
+    .getByRole('link', { name: 'Skool Growth', exact: true })
   await community.click()
   await expect(page).toHaveURL(/#skool-community$/)
   await expect(banner(page)).toBeVisible()
@@ -445,7 +446,7 @@ test('a honeypot-style receipt without a saved ID is never counted as a generate
       body: '{"message":"Request received"}',
     })
   )
-  await page.getByRole('button', { name: 'Request My Conversion Audit', exact: true }).click()
+  await page.getByRole('button', { name: 'Request my Starter Audit', exact: true }).click()
   await expect(page.locator('form [role="alert"]')).toBeVisible()
   await expect(page).toHaveURL(/\/free-audit\?intent=audit$/)
   expect(tracked.events.some((event) => event.eventName === 'generate_lead')).toBeFalsy()

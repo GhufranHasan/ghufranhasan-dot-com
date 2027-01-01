@@ -1,3 +1,4 @@
+import { CTA } from '@/config/cta'
 import Link from 'next/link'
 import {
   ArrowRight,
@@ -77,10 +78,10 @@ export default function SkoolCommunity() {
           </p>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
             <Link
-              href="/free-audit#request-audit"
+              href={CTA.freeReview.href}
               className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-lg bg-orange-500 px-6 py-3 font-semibold text-background hover:bg-white transition-shadow hover:shadow-glow-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-500"
             >
-              Request Free Review <ArrowRight size={17} aria-hidden="true" />
+              {CTA.freeReview.label} <ArrowRight size={17} aria-hidden="true" />
             </Link>
             <Link href="/contact#add-ons" className="inline-flex min-h-11 items-center gap-2 text-orange-500 hover:underline">
               Discuss Skool onboarding <ArrowRight size={17} aria-hidden="true" />

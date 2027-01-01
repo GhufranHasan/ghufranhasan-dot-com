@@ -80,7 +80,7 @@ export default function AuditIntakeForm({ intent }: { intent: Exclude<EnquiryInt
           desiredOutcome: formData.get('desiredOutcome'),
           timeline: formData.get('timeline'),
           implementationBudget: formData.get('implementationBudget'),
-          engagementIntent: selectedOffer.label,
+          engagementIntent: selectedOffer.storageLabel,
           whatTried: formData.get('whatTried'),
           company: formData.get('company'),
           signals: consentedLeadContext(),

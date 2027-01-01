@@ -61,6 +61,8 @@ test('sample reviews rotate in view, pause for reading and respect reduced motio
   const section = page.locator('#audit-examples')
   await page.mouse.move(1, 1)
   await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await section.getByRole('button', { name: 'Play sample reviews' }).click()
+  await page.mouse.move(1, 1)
   await expect(section.getByRole('button', { name: 'Pause sample reviews' })).toBeVisible()
   await section.evaluate(node => node.scrollIntoView({ behavior: 'instant' }))
   const slide = section.locator('[aria-roledescription=slide][aria-hidden=false]')

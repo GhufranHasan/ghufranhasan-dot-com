@@ -1,3 +1,4 @@
+import { CTA } from '@/config/cta'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ArrowRight, Compass } from 'lucide-react'
@@ -6,7 +7,7 @@ import SectionBadge from '@/components/ui/SectionBadge'
 export const metadata: Metadata = {
   title: { absolute: 'Page Not Found | Ghufran Hasan' },
   description:
-    'Choose the right page for services, process, proof, pricing, FAQ, resources, or the Funnel Review application.',
+    'Choose the right page for services, process, proof, pricing, FAQ, resources, or the free review.',
   robots: {
     index: false,
     follow: true,
@@ -25,10 +26,10 @@ const links = [
   { label: 'Services', href: '/services' },
   { label: 'Process', href: '/process' },
   { label: 'Proof', href: '/proof' },
-  { label: 'Pricing', href: '/pricing' },
+  { label: CTA.pricing.shortLabel, href: CTA.pricing.href },
   { label: 'FAQ', href: '/faq' },
   { label: 'Resources', href: '/resources' },
-  { label: 'Free Funnel Review', href: '/free-audit' },
+  { label: CTA.freeReview.shortLabel, href: CTA.freeReview.href },
 ]
 
 export default function NotFound() {

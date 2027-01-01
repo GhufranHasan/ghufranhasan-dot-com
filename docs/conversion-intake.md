@@ -2,6 +2,26 @@
 
 The public entry point is `/free-audit`. It opens the free email review immediately, even for a returning visitor. A missing, empty, `free` or legacy `review` intent means free; `audit` and `sprint` mount only the corresponding paid form. Duplicate or unrecognised intents show links, not a guessed service. The legacy `dev` intent goes to `/contact#development`. A switch or reload may discard unsent details.
 
+Public labels and destinations live in `src/config/cta.ts`. The free review and Starter Audit keep their original storage identifiers (`Free Funnel Review` and `Conversion Audit`) in the API and database. Do not rename these to match display copy.
+
+## First-visit usability check
+
+Run individually with five B2B agency founders who have not used the site. Use a fresh browser and staging with test submissions and email delivery intercepted. Provide a fictional profile and email. Start at the homepage for each task, use the participant's usual device, and give no hints about where to click.
+
+1. You have a LinkedIn profile but no website. Ask for feedback without scheduling a call.
+2. Find out how much the Starter Audit costs.
+3. Explain what you would receive from the audit versus the Conversion Sprint.
+4. Find a sample review and explain whether it reports a real client outcome.
+5. Enter an email without the @ sign, attempt to send, then correct the address and retry.
+
+Record one row per participant and task. Stop the timer on completion or abandonment. Note whether the participant recovered without help and whether valid fields were preserved. Ask for an ease rating after each task, from 1 (very difficult) to 7 (very easy).
+
+| Participant ID | Device | Task | Result (unassisted / assisted / abandoned) | Seconds | Wrong turns | Error recovery | Ease 1–7 |
+| --- | --- | --- | --- | ---: | --- | --- | ---: |
+| | | | | | | | |
+
+Report unassisted completions out of five per task, median time for successful attempts, common mistakes and ease ratings. Keep observations separate from benchmark scores and sales outcomes.
+
 ## Release order
 
 1. Apply [20261228000000_free_review_intake.sql](../supabase/migrations/20261228000000_free_review_intake.sql) in staging after the existing audit migrations. The last prerequisite is the July 20 diagnostic-fields migration. Apply the same migration in production **before** releasing the new frontend/API. Do not use real client data in staging.

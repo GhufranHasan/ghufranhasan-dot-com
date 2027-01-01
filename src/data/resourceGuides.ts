@@ -78,7 +78,7 @@ export const profileGuide: ResourceGuide = {
       id: 'message-match',
       title: 'Match the Featured link to its destination',
       paragraphs: [
-        'If the Featured item offers a free funnel review, the linked page should immediately explain that review and how to request it. Sending the same visitor to a generic homepage makes them look for the offer again. That extra search is avoidable friction.',
+        'If the Featured item offers a free review, the linked page should immediately explain that review and how to request it. Sending the same visitor to a generic homepage makes them look for the offer again. That extra search is avoidable friction.',
         'Keep the audience, offer name, and next step consistent across the profile, link preview, and website heading. The words do not need to be identical, but they should describe the same service. A useful check is to open the profile and landing page side by side and read them as one continuous introduction.',
         'Use a public destination that works without a login, check the link on mobile, and verify that its preview image and title describe the page. If you track the source of visits, use a campaign label rather than adding names, email addresses, or other personal information to the URL.',
       ],
@@ -264,8 +264,8 @@ export const resourceTools: ResourceCard[] = [
   {
     href: '/linkedin-website-examples',
     category: 'Comparison study',
-    title: 'LinkedIn Personal Brand Website Examples',
-    description: 'Compare nine LinkedIn-led websites and Armish Modest, with conversion reviews, public SEO checks, response headers and cookie observations.',
+    title: 'Website Comparison Study',
+    description: 'Compare 19 websites across 16 criteria, from offer clarity and proof to technical SEO, security headers and cookie consent.',
     image: '/images/resources/website-comparison-cover-3d.webp',
     headerImage: '/images/resources/website-comparison-cover-header.webp',
     imageAlt: 'Realistic 3D website panels and magnifying glass illustrating a review of different page layouts.',

@@ -2,7 +2,7 @@ import { expect, test, type Locator, type Page } from '@playwright/test'
 
 const banner = (page: Page) => page.locator('#cookie-choices')
 const switcher = (page: Page) => page.getByRole('navigation', { name: 'Request type' })
-const submit = (page: Page) => page.getByRole('button', { name: 'Request my review', exact: true })
+const submit = (page: Page) => page.getByRole('button', { name: 'Request my free review', exact: true })
 
 test.beforeEach(async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
@@ -11,6 +11,65 @@ test.beforeEach(async ({ page }) => {
     /https:\/\/.*(googletagmanager|google-analytics|doubleclick)\.(com|net)\//,
     (route) => route.abort()
   )
+})
+
+test('skip links bypass navigation and reverse with Shift+Tab', async ({ page }) => {
+  await page.goto('/')
+  const main = page.getByRole('link', { name: 'Skip to main content' })
+  const review = page.getByRole('link', { name: 'Skip to free review' })
+  await page.keyboard.press('Tab')
+  await expect(main).toBeFocused()
+  await expect(main).toHaveCSS('position', 'fixed')
+  await page.keyboard.press('Tab')
+  await expect(review).toBeFocused()
+  await expect(review).toBeInViewport({ ratio: 1 })
+  await page.keyboard.press('Shift+Tab')
+  await expect(main).toBeFocused()
+  await page.keyboard.press('Enter')
+  await expect(page.locator('main')).toBeFocused()
+  await page.keyboard.press('Tab')
+  await expect(page.locator('[data-hero=free]')).toBeFocused()
+})
+
+test('free review shortcut focuses the heading before the email field', async ({ page }) => {
+  await page.goto('/pricing')
+  const review = page.getByRole('link', { name: 'Skip to free review' })
+  await page.keyboard.press('Tab')
+  await page.keyboard.press('Tab')
+  await expect(review).toBeFocused()
+  await page.keyboard.press('Enter')
+  const heading = page.getByRole('heading', { name: 'Request your free review' })
+  await expect(heading).toBeFocused({ timeout: 45_000 })
+  await expect(heading).toBeInViewport({ ratio: 1 })
+  await page.keyboard.press('Tab')
+  await expect(page.getByLabel('Email address', { exact: true })).toBeFocused()
+})
+
+test('mobile review actions are first and Escape restores both levels of focus', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/')
+  const toggle = page.locator('[aria-controls="mobile-navigation"]')
+  await toggle.press('Enter')
+  const menu = page.locator('#mobile-navigation')
+  await expect(menu.locator('details[open]')).toHaveCount(0)
+  for (const name of ['Free review', 'Sample review']) {
+    await page.keyboard.press('Tab')
+    const action = menu.getByRole('link', { name, exact: true })
+    await expect(action).toBeFocused()
+    await expect(action).toBeInViewport({ ratio: 1 })
+  }
+  for (const name of ['Services', 'Work', 'Resources']) {
+    const trigger = menu.locator('summary').filter({ hasText: name })
+    await trigger.press('Enter')
+    await page.keyboard.press('Tab')
+    await expect(menu.locator('details[open] a').first()).toBeFocused()
+    await page.keyboard.press('Escape')
+    await expect(trigger).toBeFocused()
+    await expect(menu.locator('details[open]')).toHaveCount(0)
+  }
+  await page.keyboard.press('Escape')
+  await expect(toggle).toBeFocused()
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false')
 })
 
 async function checkHits(control: Locator, scroll = false) {
@@ -49,18 +108,15 @@ for (const [width, height] of [
     await page.goto('/')
     await expect(banner(page)).toHaveCount(1)
     await expect(page.locator('h1')).toHaveText(
-      'Turn LinkedIn visits into conversions.'
+      'Turn LinkedIn attention into qualified enquiries.'
     )
     const home = page.locator('#home')
     await expect(home).toContainText('For founders and community builders')
     await expect(home).toContainText(
-      'I build bridge websites that turn LinkedIn attention into qualified enquiries, free Skool sign-ups or paid memberships.'
+      'I build conversion-focused websites that guide LinkedIn visitors toward project enquiries and community memberships.'
     )
     await expect(home).toContainText(
-      'Get one reason visitors hesitate and one practical fix by email.'
-    )
-    await expect(home).toContainText(
-      'No call required. No website yet? I can review your profile alone.'
+      'One practical fix by email. No call required. No website needed.'
     )
     const primary = home.getByRole('link', { name: 'Get my free review' })
     const secondary = home.getByRole('link', { name: 'See a sample review' })
@@ -132,12 +188,12 @@ test('sample, work, pricing, locked paid intents, history and ambiguous links', 
   await page.goto('/pricing')
   await page.locator('[data-choice=audit]').click()
   await route(page).toHaveURL(/intent=audit#request-audit$/)
-  await route(page.locator('h1')).toHaveText('Request a $300 conversion audit')
+  await route(page.locator('h1')).toHaveText('Request a $300 Starter Audit')
   await expect(page.locator('#gx-free,[type=radio]')).toHaveCount(0)
   await page.getByLabel('Full Name').fill('Test only')
   await switcher(page).locator('[data-mode=sprint]').click()
   await route(page).toHaveURL(/intent=sprint$/)
-  await route(page.locator('h1')).toHaveText('Plan your conversion sprint')
+  await route(page.locator('h1')).toHaveText('Plan your Conversion Sprint')
   await expect(page.getByLabel('Full Name')).toHaveValue('')
   await expect(page.getByRole('combobox')).toHaveCount(9)
   await switcher(page).locator('[data-mode=review]').click()
@@ -145,7 +201,7 @@ test('sample, work, pricing, locked paid intents, history and ambiguous links', 
   await route(submit(page)).toBeVisible()
   await page.goBack()
   await route(page).toHaveURL(/intent=sprint$/)
-  await route(page.locator('h1')).toHaveText('Plan your conversion sprint')
+  await route(page.locator('h1')).toHaveText('Plan your Conversion Sprint')
   await page.goForward()
   await route(page).toHaveURL(/\/free-audit$/)
   await route(submit(page)).toBeVisible()
