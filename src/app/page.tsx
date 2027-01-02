@@ -108,7 +108,7 @@ export default function Home() {
     <>
       <JsonLd data={{ '@context': 'https://schema.org', '@graph': jsonLd }} />
       <Hero />
-      <CookieBanner />
+      <CookieBanner compact />
       <HeroAudience />
       <AuditExamples />
       <About />

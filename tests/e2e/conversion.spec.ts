@@ -120,6 +120,9 @@ for (const [width, height] of [
     )
     const primary = home.getByRole('link', { name: 'Get my free review' })
     const secondary = home.getByRole('link', { name: 'See a sample review' })
+    await page.evaluate(() => document.fonts.ready)
+    await expect(primary).toBeInViewport({ ratio: 1 })
+    await expect(secondary).toBeInViewport({ ratio: 1 })
     const heroHits = (await checkHits(primary)) + (await checkHits(secondary))
     await page.screenshot({ path: info.outputPath('home.png') })
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width)
@@ -127,8 +130,10 @@ for (const [width, height] of [
     for (const name of ['Reject', 'Accept', 'Customize']) {
       const button = banner(page).getByRole('button', { name, exact: true })
       expect((await button.boundingBox())!.height).toBeGreaterThanOrEqual(44)
-      choices += await checkHits(button, true)
+      await expect(button).toBeInViewport({ ratio: 1 })
+      choices += await checkHits(button)
     }
+    expect(await page.evaluate(() => scrollY)).toBe(0)
     expect(unexpected).toEqual([])
     await banner(page).getByRole('button', { name: 'Reject' }).click()
     await expect(banner(page)).toHaveCount(0)
@@ -157,6 +162,27 @@ for (const [width, height] of [
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width)
       const cta = page.locator(path === '/pricing' ? '[data-choice=audit]' : '[data-work-review]')
       expect((await banner(page).boundingBox())!.y).toBeLessThan((await cta.boundingBox())!.y)
+      if (path === '/pricing') {
+        await page.evaluate(() => document.fonts.ready)
+        const plans = page.locator('[data-choice]')
+        await expect(plans).toHaveCount(3)
+        for (const control of await banner(page).getByRole('button').all()) {
+          await expect(control).toBeInViewport({ ratio: 1 })
+          await checkHits(control)
+        }
+        for (const button of (await plans.all()).slice(0, width >= 1024 ? 3 : 1)) {
+          await expect(button).toBeInViewport({ ratio: 1 })
+          await checkHits(button)
+        }
+        expect(await page.evaluate(() => scrollY)).toBe(0)
+        const firstTop = Math.round((await plans.first().boundingBox())!.y)
+        if (width === 1440) expect(firstTop).toBeLessThanOrEqual(840)
+        if (width === 390) expect(firstTop).toBeLessThanOrEqual(780)
+        await expect(page.locator('#audit')).toContainText('$300')
+        await expect(page.locator('#sprint')).toContainText('From $1,200')
+        await page.screenshot({ path: info.outputPath('pricing-before-choice.png') })
+        console.log(`${width}x${height}: first pricing action starts at ${firstTop}px before consent`)
+      }
       await checkHits(cta, true)
     }
     expect(unexpected).toEqual([])

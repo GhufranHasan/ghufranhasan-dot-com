@@ -7,6 +7,7 @@ import CookieBanner from '@/components/CookieBanner'
 import { conversionOffers } from '@/data/offers'
 import { pricing } from '@/data/conversion'
 import { skoolServices } from '@/data/community'
+import { cn } from '@/lib/utils'
 
 export default function Packages({ detailed = false }: { detailed?: boolean }) {
   const Heading = detailed ? 'h1' : 'h2'
@@ -15,43 +16,60 @@ export default function Packages({ detailed = false }: { detailed?: boolean }) {
     <section
       id="packages"
       aria-labelledby="package-heading"
-      className="texture-band neon-magenta scroll-mt-20 border-b border-white/10 py-12 md:py-16"
+      className={cn(
+        'texture-band neon-magenta scroll-mt-20 border-b border-white/10 pb-12 md:pb-16',
+        detailed ? 'pt-5 md:pt-8' : 'pt-12 md:pt-16'
+      )}
     >
       <div className="container-custom">
-        {detailed && (
-          <Breadcrumbs
-            items={[
-              { label: 'Home', href: '/' },
-              { label: CTA.pricing.shortLabel, href: CTA.pricing.href },
-            ]}
-          />
-        )}
-        <SectionBadge icon={BadgeDollarSign}>Services and pricing</SectionBadge>
-        <Heading id="package-heading" className="mt-4 text-3xl font-bebas md:text-5xl">
+        <div className={detailed ? 'flex flex-wrap items-center justify-between gap-2 sm:flex-col sm:items-start sm:gap-4 [&>nav]:mb-0 max-sm:[&_ol]:gap-x-1 max-sm:[&_li]:gap-1' : 'contents'}>
+          {detailed && (
+            <Breadcrumbs
+              items={[
+                { label: 'Home', href: '/' },
+                { label: CTA.pricing.shortLabel, href: CTA.pricing.href },
+              ]}
+            />
+          )}
+          <SectionBadge icon={BadgeDollarSign} className={detailed ? 'max-sm:gap-1.5 max-sm:px-2 max-sm:text-xs' : undefined}>
+            Services and pricing
+          </SectionBadge>
+        </div>
+        <Heading id="package-heading" className={cn('text-3xl font-bebas md:text-5xl', detailed ? 'mt-3 text-balance' : 'mt-4')}>
           {pricing.title}
         </Heading>
-        <p className="mt-4 leading-7 text-white/75">{pricing.sub}</p>
-        {detailed && <CookieBanner contained />}
-        <div className="mt-8 grid gap-5 lg:grid-cols-3">
+        <p className={cn('text-white/75', detailed ? 'mt-2 leading-6 sm:leading-7' : 'mt-4 leading-7')}>{pricing.sub}</p>
+        {detailed && <CookieBanner contained compact />}
+        <div className={cn('grid gap-x-5 lg:grid-cols-3', detailed ? 'mt-4 gap-y-4 sm:mt-5 lg:gap-y-0' : 'mt-8 gap-y-5')}>
           {conversionOffers.map((offer) => (
             <article
               key={offer.id}
               id={offer.id}
-              className={`flex scroll-mt-28 flex-col rounded-lg border p-6 ${offer.id === 'sprint' ? 'border-orange-500/60 bg-orange-500/10' : 'border-white/15 bg-purple-950/60'}`}
+              className={cn(
+                'flex scroll-mt-28 flex-col rounded-lg border',
+                detailed ? 'p-4 sm:p-6 lg:row-span-6 lg:grid lg:grid-rows-subgrid' : 'p-6',
+                offer.id === 'sprint' ? 'border-orange-500/60 bg-orange-500/10' : 'border-white/15 bg-purple-950/60'
+              )}
             >
-              <p className="text-sm font-semibold text-orange-300 lg:min-h-10">{offer.title}</p>
-              <CardHeading className="mt-3 font-bebas text-2xl leading-tight lg:min-h-16">
+              <p className={cn('text-sm font-semibold text-orange-300', !detailed && 'lg:min-h-10')}>{offer.title}</p>
+              <CardHeading className={cn('font-bebas leading-tight', detailed ? 'mt-2 text-xl text-balance sm:text-2xl' : 'mt-3 text-2xl lg:min-h-16')}>
                 {offer.question}
               </CardHeading>
-              <p className="mt-4 flex-1 leading-7 text-white/85">{offer.description}</p>
-              <p className="mt-4 border-t border-white/15 pt-4 text-sm leading-6 text-white/75 lg:min-h-24">
+              <p className={cn('flex-1 text-white/85', detailed ? 'mt-2 leading-6 sm:mt-3 sm:leading-7' : 'mt-4 leading-7')}>
+                {offer.description}
+              </p>
+              <p className={cn('border-t border-white/15 text-sm text-white/75', detailed ? 'mt-2 pt-2 leading-5 sm:mt-3 sm:pt-3 sm:leading-6' : 'mt-4 pt-4 leading-6 lg:min-h-24')}>
                 {offer.delivery}
               </p>
-              <p className="mt-5 text-2xl font-semibold">{offer.price}</p>
+              <p className={cn('text-2xl font-semibold', detailed ? 'mt-2 sm:mt-5' : 'mt-5')}>{offer.price}</p>
               <Link
                 data-choice={offer.id}
                 href={offer.href}
-                className={`mt-5 inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border px-3 py-3 text-center font-semibold ${offer.id === 'review' ? 'border-orange-500 bg-orange-500 text-purple-950 hover:bg-white' : 'border-orange-400/60 text-white hover:bg-orange-500/10'}`}
+                className={cn(
+                  'inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border px-3 py-3 text-center font-semibold',
+                  detailed ? 'mt-3 sm:mt-5' : 'mt-5',
+                  offer.id === 'review' ? 'border-orange-500 bg-orange-500 text-purple-950 hover:bg-white' : 'border-orange-400/60 text-white hover:bg-orange-500/10'
+                )}
               >
                 {offer.cta} <ArrowRight size={17} aria-hidden="true" className="shrink-0" />
               </Link>

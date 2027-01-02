@@ -4,13 +4,20 @@ import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { useActivity } from '@/components/ActivityTrackerProvider'
 import { saveConsent } from '@/lib/consent'
+import { cn } from '@/lib/utils'
 import { privacy } from '@/data/conversion'
 
 const choiceClass =
   'min-h-11 rounded-md border border-orange-400/60 px-3 py-2 text-sm font-semibold text-orange-200 hover:bg-orange-500/10 disabled:opacity-50'
 const off = { analytics: false, marketing: false }
 
-export default function CookieBanner({ contained = false }: { contained?: boolean }) {
+export default function CookieBanner({
+  contained = false,
+  compact = false,
+}: {
+  contained?: boolean
+  compact?: boolean
+}) {
   const { ready, consent, restricted, preferencesOpen, openPreferences, closePreferences } =
     useActivity()
   const [failed, setFailed] = useState(false)
@@ -47,16 +54,20 @@ export default function CookieBanner({ contained = false }: { contained?: boolea
       id="cookie-choices"
       aria-label="Cookie consent"
       data-no-track
-      className={`site-cookie-banner my-5 w-full scroll-mt-24 pb-[env(safe-area-inset-bottom)] print:hidden ${contained ? '' : 'container-custom'}`}
+      className={cn(
+        'site-cookie-banner my-5 w-full scroll-mt-24 pb-[env(safe-area-inset-bottom)] print:hidden',
+        !contained && 'container-custom',
+        compact && 'max-sm:my-3'
+      )}
       onKeyDown={(event) => {
         if (event.key === 'Escape' && preferencesOpen) close()
       }}
     >
-      <div className="rounded-lg border border-white/15 bg-purple-950 px-4 py-4 sm:px-6">
-        <div className="flex flex-wrap items-center justify-between gap-4">
+      <div className={cn('rounded-lg border border-white/15 bg-purple-950 p-4 sm:px-6', compact && 'max-sm:p-3')}>
+        <div className={cn('flex flex-wrap items-center justify-between gap-4', compact && 'max-sm:gap-3')}>
           <div>
             <h2 className="font-semibold text-white">{privacy.title}</h2>
-            <p className="mt-1 text-sm leading-6 text-white/75">
+            <p className={cn('mt-1 text-sm leading-6 text-white/75', compact && 'max-sm:leading-5')}>
               {privacy.body}{' '}
               <Link
                 href="/privacy"
@@ -72,7 +83,7 @@ export default function CookieBanner({ contained = false }: { contained?: boolea
               </p>
             )}
           </div>
-          <div className="flex flex-wrap gap-2">
+          <div className={cn('flex flex-wrap gap-2', compact && 'max-sm:w-full max-sm:[&>button]:flex-auto max-sm:[&>button]:px-2')}>
             <button type="button" className={choiceClass} onClick={() => save(off)}>
               {privacy.reject}
             </button>
