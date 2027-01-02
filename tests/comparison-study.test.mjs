@@ -14,7 +14,7 @@ const study = loadServerModule('src/data/linkedinWebsiteExamples.ts', {
 })
 
 const benchmark = JSON.parse(readFileSync(new URL('../src/data/websiteBenchmark.json', import.meta.url), 'utf8'))
-const { average, rankWebsites, formatScore } = loadServerModule('src/data/benchmarkScores.ts')
+const { average, criterionCode, rankWebsites, formatScore, scoreFor } = loadServerModule('src/data/benchmarkScores.ts')
 
 test('the January comparison reproduces the 19-site report, ties and eligibility rule', () => {
   assert.equal(study.rankingUpdatedIsoDate, '2027-01-02')
@@ -22,8 +22,29 @@ test('the January comparison reproduces the 19-site report, ties and eligibility
   assert.equal(benchmark.length, 19)
   assert.equal(new Set(benchmark.map(site => site.id)).size, 19)
   const rows = rankWebsites(benchmark, 'overall')
+  assert.deepEqual(Array.from(rows, row => [row.id, row.score]), [
+    ['ghufran', 9.32], ['link-up', 8.95], ['zeesy', 8.65], ['shajeel', 8.61], ['webrahim', 8.36],
+    ['convertrium', 8.26], ['jannat', 8.13], ['shahmeer', 7.99], ['armish', 7.83], ['hristo', 7.77],
+    ['mentoria', 7.74], ['faisal', 7.66], ['hi-five-gems', 7.53], ['nikolett', 7.41],
+    ['nehal', 7.33], ['literally', 7.21], ['muneeba', 7.18], ['neha', 7.10], ['hba', null],
+  ])
+  assert.ok(rows.slice(0, 18).every((row, i) => row.count === 24 && row.rank === i + 1))
+  assert.equal(rows.at(-1).rank, null)
+  assert.equal(rows.at(-1).count, 11)
+  assert.deepEqual(Array.from(rows, row => scoreFor(row, 'usability').score), [
+    10, 9.44, 8.33, 9.17, 8.89, 8.61, 7.78, 7.78, 7.78, 8.06, 7.5, 8.06, 7.22, 6.67, 8.06, 7.22, 7.78, 7.5, null,
+  ])
+  const missing = { ...rows[0], heuristics: [...rows[0].heuristics] }
+  missing.heuristics[0] = null
+  assert.equal(scoreFor(missing, 'overall').score, null)
+  assert.equal(scoreFor(missing, 'usability').score, null)
+  assert.equal(scoreFor({ scores: rows[0].scores.slice(0, 15), heuristics: rows[0].heuristics.toSpliced(8, 1, null) }, 'overall').score, 9.32)
+})
+
+test('the original 16 still use observed values, retaining ties and a provisional HBA score', () => {
+  const rows = rankWebsites(benchmark, 'original')
   assert.deepEqual(Array.from(rows, row => row.score), [
-    8.89, 8.84, 8.65, 8.33, 8.27, 8.11, 8.05, 8.05, 7.88, 7.81, 7.72, 7.61, 7.59, 7.43, 7.01, 6.90, 6.86, 6.81, 7.60,
+    8.98, 8.84, 8.65, 8.33, 8.27, 8.11, 8.05, 8.05, 7.88, 7.85, 7.74, 7.72, 7.59, 7.43, 7.13, 6.90, 6.86, 6.81, 7.60,
   ])
   assert.deepEqual(Array.from(rows, row => row.rank), [1, 2, 3, 4, 5, 6, 7, 7, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, null])
   assert.equal(rows.at(-1).id, 'hba')
@@ -38,16 +59,24 @@ test('the January comparison reproduces the 19-site report, ties and eligibility
 
 test('only the author was retested, with dated evidence and the original baseline preserved', () => {
   const current = benchmark.find(site => site.id === 'ghufran')
-  const before = benchmark.filter(site => site === current || !site.reviewed)
-    .map(site => site === current ? { ...site, scores: study.previousGhufranScores } : site)
-  assert.equal(rankWebsites(before, 'overall')[2].score, 8.54)
-  assert.equal(rankWebsites(before, 'buyers')[5].score, 8.35)
-  assert.equal(rankWebsites(before, 'common')[2].score, 8.44)
-  assert.equal(current.seconds, 42.71)
-  assert.match(current.consent[2], /11\.41 seconds/)
-  assert.equal(current.reviewed, '2027-01-01')
-  assert.deepEqual(current.actions.map(action => action.criterion), [2, 8, 10, 1, 3, 13])
-  assert.deepEqual(current.scores.map((score, i) => Math.round(score * 100) - Math.round(study.previousGhufranScores[i] * 100)),
+  // December's scores predate the peer re-audit. Do not rerank them against January data.
+  const december = { scores: study.previousGhufranScores, heuristics: [] }
+  assert.equal(scoreFor(december, 'original').score, 8.54)
+  assert.equal(scoreFor(december, 'buyers').score, 8.35)
+  assert.equal(scoreFor(december, 'common').score, 8.44)
+  const priorEdition = benchmark.map(site => site === current ? { ...site, ...study.beforeRetest } : site)
+  assert.equal(rankWebsites(priorEdition, 'overall')[1].id, 'ghufran')
+  assert.equal(current.seconds, 28.7)
+  assert.match(current.consent[2], /11 seconds/)
+  assert.equal(current.reviewed, '2027-01-02')
+  assert.deepEqual(current.actions.map(action => action.criterion), ['10', '11', '02'])
+  assert.equal(scoreFor(study.beforeRetest, 'overall').score, 8.85)
+  assert.equal(scoreFor(study.beforeRetest, 'usability').score, 8.89)
+  assert.equal(average(study.beforeRetest.heuristics), 9)
+  const prior = [...study.beforeRetest.scores, ...study.beforeRetest.heuristics]
+  const changed = [...current.scores, ...current.heuristics].flatMap((n, i) => n !== prior[i] ? criterionCode(i) : [])
+  assert.deepEqual(changed, ['01', '03', '05', '10', '11', 'H04', 'H07', 'H08'])
+  assert.deepEqual(Array.from(study.beforeRetest.scores, (score, i) => Math.round(score * 100) - Math.round(study.previousGhufranScores[i] * 100)),
     [-30, -130, 70, 40, 120, 0, -30, 150, 40, 230, 90, 20, 0, 0, 0, 0])
 })
 
@@ -55,16 +84,16 @@ test('buyer and like-for-like views show only common evidence', () => {
   const buyers = rankWebsites(benchmark, 'buyers')
   const common = rankWebsites(benchmark, 'common')
   assert.equal(buyers[2].id, 'ghufran')
-  assert.equal(buyers[2].score, 8.79)
+  assert.equal(buyers[2].score, 8.89)
   assert.equal(buyers[3].id, 'jannat')
   assert.equal(buyers[3].score, 8.77)
   assert.equal(buyers[4].id, 'convertrium')
   assert.equal(buyers[4].score, 8.75)
   assert.equal(buyers[13].id, 'hi-five-gems')
   assert.equal(buyers[13].score, 7.91)
-  assert.equal(common[0].id, 'zeesy')
-  assert.equal(common[1].id, 'ghufran')
-  assert.equal(common[1].score, 8.82)
+  assert.equal(common[1].id, 'zeesy')
+  assert.equal(common[0].id, 'ghufran')
+  assert.equal(common[0].score, 8.91)
   assert.equal(common[3].id, 'jannat')
   assert.equal(common[3].score, 8.33)
   assert.equal(common[11].id, 'hi-five-gems')
@@ -74,35 +103,38 @@ test('buyer and like-for-like views show only common evidence', () => {
 })
 
 test('Jannat Digital has 15 scored criteria and no assumed consent result', () => {
-  const row = rankWebsites(benchmark, 'overall')[3]
+  const row = rankWebsites(benchmark, 'original')[3]
   assert.equal(row.id, 'jannat')
   assert.equal(row.count, 15)
   assert.deepEqual(row.scores, [9.3, 8.8, 9.2, 9.2, 8.8, 9.6, 8.6, 7.6, 9.1, 8.8, 9, 8.8, 7.2, 9, 2, null])
   const site = benchmark.find(item => item.id === 'jannat')
-  assert.equal(site.page, 46)
-  assert.equal(site.seconds, 53.13)
-  assert.equal(site.actions.length, 6)
+  assert.equal(site.page, 33)
+  assert.equal(site.seconds, 39.8)
+  assert.equal(site.actions[0].criterion, 'H04')
 })
 
-test('Hi Five Gems is 11th overall and the untested refusal does not lower its score', () => {
-  const row = rankWebsites(benchmark, 'overall')[10]
+test('Hi Five Gems is 13th overall and the untested refusal does not lower its score', () => {
+  const row = rankWebsites(benchmark, 'original')[11]
   assert.equal(row.id, 'hi-five-gems')
   assert.equal(row.count, 15)
   assert.deepEqual(row.scores, [9.1, 7.8, 9, 8.3, 7.4, 5.4, 8.2, 5.8, 8.2, 7.2, 8.7, 8.3, 9.4, 10, 3, null])
   const site = benchmark.find(item => item.id === row.id)
   assert.equal(site.reviewed, study.rankingUpdatedIsoDate)
   assert.equal(site.page, 51)
-  assert.equal(site.endPage, 55)
-  assert.equal(site.seconds, 46.9)
-  assert.equal(site.actions.length, 7)
-  assert.equal(site.actions.filter(action => action.priority === 'P0').length, 2)
+  assert.equal(site.seconds, 33.8)
+  assert.equal(site.actions[0].priority, 'P0')
 })
 
 test('each new scorecard has 13 buyer notes, two ten-point checklists and consent evidence', () => {
-  assert.equal(benchmark.flatMap(site => site.actions).length, 42)
+  assert.equal(benchmark.flatMap(site => site.actions).length, 21)
+  assert.equal(benchmark.flatMap(site => [...site.scores, ...site.heuristics]).filter(n => n !== null).length, 452)
+  assert.equal(benchmark.filter(site => site.heuristics[8] !== null).length, 6)
   assert.equal(benchmark.filter(site => site.scores[15] !== null).length, 3)
   for (const site of benchmark) {
     assert.equal(site.scores.length, 16)
+    assert.equal(site.heuristics.length, 10)
+    assert.ok(site.heuristics.every(n => [null, 0, 2.5, 5, 7.5, 10].includes(n)))
+    assert.equal(Boolean(site.task && site.probe && site.keyboard), site.id !== 'hba')
     assert.ok(site.scores.every(n => n === null || (n >= 0 && n <= 10)))
     assert.equal(site.evidence.length, 13)
     assert.ok(site.evidence.every(item => item.finding && item.source))
@@ -114,7 +146,8 @@ test('each new scorecard has 13 buyer notes, two ten-point checklists and consen
     for (const action of site.actions) {
       assert.equal(new URL(action.url).origin, new URL(site.url).origin)
       for (const criterion of [action.criterion, ...(action.related ?? [])]) {
-        assert.ok(site.scores[criterion - 1] != null)
+        const ratings = [...site.scores, ...site.heuristics]
+        assert.ok(ratings[ratings.findIndex((_, i) => criterionCode(i) === criterion)] != null)
       }
     }
   }

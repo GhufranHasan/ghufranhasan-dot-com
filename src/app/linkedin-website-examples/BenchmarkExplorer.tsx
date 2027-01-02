@@ -2,10 +2,12 @@
 
 import { useState } from 'react'
 import { ArrowDown, ArrowUp, ChevronDown, ExternalLink } from 'lucide-react'
-import { average, formatScore, rankWebsites, type RankingMode, type Rating, type Scorecard } from '@/data/benchmarkScores'
+import { criterionCode, formatScore, rankWebsites, scoreFor, type RankingMode, type Rating, type Scorecard } from '@/data/benchmarkScores'
 
 const views = [
-  { id: 'overall', title: 'Overall', detail: 'All scored criteria. Consent counts only when refusal was tested.' },
+  { id: 'overall', title: 'Overall', detail: '24 shared checks: criteria 01–15 plus nine usability checks. Consent and error recovery are separate.' },
+  { id: 'original', title: 'Original 16', detail: 'Mean of verified criteria 01–16. Consent counts only where refusal was tested.' },
+  { id: 'usability', title: 'Usability', detail: 'Nine shared Nielsen heuristics for the selected task. Only six forms were checked for error recovery (H09).' },
   { id: 'buyers', title: 'Buyer experience', detail: 'Criteria 01–13 only. This view excludes technical checks and consent.' },
   { id: 'common', title: 'Like for like', detail: 'Criteria 01–15. Each ranked site has the same 15 checks, without consent.' },
 ] as const
@@ -20,17 +22,19 @@ function difference(first: Rating, second: Rating) {
 export default function BenchmarkExplorer({ sites, criteria }: Props) {
   const [mode, setMode] = useState<RankingMode>('overall')
   const [leftId, setLeftId] = useState('ghufran')
-  const [rightId, setRightId] = useState('hi-five-gems')
+  const [rightId, setRightId] = useState('link-up')
   const rankings = rankWebsites(sites, mode)
   const left = rankings.find(site => site.id === leftId)!
   const right = rankings.find(site => site.id === rightId)!
-  const common = criteria.filter((_, i) => left.scores[i] !== null && right.scores[i] !== null)
-  const ahead = (a: Scorecard, b: Scorecard) => a.scores.filter((value, i) => {
-    const other = b.scores[i]
+  const firstRatings = [...left.scores, ...left.heuristics]
+  const secondRatings = [...right.scores, ...right.heuristics]
+  const common = criteria.filter((_, i) => firstRatings[i] !== null && secondRatings[i] !== null)
+  const ahead = (a: Rating[], b: Rating[]) => a.filter((value, i) => {
+    const other = b[i]
     return value !== null && other !== null && value > other
   }).length
-  const leftWins = ahead(left, right)
-  const rightWins = ahead(right, left)
+  const leftWins = ahead(firstRatings, secondRatings)
+  const rightWins = ahead(secondRatings, firstRatings)
   const ties = common.length - leftWins - rightWins
   const peer = leftId === 'ghufran' ? rightId : rightId === 'ghufran' ? leftId : null
 
@@ -75,7 +79,7 @@ export default function BenchmarkExplorer({ sites, criteria }: Props) {
                   </a>
                 </th>
                 <td className="text-center text-xs text-white/75 sm:text-sm">{site.count}/{site.possible}</td>
-                <td className="pr-2 text-right text-xs font-bold text-white sm:pr-6 sm:text-base">
+                <td className="pr-1 text-right text-xs font-bold text-white sm:pr-6 sm:text-base">
                   <div className="flex items-center justify-end gap-4">
                     {site.score !== null && (
                       <span aria-hidden className="hidden h-1.5 w-24 overflow-hidden rounded-full bg-white/10 sm:block">
@@ -123,28 +127,19 @@ export default function BenchmarkExplorer({ sites, criteria }: Props) {
           ))}
         </div>
         <p role="status" className="my-4 text-sm leading-6 text-white/80">
-          Across {common.length} shared criteria, {left.name} leads on {leftWins} and {right.name} leads on {rightWins}.
+          Across {common.length} shared criteria with scores, {left.name} leads on {leftWins} and {right.name} leads on {rightWins}.
           {ties > 0 && ` They tie on ${ties}.`}
           {(!left.eligible || !right.eligible) && ' HBA Services has partial evidence only.'}
         </p>
-        {peer === 'hi-five-gems' && (
+        {peer === 'link-up' && (
           <p className="mb-5 border-l-2 border-orange-400 pl-4 text-sm leading-6 text-white/80">
-            On the same 15 criteria, Ghufran Hasan leads by 1.10 points (8.82 vs 7.72).
-            Pricing clarity and proof depth are his biggest buyer-facing advantages.
-            Hi Five Gems leads on social proof and search resources. Both met all ten technical SEO checks.
-            Only Ghufran had a completed consent refusal test.
+            Ghufran Hasan leads by 0.37 overall. Link Up by Jasmin still leads on social proof (9.20 vs 4.50)
+            and shows both membership prices together. The personal rebuild is not a client result.
           </p>
         )}
-        {peer === 'jannat' && (
-          <p className="mb-5 border-l-2 border-orange-400 pl-4 text-sm leading-6 text-white/80">
-            Ghufran Hasan and Jannat Digital scored 8.79 and 8.77 for buyer experience. Of the 7.30 raw points
-            separating them across 15 shared criteria, 7.00 came from technical SEO and security headers.
-            Visual design tied at 9.00. Only Ghufran’s consent test had a scored result.
-          </p>
-        )}
-        <table aria-label="Side-by-side scores out of 10" className="w-full table-fixed text-left text-xs text-white sm:text-sm">
+        <table aria-label="Side-by-side scores out of 10" className="w-full table-fixed text-left text-xs text-white [overflow-wrap:anywhere] sm:text-sm">
           <caption className="pb-4 text-left leading-5 text-white/70">
-            Gap = {left.name} minus {right.name}. A dash means one or both scores are unavailable.
+            Gap = {left.name} minus {right.name}. A dash means one or both scores are unavailable. The table includes 16 and H09 for context, even though both are excluded from the overall rank.
           </caption>
           <thead className="border-b border-orange-500/25 text-orange-200">
             <tr>
@@ -159,34 +154,32 @@ export default function BenchmarkExplorer({ sites, criteria }: Props) {
             {criteria.map((label, i) => (
               <tr key={label}>
                 <th scope="row" className="py-3 pr-2 font-normal text-white/80">
-                  <span className="mr-2 text-orange-300">{String(i + 1).padStart(2, '0')}</span>{label}
+                  <span className="mr-2 text-orange-300">{criterionCode(i)}</span>{label}
                 </th>
-                {[left, right].map((site, index) => {
-                  const value = site.scores[i]
-                  const other = (index === 0 ? right : left).scores[i]
+                {[firstRatings, secondRatings].map((ratings, index) => {
+                  const value = ratings[i]
+                  const other = (index === 0 ? secondRatings : firstRatings)[i]
                   const leads = value !== null && other !== null && value > other
                   return (
-                    <td key={site.id} className={'text-right ' + (leads ? 'font-bold text-orange-300' : 'text-white/80')}>
+                    <td key={index} className={'text-right ' + (leads ? 'font-bold text-orange-300' : 'text-white/80')}>
                       {leads && <ArrowUp aria-label="Higher score" role="img" size={13} className="mr-1 inline" />}
                       {formatScore(value)}
                     </td>
                   )
                 })}
-                <td className="text-right text-white/75">{difference(left.scores[i], right.scores[i])}</td>
+                <td className="text-right text-white/75">{difference(firstRatings[i], secondRatings[i])}</td>
               </tr>
             ))}
           </tbody>
           <tfoot className="border-t border-orange-500/30 tabular-nums">
             {views.map(view => {
-              const [first, second] = [left, right].map(site => view.id === 'overall'
-                ? average(site.scores)
-                : site.eligible ? average(site.scores.slice(0, view.id === 'buyers' ? 13 : 15)) : null)
+              const [first, second] = [left, right].map(site => scoreFor(site, view.id).score)
               return (
                 <tr key={view.id} className={view.id === 'overall' ? 'bg-orange-500/10 font-bold text-orange-200' : 'text-white/80'}>
                   <th scope="row" className="py-3">{view.title}</th>
                   <td className="text-right">{formatScore(first)}</td>
                   <td className="text-right">{formatScore(second)}</td>
-                  <td className="text-right">{difference(first, second)}</td>
+                  <td className="text-right">{difference(left.eligible ? first : null, right.eligible ? second : null)}</td>
                 </tr>
               )
             })}

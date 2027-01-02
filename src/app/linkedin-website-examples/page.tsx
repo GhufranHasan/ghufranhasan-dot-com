@@ -8,6 +8,7 @@ import JsonLd from '@/components/JsonLd'
 import WebsiteTechnicalEvidence from '@/components/resources/WebsiteTechnicalEvidence'
 import {
   archivedExamples,
+  beforeRetest,
   comparisonCriteria,
   conversionBaselineDate,
   peerReviewDate,
@@ -18,29 +19,29 @@ import {
   scoreCriteria,
   technicalSnapshotDate,
 } from '@/data/linkedinWebsiteExamples'
-import { average, formatScore, rankWebsites } from '@/data/benchmarkScores'
+import { average, criterionCode, formatScore, heuristicLabels, rankWebsites, scoreFor } from '@/data/benchmarkScores'
 import benchmark from '@/data/websiteBenchmark.json'
 import BenchmarkExplorer from './BenchmarkExplorer'
 
 const path = '/linkedin-website-examples'
 const pageUrl = 'https://ghufranhasan.com' + path
-const headline = `${benchmark.length} website examples: conversion, SEO, security and cookies`
-const description = `Compare ${benchmark.length} websites across 16 criteria. Inspect the evidence for buyer experience, technical SEO, security headers and cookie consent.`
-const scorecards = benchmark.map(({ id, name, model, url, scores }) => ({ id, name, model, url, scores }))
+const headline = `${benchmark.length} website examples: what earns the next click?`
+const description = `Compare ${benchmark.length} websites on 24 shared checks. Explore buying journeys, usability, technical SEO, security headers and separate cookie consent evidence.`
+const scorecards = benchmark.map(({ id, name, model, url, scores, heuristics }) => ({ id, name, model, url, scores, heuristics }))
 const rankings = rankWebsites(scorecards, 'overall')
 const retest = benchmark.find(site => site.id === 'ghufran')!
 const reviewDate = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' })
-const retestDate = reviewDate.format(new Date(retest.reviewed ?? peerReviewIsoDate))
-const scored = rankings.reduce((sum, row) => sum + row.count, 0)
+const scored = scorecards.reduce((sum, site) => sum + [...site.scores, ...site.heuristics].filter(value => value !== null).length, 0)
 const actionCount = benchmark.reduce((count, site) => count + site.actions.length, 0)
 const unscoredConsent = benchmark.filter(site => site.scores[15] === null).length
-const labels = comparisonCriteria.map(item => item.title)
+const labels = [...comparisonCriteria.map(item => item.title), ...heuristicLabels]
+const criteria = labels.map((label, i) => ({ code: criterionCode(i), label }))
 const heading = 'font-bebas text-3xl leading-tight text-white md:text-5xl'
 const summaryStyle = 'flex min-h-14 cursor-pointer list-none items-center justify-between gap-3 py-4 font-semibold text-white hover:text-orange-300 focus-visible:outline-2 focus-visible:outline-orange-300'
 const link = 'text-orange-300 underline underline-offset-4 hover:text-white'
 
 export const metadata = createPageMetadata({
-  title: `${benchmark.length} Websites: Conversion, SEO & Security`,
+  title: `${benchmark.length} Websites: Usability, Conversion, SEO & Security`,
   description, path, type: 'article',
 })
 
@@ -52,7 +53,7 @@ const articleSchema = {
   dateModified: rankingUpdatedIsoDate,
   author: { '@type': 'Person', '@id': personId, name: 'Ghufran Hasan', url: 'https://ghufranhasan.com/about' },
   publisher: { '@type': 'Person', '@id': personId, name: 'Ghufran Hasan', url: 'https://ghufranhasan.com' },
-  about: ['Website conversion', 'LinkedIn-to-website funnels', 'Technical SEO', 'Response headers', 'Cookie consent'],
+  about: ['Usability', 'Website conversion', 'LinkedIn-to-website funnels', 'Technical SEO', 'Response headers', 'Cookie consent'],
 }
 
 const checklists = [
@@ -80,10 +81,15 @@ function DisclosureIcon() {
 }
 
 function RetestSummary() {
-  const rows = labels.map((label, i) => ({
-    label, before: previousGhufranScores[i], after: retest.scores[i],
+  const before = [...beforeRetest.scores, ...beforeRetest.heuristics]
+  const after = [...retest.scores, ...retest.heuristics]
+  const changes = criteria.map(({ code, label }, i) => ({
+    code, label, from: before[i], to: after[i],
+  })).filter(row => row.from !== row.to)
+  const rows = comparisonCriteria.map(({ title }, i) => ({
+    label: title, before: previousGhufranScores[i], after: beforeRetest.scores[i],
   }))
-  rows.push({ label: 'Overall', before: average(previousGhufranScores)!, after: average(retest.scores) })
+  rows.push({ label: 'Original 16', before: average(previousGhufranScores)!, after: average(beforeRetest.scores)! })
 
   return (
     <section id="retest" className="scroll-mt-24 border-t border-orange-500/20 py-14 md:py-20">
@@ -92,13 +98,14 @@ function RetestSummary() {
           <SectionBadge icon={FileSearch} className="mb-5">Ghufran Hasan · January retest</SectionBadge>
           <h2 className={heading}>A shorter path to a free review</h2>
           <p className="mt-5 leading-7 text-white/80">
-            My overall score rose from 8.54 to 8.89, moving from third to first. On the 15 shared criteria I ranked second (8.82), and on buyer experience I moved from sixth to third (8.79).
+            The free review moved from the tenth Tab stop to the second. Enter focuses the form heading.
+            The next Tab reaches Email. A visitor needs only an email address and LinkedIn profile, not a website.
           </p>
           <dl className="my-6 grid gap-5 border-y border-white/10 py-6 sm:grid-cols-3">
             {[
-              ['Required indicators', '14 → 2', 'Email and LinkedIn profile only.'],
-              ['Submit button position', '2,633 → 535 px', 'From the top at 390 × 844.'],
-              ['Hero links before consent', '10/10 per screen', 'Five tap points on each of two links.'],
+              ['Overall · 24 checks', '8.85 → 9.32', 'Second to first, up 0.47 points.'],
+              ['Original 16 criteria', '8.89 → 8.98', 'Five ratings improved.'],
+              ['Nine shared usability checks', '8.89 → 10.00', 'Consistency, efficiency and visual focus improved.'],
             ].map(([label, value, note]) => (
               <div key={label}>
                 <dt className="text-sm text-white/75">{label}</dt>
@@ -109,12 +116,52 @@ function RetestSummary() {
             ))}
           </dl>
           <p className="text-sm leading-6 text-white/75">
-            Both review links were reachable at 360 × 800, 390 × 844, 430 × 932 and 1440 × 900. No form was submitted. This measures access, not enquiries or membership growth. <Link className={link} href="/work">See the mobile test</Link>.
+            At 390 × 844 the menu link moved from 933 to 101 px from the top. Both hero actions, the menu link
+            and the form button passed all five tap checks at each size before a privacy choice. No enquiry was sent.
+          </p>
+          <dl className="my-5 grid gap-3 text-sm leading-6 text-white/80 sm:grid-cols-3">
+            {[
+              ['360 × 800', 448, 508, 530],
+              ['390 × 844', 473, 533, 572],
+              ['430 × 932', 428, 488, 535],
+            ].map(([size, review, sample, submit]) => (
+              <div key={size} className="border-l-2 border-orange-500/40 pl-3">
+                <dt className="font-semibold text-orange-300">{size}</dt>
+                <dd>Review {review} px · Sample {sample} px<br />Menu 101 px · Submit {submit} px</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="text-sm leading-6 text-white/75">
+            <strong className="text-white">What still needs work:</strong> Before a choice, pricing buttons started at 905 px on a 900 px desktop
+            and 970 px at 390 × 844. After Reject they started at 799 and 780 px. The notice pushed them down, not over them.
+            The smallest two phones needed scrolling to see all privacy controls.
           </p>
           <details className="group mt-4">
-            <summary className={summaryStyle}>All 16 scores before and after <DisclosureIcon /></summary>
+            <summary className={summaryStyle}>Eight ratings changed in the January 2 retest <DisclosureIcon /></summary>
             <table className="w-full table-fixed text-right text-xs text-white/85 tabular-nums sm:text-sm">
-              <caption className="sr-only">Ghufran Hasan: {peerReviewDate} to {retestDate}</caption>
+              <caption className="pb-3 text-left leading-6">Both editions are dated {rankingUpdatedDate}. The headline now names qualified enquiries, the review wording is consistent and visitors advance examples themselves.</caption>
+              <thead>
+                <tr className="text-orange-300">
+                  <th scope="col" className="w-[43%] py-3 text-left">Check</th>
+                  <th scope="col">Prior</th><th scope="col">Retest</th><th scope="col">Change</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-white/10">
+                {changes.map(({ code, label, from, to }) => (
+                  <tr key={code}>
+                    <th scope="row" className="py-3 pr-2 text-left font-normal">{code} {label}</th>
+                    <td>{formatScore(from)}</td><td>{formatScore(to)}</td>
+                    <td>{to === null ? 'Unscored' : (to > from ? '+' : '') + formatScore(to - from)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </details>
+          <details className="group border-t border-white/10">
+            <summary className={summaryStyle}>Earlier comparison · December 28 to January 1 <DisclosureIcon /></summary>
+            <p className="mb-3 text-sm text-white/75">The earlier mobile test recorded the change from 14 required indicators to two. <Link className={link} href="/work">See the original test</Link>.</p>
+            <table className="w-full table-fixed text-right text-xs text-white/85 tabular-nums sm:text-sm">
+              <caption className="sr-only">Ghufran Hasan: {peerReviewDate} to January 1, 2027</caption>
               <thead>
                 <tr className="text-orange-300">
                   <th scope="col" className="w-[43%] py-3 text-left">Criterion</th>
@@ -123,7 +170,7 @@ function RetestSummary() {
               </thead>
               <tbody className="divide-y divide-white/10">
                 {rows.map(({ label, before, after }) => (
-                  <tr key={label} className={label === 'Overall' ? 'font-bold text-orange-300' : ''}>
+                  <tr key={label} className={label === 'Original 16' ? 'font-bold text-orange-300' : ''}>
                     <th scope="row" className="py-3 pr-2 text-left font-medium">{label}</th>
                     <td>{formatScore(before)}</td><td>{formatScore(after)}</td>
                     <td>{after === null ? 'Unscored' : (after > before ? '+' : '') + formatScore(after - before)}</td>
@@ -202,12 +249,13 @@ function HiFiveGemsJourney() {
 
 function SiteReview({ site }: { site: (typeof benchmark)[number] }) {
   const reviewed = site.reviewed ?? peerReviewIsoDate
-  const hasMobileCheck = site.id === 'jannat' || site.id === 'hi-five-gems'
+  const ratings = [...site.scores, ...site.heuristics]
+  const overall = scoreFor(site, 'overall').score
   return (
     <details className="group border-t border-orange-500/20">
       <summary className={summaryStyle}>
         <span>{site.name}<span className="mt-1 block text-sm font-normal text-white/65">{site.model}</span></span>
-        <span className="ml-auto text-orange-300 tabular-nums">{formatScore(average(site.scores))}{site.id === 'hba' && ' (provisional)'}</span>
+        <span className="ml-auto text-orange-300 tabular-nums">{overall === null ? 'Unranked' : formatScore(overall)}</span>
         <DisclosureIcon />
       </summary>
       <div id={'review-' + site.id} className="scroll-mt-48 pb-10 text-sm leading-6 text-white/80 [overflow-wrap:anywhere]">
@@ -216,7 +264,8 @@ function SiteReview({ site }: { site: (typeof benchmark)[number] }) {
             Visit {site.name} <ExternalLink aria-hidden size={15} />
           </a>
           <span>
-            <time dateTime={reviewed}>{reviewDate.format(new Date(reviewed))}</time> · Audit pages {site.page}–{site.endPage ?? site.page + 1}
+            {site.id === 'ghufran' ? 'Retest' : 'Earlier profile'} · <time dateTime={reviewed}>{reviewDate.format(new Date(reviewed))}</time>
+            {site.task ? ` · Updated report pp. ${site.page}–${site.page + 2}` : ` · Updated report p. ${site.page}`}
           </span>
         </div>
         <p className="mb-4">{site.summary}</p>
@@ -261,15 +310,37 @@ function SiteReview({ site }: { site: (typeof benchmark)[number] }) {
         <h3 className="mt-6 font-semibold text-white">16 {labels[15]} · {formatScore(site.scores[15])}</h3>
         {site.consent.map((note, i) => (
           <p key={i} className="mt-2">
-            <strong>{['Before choice (' + site.seconds.toFixed(2) + 's)', 'Controls and notice', hasMobileCheck ? 'Mobile check' : 'Refusal test'][i]}:</strong> {note}
+            <strong>{[site.seconds === null ? 'Not tested' : 'Before choice (' + site.seconds.toFixed(1) + 's)', 'Controls and notice', 'Refusal test'][i]}:</strong> {note}
           </p>
         ))}
+        <h3 className="mt-6 font-semibold text-white">Usability · H01–H10</h3>
+        {site.task ? (
+          <>
+            <p className="mt-2">{site.task}</p>
+            <p><strong>Mobile check (390 × 844):</strong> {site.probe}</p>
+            <p><strong>Visible Tab stops (1440 × 900):</strong> {site.keyboard}</p>
+            <dl className="mt-4 grid gap-x-8 sm:grid-cols-2">
+              {heuristicLabels.map((label, index) => (
+                <div key={label} className="flex justify-between gap-2 border-t border-white/10 py-2">
+                  <dt>{criterionCode(16 + index)} {label}</dt>
+                  <dd className="font-semibold text-orange-300 tabular-nums">{formatScore(site.heuristics[index])}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="mt-3">
+              Nine shared checks: {formatScore(scoreFor(site, 'usability').score)} · All observed usability checks: {formatScore(average(site.heuristics))}
+            </p>
+          </>
+        ) : <p>All ten usability checks are unscored. Only the text assessment was available.</p>}
         <h3 className="mt-6 font-semibold text-white">Recommendations at the time of review</h3>
         {site.actions.map(action => (
           <div key={action.change} className="mt-4 border-l-2 border-orange-500/40 pl-4">
             <p className="font-medium text-orange-300">
               {action.priority} · {[action.criterion, ...('related' in action ? action.related ?? [] : [])]
-                .map(number => labels[number - 1] + ' (' + formatScore(site.scores[number - 1]) + ')')
+                .map(code => {
+                  const index = criteria.findIndex(item => item.code === code)
+                  return code + ' ' + labels[index] + ' (' + formatScore(ratings[index]) + ')'
+                })
                 .join(' · ')}
             </p>
             <p className="my-1">{action.change} {action.check}</p>
@@ -301,20 +372,19 @@ export default function LinkedInWebsiteExamplesPage() {
                 {benchmark.length} website examples: <span className="text-orange-400">what earns the next click?</span>
               </h1>
               <p className="mx-auto mt-5 max-w-3xl leading-7 text-white/80 md:text-lg">
-                Compare how service businesses, communities and shops explain their offer, build trust and guide a decision. See how technical SEO, security headers and cookie controls change the ranking.
+                Compare how service businesses, communities and shops guide visitors from interest to action.
+                The ranking combines 15 website criteria with nine shared usability checks.
               </p>
               <p className="mt-4 text-sm text-white/70">
                 Ranking updated <time dateTime={rankingUpdatedIsoDate}>{rankingUpdatedDate}</time> · {rankings.filter(row => row.eligible).length} ranked · 1 provisional
                 <span className="mt-1 block">
-                  New: <a className={link} href="#review-hi-five-gems">Hi Five Gems</a> ranks 11th at 7.72.
-                  My retest and <a className={link} href="#review-jannat">Jannat Digital</a> date to {retestDate}.
-                  The other 16 retain their <time dateTime={peerReviewIsoDate}>{peerReviewDate}</time> scores.
+                  Only ghufranhasan.com was retested. The other 18 assessments are carried forward from the preceding 19-site report.
                 </span>
               </p>
               <div className="mx-auto mt-9 grid max-w-4xl divide-y divide-orange-500/20 border-y border-orange-500/20 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
                 {rankings.slice(0, 3).map(site => (
                   <div key={site.id} className="grid grid-cols-[1fr_auto] items-center gap-x-2 py-4 text-left sm:block sm:px-3 sm:py-6 sm:text-center">
-                    <p className="text-xs text-white/70">#{site.rank} overall · {site.id === 'ghufran' ? 'Self-assessment' : site.count + '/16 scored'}</p>
+                    <p className="text-xs text-white/70">#{site.rank} overall · {site.id === 'ghufran' ? 'Self-assessment' : site.count + '/' + site.possible + ' scored'}</p>
                     <p className="col-start-1 font-semibold text-white sm:mt-2">{site.name}</p>
                     <p className="col-start-2 row-span-2 row-start-1 text-2xl font-semibold text-orange-300 tabular-nums sm:mt-2 sm:text-3xl">
                       {formatScore(site.score)} <span className="text-sm text-white/65">/ 10</span>
@@ -323,7 +393,7 @@ export default function LinkedInWebsiteExamplesPage() {
                 ))}
               </div>
               <p className="mt-5 text-sm leading-6 text-white/80">
-                My site scored 8.89 across all 16 criteria. On the 15 shared checks, Zeesy leads 8.84 to 8.82.{' '}
+                My site moved from second to first, 0.37 points ahead of Link Up by Jasmin. These are interface scores, not measured sales.{' '}
                 <a href="#retest" className={link}>What changed?</a>
               </p>
               <div className="mt-8 flex flex-wrap justify-center gap-3">
@@ -343,7 +413,7 @@ export default function LinkedInWebsiteExamplesPage() {
             <div className="mx-auto max-w-4xl">
               <h2 className={heading}>Website rankings</h2>
               <p className="my-5 leading-7 text-white/80">
-                The audit scored {scored} of {benchmark.length * labels.length} checks. The other {benchmark.length * labels.length - scored} were unverified and carry no weight. <a className={link} href="#method">How scoring works</a>
+                The audit scored {scored} of {benchmark.length * labels.length} checks. The other {benchmark.length * labels.length - scored} were unverified, not zero. <a className={link} href="#method">How scoring works</a>
               </p>
               <BenchmarkExplorer sites={scorecards} criteria={labels} />
             </div>
@@ -366,7 +436,7 @@ export default function LinkedInWebsiteExamplesPage() {
                   ['Enquiry flow', 'Hi Five Gems linked its SaaS guide to relevant services, but the contact form did not show which service the visitor chose. Carry that choice into the form and let the buyer change it.'],
                   ['Risk and effort', 'Zeesy put fit, delivery and exchange details close to the purchase. For a service, the equivalent is explaining scope and what happens after an enquiry.'],
                   ['Audience fit', 'My LinkedIn example addresses agencies. The homepage also speaks to community builders. Convertrium scored higher on audience specificity, 9.10 to 8.40.'],
-                  ['Buyer experience', 'My site scored 8.79, Jannat Digital 8.77 and Convertrium 8.75. The small differences reflect editorial judgment. They do not establish which site generates more enquiries.'],
+                  ['Buyer experience', 'My site scored 8.89, Jannat Digital 8.77 and Convertrium 8.75. The small differences reflect editorial judgment. They do not establish which site generates more enquiries.'],
                 ].map(([term, note]) => (
                   <div key={term} className="grid gap-2 py-5 md:grid-cols-[13rem_1fr]">
                     <dt className="font-semibold text-orange-300">{term}</dt>
@@ -383,7 +453,7 @@ export default function LinkedInWebsiteExamplesPage() {
             <div className="mx-auto max-w-4xl">
               <h2 className={heading}>Evidence and recommendations</h2>
               <p className="mb-6 mt-5 leading-7 text-white/75">
-                These are dated observations, not live tests. Each review includes the buyer journey, two ten-point checklists and consent evidence. The {actionCount} recommendations include impact and effort estimates. P0 needs immediate verification, P1 is high priority and P2 is a follow-up.
+                These are dated observations, not live tests. The scores below use the overall ranking. Each ranked site has a buyer journey, usability task, technical checklists and consent evidence. The {actionCount} recommendations include impact and effort estimates. P0 is an obstruction, P1 a significant issue and P2 a refinement.
               </p>
               {rankings.map(row => <SiteReview key={row.id} site={benchmark.find(site => site.id === row.id)!} />)}
             </div>
@@ -393,13 +463,20 @@ export default function LinkedInWebsiteExamplesPage() {
         <section id="method" className="texture-dots neon-purple scroll-mt-20 py-14 md:py-20">
           <div className="container-custom">
             <div className="mx-auto max-w-4xl space-y-5 leading-7 text-white/80">
-              <h2 className={heading}>How the 16 criteria were scored</h2>
+              <h2 className={heading}>How the 24 shared checks determine rank</h2>
               <p>
-                Source: <cite>Website Benchmark, {benchmark.length} Sites</cite>, {peerReviewDate}, updated {rankingUpdatedDate}. See pages 2–5 (method), 6–39 (evidence), 40–44 (gaps and priorities), 45 (my retest), 46–50 (Jannat Digital) and 51–55 (Hi Five Gems).
+                Source: <cite>Website Benchmark, {benchmark.length} Sites</cite>, updated edition, {rankingUpdatedDate}. See pages 2–6 (ranking and retest), 7–10 (scorecards and browser checks), 11–12 (priorities), 13–14 (method and limits) and 15–69 (site evidence).
                 I’m <Link className={link} href="/about">Ghufran Hasan</Link>. My website is included as a self-assessment, not independent validation. The scores describe public evidence, not measured sales or conversion rates.
               </p>
               <p>
-                Add the verified scores, divide by the number scored, then round half up to two decimal places. Each scored item has equal weight. For my site, 142.30 ÷ 16 = 8.89. Sites need all of criteria 01–15 for a rank. Equal displayed averages share a rank.
+                Overall = (01–15 + H01–H08 + H10) ÷ 24. All 24 scores are required. Website checks contribute 62.5% and usability 37.5%.
+                For my site, (133.60 + 90.00) ÷ 24 = 9.32. Scores round half up to two decimals. Equal displayed scores share a rank.
+              </p>
+              <p>
+                The original score averages verified criteria 01–16. Consent (16) and error recovery (H09) are reported separately from the overall rank.
+                Only six forms had offline error tests. A single reviewer scored each usability task from 10 (no observed issue) to 0 (blocked), subtracting 2.5 per severity level.
+                Tab checks measured whether the centre of each focused control was visible. A miss alone does not prove a keyboard trap.
+                No participants rated satisfaction or completed purchases.
               </p>
               <details className="group border-y border-white/15">
                 <summary className={summaryStyle}>01–13 · Buyer experience <DisclosureIcon /></summary>

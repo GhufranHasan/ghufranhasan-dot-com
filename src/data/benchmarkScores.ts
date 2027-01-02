@@ -1,5 +1,14 @@
 export type Rating = number | null
-export type RankingMode = 'overall' | 'buyers' | 'common'
+export type RankingMode = 'overall' | 'original' | 'usability' | 'buyers' | 'common'
+
+export const heuristicLabels = [
+  'Status feedback', 'Familiar language', 'Control and exit', 'Consistency', 'Error prevention',
+  'Recognition', 'Efficiency', 'Visual focus', 'Error recovery', 'Help and guidance',
+]
+
+export function criterionCode(index: number) {
+  return index < 16 ? String(index + 1).padStart(2, '0') : 'H' + String(index - 15).padStart(2, '0')
+}
 
 export type Scorecard = {
   id: string
@@ -7,6 +16,7 @@ export type Scorecard = {
   model: string
   url: string
   scores: Rating[]
+  heuristics: Rating[]
 }
 
 export function formatScore(score: Rating) {
@@ -21,14 +31,28 @@ export function average(scores: Rating[]) {
   return Math.round(total / known.length) / 100
 }
 
+// Consent (16) and error recovery (H09) were not observed on every ranked site.
+export function scoreFor({ scores, heuristics }: Pick<Scorecard, 'scores' | 'heuristics'>, mode: RankingMode) {
+  const shared = [...heuristics.slice(0, 8), heuristics[9]]
+  const common = scores.slice(0, 15)
+  const values = {
+    overall: [...common, ...shared],
+    original: scores,
+    usability: shared,
+    buyers: scores.slice(0, 13),
+    common,
+  }[mode]
+  const possible = { overall: 24, original: 16, usability: 9, buyers: 13, common: 15 }[mode]
+  const known = values.filter(value => value != null)
+  const eligible = mode === 'original'
+    ? common.length === 15 && common.every(value => value != null)
+    : known.length === possible
+  const score = eligible || mode === 'original' ? average(known) : null
+  return { eligible, score, count: known.length, possible }
+}
+
 export function rankWebsites(sites: Scorecard[], mode: RankingMode) {
-  const count = { overall: 16, buyers: 13, common: 15 }[mode]
-  const rows = sites.map(site => {
-    const values = site.scores.slice(0, count)
-    const eligible = site.scores.slice(0, 15).every(value => value !== null)
-    const score = eligible || mode === 'overall' ? average(values) : null
-    return { ...site, eligible, score, count: values.filter(value => value !== null).length, possible: count }
-  })
+  const rows = sites.map(site => ({ ...site, ...scoreFor(site, mode) }))
   rows.sort((a, b) => Number(b.eligible) - Number(a.eligible) || (b.score ?? 0) - (a.score ?? 0))
   return rows.map(row => ({
     ...row,

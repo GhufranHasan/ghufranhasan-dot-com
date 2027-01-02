@@ -5,8 +5,12 @@
     "url": "https://www.linkupbyjasmin.com/",
     "model": "Community",
     "summary": "A buyer can compare two commitments before scrolling.",
-    "page": 6,
+    "page": 18,
     "scores": [9.2, 9.4, 9.2, 9.5, 9.3, 9.7, 9.2, 8.1, 9.6, 9.3, 9.1, 8.3, 5.9, 10, 4, null],
+    "heuristics": [10, 10, 10, 10, 10, 10, 7.5, 7.5, null, 10],
+    "task": "Compare annual and lifetime membership, then find help.",
+    "probe": "Open Menu · y = 23 px · 5/5 hits · Price and FAQ navigation.",
+    "keyboard": "12/12 at 120 ms.",
     "evidence": [
       {
         "finding": "Names personal branding and the community format immediately. “Award-winning” adds less than the stated category.",
@@ -64,20 +68,20 @@
     "seo": [true, true, true, true, true, true, true, true, true, true],
     "headers": [true, true, false, false, true, true, false, false, false, false],
     "consent": [
-      "A conversions endpoint was contacted. A purchase cannot be inferred. POST t.whop.tw/conversions · 25.6s · HTTP 200 POST www.linkupbyjasmin.com/api/census/render-batch · 24.6s · HTTP 200",
-      "No refusal control seen in this viewport. No dedicated notice link identified in the reviewed homepage controls. Further availability unverified.",
-      "No visible refusal was available in this sample. The choice outcome remains unverified."
+      "No matching request attempt in this sample.",
+      "No notice verified in the sample.",
+      "No visible refusal was verified. The result after a choice is unknown."
     ],
-    "seconds": 44.8,
+    "seconds": 39.5,
     "actions": [
       {
         "priority": "P2",
         "url": "https://www.linkupbyjasmin.com/",
-        "criterion": 13,
-        "change": "Publish one member story and one sample workshop on standalone URLs. Link them from #wins and #included.",
+        "criterion": "H07",
+        "change": "Add a keyboard shortcut from the logo to both membership prices.",
         "impact": "Medium",
-        "effort": "Medium",
-        "check": "Make evidence shareable before purchase. Track entry visits and pricing clicks."
+        "effort": "Low",
+        "check": "Confirm that the shortcut shows both prices before any payment step."
       }
     ]
   },
@@ -87,8 +91,12 @@
     "url": "https://www.mentoriadigitals.com/",
     "model": "B2B acquisition",
     "summary": "A sharp LinkedIn promise leads to an application with little cost context.",
-    "page": 8,
+    "page": 45,
     "scores": [9.4, 9.5, 9.2, 8.5, 9.4, 4.6, 8.6, 8.4, 8.1, 8.8, 8.7, 8.2, 5.8, 8, 3, null],
+    "heuristics": [7.5, 7.5, 10, 7.5, 5, 5, 10, 7.5, null, 7.5],
+    "task": "Find the application for a LinkedIn engagement.",
+    "probe": "Apply to work together · y = 476 px · 5/5 hits · /book-a-call.",
+    "keyboard": "12/12 at 120 ms.",
     "evidence": [
       {
         "finding": "The headline connects LinkedIn to acquiring clients with little interpretation required.",
@@ -146,20 +154,20 @@
     "seo": [true, true, true, true, false, true, false, true, true, true],
     "headers": [true, true, false, false, false, true, false, false, false, false],
     "consent": [
-      "Clarity requests were attempted. Collection success remains unverified. POST h.clarity.ms/collect · 26.5s · attempt · ×3 POST events.framer.com/anonymous · 17.6s · HTTP 200",
-      "No refusal control seen in this viewport. Sitemap only in inspected paths. Retrieved notice · /privacy-policy · HTTP 200",
-      "No visible refusal was available in this sample. The choice outcome remains unverified."
+      "First matching request attempt: f.clarity.ms/collect at 26.07s.",
+      "No notice verified in the sample.",
+      "No visible refusal was verified. The result after a choice is unknown."
     ],
-    "seconds": 30.1,
+    "seconds": 26.1,
     "actions": [
       {
         "priority": "P1",
         "url": "https://www.mentoriadigitals.com/book-a-call",
-        "criterion": 6,
-        "change": "Show a minimum commitment, billing interval and exclusions above the application.",
+        "criterion": "H06",
+        "change": "Repeat the scope, call length and fit criteria above booking. Offer a contact alternative.",
         "impact": "High",
         "effort": "Low",
-        "check": "Help founders self-qualify and monitor budget mismatches."
+        "check": "Check the handoff with and without the booking widget."
       }
     ]
   },
@@ -169,8 +177,12 @@
     "url": "https://webrahim.com/",
     "model": "Conversion design",
     "summary": "Strong qualification for coaches, with an investment question left open.",
-    "page": 10,
+    "page": 27,
     "scores": [9.3, 9.7, 9.1, 9.1, 9.1, 5.1, 8.7, 7.6, 8.5, 9.1, 8.3, 8.6, 5.5, 6, 7, null],
+    "heuristics": [10, 10, 10, 10, 7.5, 10, 2.5, 10, null, 10],
+    "task": "Open the coaching fit check and exit without answering.",
+    "probe": "See if we are a fit · y = 519 px · 5/5 hits · Question 1 of 5.",
+    "keyboard": "10/12 at 120 ms, 10/12 at 950 ms.",
     "evidence": [
       {
         "finding": "A recognisable problem gives the supporting line room to name the service and the buyer.",
@@ -228,29 +240,20 @@
     "seo": [true, true, true, false, false, false, false, true, true, true],
     "headers": [true, true, true, false, true, true, true, true, false, false],
     "consent": [
-      "Google Analytics and Clarity endpoints were contacted. POST www.google-analytics.com/g/collect · 23.7s · HTTP 204 POST a.clarity.ms/collect · 35.4s · attempt",
-      "No refusal control seen in this viewport. Footer notice · /privacy-policy/ · HTTP 200",
-      "No visible refusal was available in this sample. The choice outcome remains unverified."
+      "First matching request attempt: www.google-analytics.com/g/collect at 25.46s.",
+      "/privacy-policy/ returned HTTP 200.",
+      "No visible refusal was verified. The result after a choice is unknown."
     ],
-    "seconds": 37.1,
+    "seconds": 36.9,
     "actions": [
       {
         "priority": "P1",
-        "url": "https://webrahim.com/#offer-section",
-        "criterion": 6,
-        "change": "Show the minimum for LAUNCH and distinguish SCALE project fees from AURA retainers. Keep the pipeline example separate.",
+        "url": "https://webrahim.com/",
+        "criterion": "H07",
+        "change": "Keep the closed fit panel out of the Tab order.",
         "impact": "High",
         "effort": "Low",
-        "check": "Decrease price-only questions. Measure qualified calls by tier."
-      },
-      {
-        "priority": "P2",
-        "url": "https://webrahim.com/robots.txt",
-        "criterion": 14,
-        "change": "Update the sitemap declaration to the working /sitemap.xml or restore the advertised file. Align the listed policy URL with the site link.",
-        "impact": "Medium",
-        "effort": "Low",
-        "check": "Eliminate the observed 404 from the declared route. Validate both XML and linked locations."
+        "check": "Verify that focus enters the open panel and returns to its trigger on close."
       }
     ]
   },
@@ -260,8 +263,12 @@
     "url": "https://www.literallyacademy.com/",
     "model": "Free training",
     "summary": "The free course is clear, but buyers meet the registration form after a large result graphic.",
-    "page": 12,
-    "scores": [8.9, 7.4, 7.5, 8.3, 7.9, 9.4, 8.1, 7, 5.8, 8.1, 7.5, 9, 5.2, 5, 3, 4],
+    "page": 60,
+    "scores": [8.9, 7.4, 7.5, 8.3, 7.9, 9.4, 8.1, 7, 5.8, 8.1, 7.5, 9, 5.2, 5, 3, 6],
+    "heuristics": [10, 10, 10, 7.5, 5, 5, 5, 5, 7.5, 7.5],
+    "task": "Reach the free course form and inspect a local input error.",
+    "probe": "Name · y = 856 px · 0/5 hits · Slide 2 and form below fold.",
+    "keyboard": "12/12 at 120 ms.",
     "evidence": [
       {
         "finding": "The opening promise names LinkedIn, personal branding and a seven-day horizon. A specific success test is less clear.",
@@ -319,29 +326,20 @@
     "seo": [true, true, true, false, false, true, false, true, false, false],
     "headers": [true, true, false, false, false, true, false, false, false, false],
     "consent": [
-      "Advertising and analytics endpoints were contacted before a choice. POST stats.g.doubleclick.net/g/collect · 14.6s · HTTP 204 GET px.ads.linkedin.com/collect · 19.4s · HTTP 302 · ×3 POST www.google-analytics.com/g/s/collect · 21.7s · HTTP 204",
-      "Allow all cookies / Deny all / Cookie settings Learn more and Privacy Policy · /privacy-policy · HTTP 200",
-      "Deny all at 30.8s dismissed the panel. px.ads.linkedin.com/collect at 31.9s and px4.ads.linkedin.com/collect at 32.0s. _ga and _fbp were no longer present at follow-up. A slower retry was needed."
+      "First matching request attempt: stats.g.doubleclick.net/g/collect at 18.23s.",
+      "/privacy-policy returned HTTP 200.",
+      "Deny all at 55.55s dismissed the panel. No matching collection attempt followed in 11 seconds. A diagnostic GIF did not count as collection."
     ],
-    "seconds": 40.4,
+    "seconds": 55.3,
     "actions": [
       {
-        "priority": "P0",
+        "priority": "P1",
         "url": "https://www.literallyacademy.com/",
-        "criterion": 16,
-        "change": "Trace the DoubleClick and LinkedIn requests on a clean load and after Deny all. Gate optional tags and repeat with fresh storage.",
+        "criterion": "H07",
+        "change": "Add a first-screen “Start the free course” shortcut and persistent Name and Email labels.",
         "impact": "High",
-        "effort": "Medium",
-        "check": "Confirm the refusal path respects the intended tag settings. Account for every remaining request."
-      },
-      {
-        "priority": "P2",
-        "url": "https://www.literallyacademy.com/",
-        "criterion": 14,
-        "change": "Remove the stray workout heading and placeholder blocks in source. Use one main heading and meaningful section headings.",
-        "impact": "Medium",
         "effort": "Low",
-        "check": "Align source content with the course. Check H1 count and source text after publishing."
+        "check": "At 390 × 844, confirm the shortcut focuses a labelled field."
       }
     ]
   },
@@ -351,8 +349,12 @@
     "url": "https://www.nikolettjaksa.com/",
     "model": "LinkedIn services",
     "summary": "Strong personal authority competes with two simultaneous requests for attention.",
-    "page": 14,
-    "scores": [9, 8.6, 7.3, 9.1, 7, 7.2, 9.1, 8.4, 8, 8.2, 7.4, 9.2, 8.3, 8, 3, 4],
+    "page": 54,
+    "scores": [9, 8.6, 7.3, 9.1, 7, 7.2, 9.1, 8.4, 8, 8.2, 7.4, 9.2, 8.3, 8, 3, 6],
+    "heuristics": [7.5, 10, 7.5, 7.5, 5, 10, 2.5, 2.5, 5, 7.5],
+    "task": "Dismiss the newsletter to recover access to services.",
+    "probe": "Explore ways to work together → · y = 368 px · 0/5 hits · Late overlay · Escape.",
+    "keyboard": "4/12 at 120 ms, 4/12 at 950 ms.",
     "evidence": [
       {
         "finding": "The benefit is direct, although paid services take longer to identify than the desired outcome.",
@@ -410,29 +412,20 @@
     "seo": [true, true, true, true, false, true, false, true, true, true],
     "headers": [true, true, false, false, false, true, false, false, false, false],
     "consent": [
-      "Analytics and Clarity endpoints were contacted while a choice was available. POST www.google-analytics.com/g/collect · 14.7s · HTTP 204 POST q.clarity.ms/collect · 21.3s · HTTP 204 · ×6",
-      "Customise / Reject All / Accept All Footer privacy policy · /privacy-policy · HTTP 200",
-      "Reject All at 29.6s dismissed the panel. POST l.clarity.ms/collect at 32.0s and 39.5s. CLID and MUID remained in the browser jar."
+      "First matching request attempt: www.google-analytics.com/g/collect at 15.77s.",
+      "/privacy-policy returned HTTP 200.",
+      "Reject All at 54.82s dismissed the panel. No matching collection attempt followed in 11 seconds. CLID, _clck and cookieyes-consent remained."
     ],
-    "seconds": 34.8,
+    "seconds": 54.6,
     "actions": [
       {
         "priority": "P0",
         "url": "https://www.nikolettjaksa.com/",
-        "criterion": 16,
-        "change": "Check when Clarity loads relative to the consent provider. Review the two post-rejection collect attempts and retest on reload.",
+        "criterion": "H07",
+        "change": "Wait for visitors to request the newsletter. Keep background controls inactive until the dialog closes.",
         "impact": "High",
         "effort": "Medium",
-        "check": "Make the purpose and timing of any retained telemetry explicit."
-      },
-      {
-        "priority": "P2",
-        "url": "https://www.nikolettjaksa.com/",
-        "criterion": 5,
-        "change": "Delay the newsletter dialog until after the privacy choice and an engagement signal. Keep the services route exposed.",
-        "impact": "Medium",
-        "effort": "Low",
-        "check": "Avoid overlapping decisions. Compare service visits and newsletter opt-ins."
+        "check": "Check that every Tab stop is visible and focus returns on dismissal."
       }
     ]
   },
@@ -442,8 +435,12 @@
     "url": "https://hristobutchvarov.vercel.app/",
     "model": "LinkedIn design",
     "summary": "Clear deliverables and a concrete price lead buyers toward a social message.",
-    "page": 16,
+    "page": 42,
     "scores": [9, 9.4, 9, 9.3, 8.1, 8.7, 8.3, 6.7, 8.6, 8.1, 8.9, 6.7, 5.1, 6, 2, null],
+    "heuristics": [10, 7.5, 10, 5, 7.5, 10, 7.5, 5, null, 10],
+    "task": "Inspect the default LinkedIn design package.",
+    "probe": "Order Now · y = 475 px · 5/5 hits · /#Services.",
+    "keyboard": "10/12 at 120 ms.",
     "evidence": [
       {
         "finding": "The promise makes profile design and the desired shift easy to recognise.",
@@ -501,20 +498,20 @@
     "seo": [true, true, true, false, true, true, false, true, false, false],
     "headers": [true, true, false, false, false, false, false, false, false, false],
     "consent": [
-      "No matching collection attempt in this sample. 21 requests failed, including Sanity assets.",
-      "No refusal control seen in this viewport. No dedicated notice link identified in the reviewed homepage controls. Further availability unverified.",
-      "No visible refusal was available in this sample. The choice outcome remains unverified."
+      "No matching request attempt in this sample.",
+      "No notice verified in the sample.",
+      "No visible refusal was verified. The result after a choice is unknown."
     ],
-    "seconds": 27.5,
+    "seconds": 27.8,
     "actions": [
       {
         "priority": "P1",
-        "url": "https://hristobutchvarov.vercel.app/#Services",
-        "criterion": 12,
-        "change": "Pair the selected bundle with an on-site enquiry form and keep LinkedIn as an optional route.",
+        "url": "https://hristobutchvarov.vercel.app/",
+        "criterion": "H04",
+        "change": "Use “Compare design packages” for the homepage jump. Name the order channel on the final action.",
         "impact": "High",
-        "effort": "Medium",
-        "check": "Preserve purchase intent for buyers without LinkedIn. Compare enquiries by channel."
+        "effort": "Low",
+        "check": "Check that the offer heading clears the fixed bar."
       }
     ]
   },
@@ -524,8 +521,12 @@
     "url": "https://leadwithmuneeba.com/",
     "model": "Personal brand design",
     "summary": "Useful free tools and a strong gallery lack an easy way to estimate the paid engagement.",
-    "page": 18,
+    "page": 63,
     "scores": [8, 6.6, 8.3, 8, 7.5, 3.6, 8.6, 7.5, 4.2, 7.5, 8.5, 8.6, 7.3, 6, 2, null],
+    "heuristics": [10, 10, 10, 7.5, 5, 7.5, 7.5, 7.5, null, 5],
+    "task": "Find the portfolio and compare contact options.",
+    "probe": "Menu · y = 31 px · 5/5 hits · Portfolio drawer.",
+    "keyboard": "11/12 at 120 ms, 12/12 at 950 ms.",
     "evidence": [
       {
         "finding": "The headline identifies personal brand design. The nearby platform reference supplies more specificity.",
@@ -583,29 +584,20 @@
     "seo": [true, true, false, true, false, false, false, true, true, true],
     "headers": [true, false, true, false, false, false, false, false, false, false],
     "consent": [
-      "No matching collection attempt in this sample.",
-      "No refusal control seen in this viewport. No dedicated notice link identified in the reviewed homepage controls. Further availability unverified.",
-      "No visible refusal was available in this sample. The choice outcome remains unverified."
+      "No matching request attempt in this sample.",
+      "No notice verified in the sample.",
+      "No visible refusal was verified. The result after a choice is unknown."
     ],
-    "seconds": 30.1,
+    "seconds": 32.6,
     "actions": [
       {
         "priority": "P1",
-        "url": "https://leadwithmuneeba.com/#myoffer",
-        "criterion": 6,
-        "change": "Attach a starting price, delivery window and revision count to one banner package. Explain the quote process for writing.",
+        "url": "https://leadwithmuneeba.com/",
+        "criterion": "H05",
+        "change": "Describe the reservation, where the form opens and when a reply is likely.",
         "impact": "High",
         "effort": "Low",
-        "check": "Reduce generic enquiries and prompt offer-specific briefs."
-      },
-      {
-        "priority": "P2",
-        "url": "https://leadwithmuneeba.com/",
-        "criterion": 14,
-        "change": "Add a descriptive title and description for LinkedIn design, one H1 and a social preview with a portfolio image.",
-        "impact": "Medium",
-        "effort": "Low",
-        "check": "Give shared links and page source clearer context. Retest the HTML and preview."
+        "check": "Check whether first-time visitors can explain the next step before opening the form."
       }
     ]
   },
@@ -615,8 +607,12 @@
     "url": "https://sites.google.com/view/nehal-anees/home?authuser=0&pli=1",
     "model": "SEO and training",
     "summary": "Prices are concrete, while training and implementation share a general contact route.",
-    "page": 20,
+    "page": 57,
     "scores": [7.5, 7.2, 6.6, 8.4, 6.8, 9, 6.9, 7.5, 5.6, 7, 6.8, 6.5, 6.7, 5, 6, null],
+    "heuristics": [10, 10, 10, 7.5, 7.5, 10, 7.5, 5, null, 5],
+    "task": "Locate training prices and the contact route in the sidebar.",
+    "probe": "Show sidebar · y = 0 px · 5/5 hits · Pricing Plans sidebar.",
+    "keyboard": "11/12 at 120 ms.",
     "evidence": [
       {
         "finding": "The opening names SEO and mentoring. Web design and writing emerge later.",
@@ -674,20 +670,20 @@
     "seo": [true, true, false, false, false, true, false, true, true, false],
     "headers": [true, false, true, false, true, true, true, false, false, true],
     "consent": [
-      "Platform logging was visible. Its purpose and any site-owner use are unverified. POST sites.google.com/_/view/naLogImpressions · 19.8s · HTTP 200 · ×2 POST play.google.com/log · 19.8s · HTTP 200 · ×2",
-      "No refusal control seen in this viewport. No dedicated notice link identified in the reviewed homepage controls. Further availability unverified.",
-      "No visible refusal was available in this sample. The choice outcome remains unverified."
+      "No matching request attempt in this sample.",
+      "No notice verified in the sample.",
+      "No visible refusal was verified. The result after a choice is unknown."
     ],
-    "seconds": 33.4,
+    "seconds": 34.5,
     "actions": [
       {
-        "priority": "P2",
+        "priority": "P1",
         "url": "https://sites.google.com/view/nehal-anees/home?authuser=0&pli=1",
-        "criterion": 3,
-        "change": "Place separate training and done-for-you links next to the first promise. Reuse the lower portrait space for package hints.",
-        "impact": "Medium",
+        "criterion": "H08",
+        "change": "Link to training and service prices beside the introduction.",
+        "impact": "High",
         "effort": "Low",
-        "check": "Let learners and businesses choose their route earlier. Compare clicks to pricing and contact."
+        "check": "Check that mobile visitors can open pricing before reaching the portrait."
       }
     ]
   },
@@ -696,37 +692,41 @@
     "name": "Armish Modest",
     "url": "https://armishmodest.com/",
     "model": "Modest fashion",
-    "summary": "A clear shop path reaches a product with concrete costs but limited self-service fit guidance.",
-    "page": 22,
-    "scores": [8.6, 8.9, 8.6, 9, 8.9, 9.4, 8.1, 7.8, 6.2, 8.5, 8.7, 9.1, 7.4, 6, 2, null],
+    "summary": "Shoppers can inspect the garment and its price, but the collection link did not always reach the same destination.",
+    "page": 39,
+    "scores": [8.6, 8.9, 8.6, 9, 7.5, 9.4, 8.1, 7.8, 6.2, 8.5, 8.7, 9.1, 7.4, 8, 2, null],
+    "heuristics": [10, 7.5, 10, 5, 7.5, 10, 7.5, 7.5, null, 5],
+    "task": "Inspect a featured abaya and dismiss its product preview.",
+    "probe": "Shop all abayas · y = 566 px · 5/5 hits · Preview / collection on repeat.",
+    "keyboard": "12/12 at 120 ms.",
     "evidence": [
       {
-        "finding": "The brand, abaya navigation and product image identify the category. The seasonal heading gives little differentiation.",
-        "source": "New Arrivals • Abayas"
+        "finding": "The garment selector and Abayas category make the product clear. Differentiation comes later.",
+        "source": "Abayas · Armish Modest · Pakistan"
       },
       {
         "finding": "The founder story specifies women seeking modest clothing. Local delivery and pricing establish market context.",
         "source": "About us • Pakistan • ₨"
       },
       {
-        "finding": "The clothing is immediately visible and the central action is clear. The category description is less prominent.",
-        "source": "Hero • Shop Now → #arrivals"
+        "finding": "The collection and product choices share a small space on mobile.",
+        "source": "Select an abaya · Shop all abayas"
       },
       {
         "finding": "Fabric, colour, size and purchase actions are identified on the featured black abaya page.",
         "source": "/product/ayla-abaya-black/ • Premium Nida • 54, 56"
       },
       {
-        "finding": "The main action scrolls to arrivals. The item then offers cart and immediate purchase options.",
-        "source": "#arrivals → /product/ayla-abaya-black/ → Buy Now"
+        "finding": "The collection link opened a pink garment on one attempt and the collection on another.",
+        "source": "Shop all abayas · Inaya Pink · Our Collection"
       },
       {
         "finding": "The item price, advance payment and delivery terms are visible before a transaction.",
         "source": "₨ 4,499.00 • PKR 500 advance • balance on delivery"
       },
       {
-        "finding": "Named customer reviews and source labels add context. The review provider’s verification statement was not independently checked.",
-        "source": "Posted on Google • Ayesha Mohsin • Trustindex"
+        "finding": "Named reviews appeared below the founder story after a delay. Identities and purchase status were not verified.",
+        "source": "Homepage · customer reviews"
       },
       {
         "finding": "Three product views, fabric detail and review narratives help assessment. Size-specific measurements require more effort.",
@@ -737,12 +737,12 @@
         "source": "/exchange-policy/ • WhatsApp • Size Guide"
       },
       {
-        "finding": "An arrival card leads to a page with purchase controls. The fit question can move a buyer to chat.",
-        "source": "#arrivals → product → Add to cart"
+        "finding": "The catalogue and product page offer buying controls. Buyers still need to check fit separately.",
+        "source": "Our Collection · /product/ayla-abaya-black/ · Buy Now"
       },
       {
-        "finding": "The centered wordmark and large photographic crop make the apparel dominant. White type overlays a textured scene.",
-        "source": "Desktop • two garments • centered white button"
+        "finding": "The large garment selector competes with the smaller category links.",
+        "source": "Desktop · garment selector"
       },
       {
         "finding": "Catalog, product choices and bag sit on the same domain. Chat supplements the product flow.",
@@ -753,32 +753,23 @@
         "source": "/shipping-policy/ • /exchange-policy/ • /product/ayla-abaya-black/"
       }
     ],
-    "seo": [true, true, true, false, false, false, false, true, true, true],
+    "seo": [true, true, true, true, false, false, true, true, true, true],
     "headers": [true, false, true, false, false, false, false, false, false, false],
     "consent": [
-      "An Analytics collection request preceded any choice. POST www.google-analytics.com/g/collect · 13.4s · HTTP 204",
-      "No refusal control seen in this viewport. No dedicated notice link identified in the reviewed homepage controls. Further availability unverified.",
-      "No visible refusal was available in this sample. The choice outcome remains unverified."
+      "First matching request attempt: www.google-analytics.com/g/collect at 15.12s.",
+      "No notice verified in the sample.",
+      "No visible refusal was verified. The result after a choice is unknown."
     ],
-    "seconds": 28.5,
+    "seconds": 27.9,
     "actions": [
       {
         "priority": "P1",
-        "url": "https://armishmodest.com/exchange-policy/",
-        "criterion": 9,
-        "change": "Publish the confirmed exchange window, item condition, return cost and process. Link size-specific measurements from the product.",
+        "url": "https://armishmodest.com/",
+        "criterion": "H04",
+        "change": "Separate the collection link from named garment previews.",
         "impact": "High",
-        "effort": "Low",
-        "check": "Resolve fit uncertainty before payment. Track sizing questions per product view."
-      },
-      {
-        "priority": "P2",
-        "url": "https://armishmodest.com/product/ayla-abaya-black/",
-        "criterion": 8,
-        "change": "Add length and width by size, a fabric close-up and a labelled on-body fit reference.",
-        "impact": "Medium",
         "effort": "Medium",
-        "check": "Reduce uncertainty about selecting 54 versus 56. Monitor fit-related support messages."
+        "check": "Tap the centre and edges of each card and confirm the intended destination."
       }
     ]
   },
@@ -788,8 +779,12 @@
     "url": "https://faisalshabbir.pk/",
     "model": "Creator and agency",
     "summary": "A strong portfolio and priced service menu serve several buyer types at once.",
-    "page": 24,
+    "page": 48,
     "scores": [8.1, 7.2, 8.7, 8.9, 8.1, 9.1, 8.1, 7.6, 5.7, 8.2, 8.7, 8.4, 7.6, 5, 2, null],
+    "heuristics": [10, 10, 10, 7.5, 7.5, 10, 7.5, 5, null, 5],
+    "task": "Open the portfolio and identify how to filter work.",
+    "probe": "Explore My Work · y = 516 px · 5/5 hits · /portfolio.php.",
+    "keyboard": "12/12 at 120 ms.",
     "evidence": [
       {
         "finding": "A confident creator identity is visible. The hero claim is broad across sponsorship, production and education.",
@@ -847,20 +842,20 @@
     "seo": [true, true, true, false, true, false, false, true, false, false],
     "headers": [true, false, true, false, false, false, false, false, false, false],
     "consent": [
-      "No matching collection attempt in this sample.",
-      "No refusal control seen in this viewport. No dedicated notice link identified in the reviewed homepage controls. Further availability unverified.",
-      "No visible refusal was available in this sample. The choice outcome remains unverified."
+      "No matching request attempt in this sample.",
+      "No notice verified in the sample.",
+      "No visible refusal was verified. The result after a choice is unknown."
     ],
-    "seconds": 32.7,
+    "seconds": 34.3,
     "actions": [
       {
-        "priority": "P2",
-        "url": "https://faisalshabbir.pk/services.php",
-        "criterion": 9,
-        "change": "Add turnaround, revision limits and licence terms for editing and sponsorships next to their prices.",
-        "impact": "Medium",
-        "effort": "Low",
-        "check": "Reduce pre-sale clarification. Review questions received with briefs."
+        "priority": "P1",
+        "url": "https://faisalshabbir.pk/portfolio.php",
+        "criterion": "H08",
+        "change": "Keep any horizontal scrolling inside the gallery.",
+        "impact": "High",
+        "effort": "Medium",
+        "check": "Check the page width at 390 px and try each filter and card."
       }
     ]
   },
@@ -870,8 +865,12 @@
     "url": "https://www.convertrium.com/",
     "model": "Conversion design",
     "summary": "Live examples make the service inspectable. A written quote follows the call.",
-    "page": 26,
+    "page": 30,
     "scores": [9.4, 9.1, 9.2, 9.5, 8.9, 6.4, 9, 9.5, 8.9, 9.4, 9, 9.1, 6.4, 5, 2, null],
+    "heuristics": [10, 10, 10, 10, 7.5, 7.5, 5, 7.5, 7.5, 10],
+    "task": "Find the free lead-magnet audit and inspect its fields.",
+    "probe": "Get Your FREE Lead Magnet Audit · y = 698 px · 5/5 hits · /audit.",
+    "keyboard": "11/12 at 120 ms, 11/12 at 950 ms.",
     "evidence": [
       {
         "finding": "The opening connects a specific product pair with booked calls. The animated audience line can be caught mid-word.",
@@ -929,29 +928,20 @@
     "seo": [true, true, true, false, false, true, false, true, false, false],
     "headers": [true, true, false, false, false, false, false, false, false, false],
     "consent": [
-      "Two Analytics collection requests preceded any choice. POST www.google-analytics.com/g/collect · 14.7s · HTTP 204 · ×2",
-      "No refusal control seen in this viewport. No dedicated notice link identified in the reviewed homepage controls. Further availability unverified.",
-      "No visible refusal was available in this sample. The choice outcome remains unverified."
+      "First matching request attempt: www.google-analytics.com/g/collect at 13.64s.",
+      "No notice verified in the sample.",
+      "No visible refusal was verified. The result after a choice is unknown."
     ],
-    "seconds": 33.6,
+    "seconds": 31.8,
     "actions": [
       {
         "priority": "P1",
         "url": "https://www.convertrium.com/",
-        "criterion": 6,
-        "change": "Add an approved starting range and exclusions for each package at #pricing, alongside the written-quote step.",
+        "criterion": "H07",
+        "change": "Reveal the first audit link when it receives keyboard focus.",
         "impact": "High",
         "effort": "Low",
-        "check": "Allow budget screening before booking. Check the proportion of calls that meet the minimum."
-      },
-      {
-        "priority": "P1",
-        "url": "https://www.convertrium.com/",
-        "criterion": 14,
-        "change": "Publish a matching canonical, consolidate the main heading, add accurate JSON-LD and serve the two discovery files. Include /audit.",
-        "impact": "Medium",
-        "effort": "Medium",
-        "check": "Make home and audit URLs easier to discover. Verify 200 responses and parsed locations."
+        "check": "Follow the first Tab stop to the email field and check both focus indicators."
       }
     ]
   },
@@ -961,8 +951,12 @@
     "url": "https://shajeelafzal.com/",
     "model": "Development and training",
     "summary": "Service detail and educational content are easy to find, though buyers and learners share the hero.",
-    "page": 28,
+    "page": 24,
     "scores": [8.3, 6.9, 8.1, 9, 8.1, 8.9, 7.8, 7.6, 8.2, 8.2, 8.5, 9, 9.5, 10, 6, null],
+    "heuristics": [10, 7.5, 10, 10, 10, 10, 7.5, 7.5, null, 10],
+    "task": "Find the service list and narrow it by category.",
+    "probe": "Available for New Opportunities · y = 96 px · 5/5 hits · /services.",
+    "keyboard": "12/12 at 120 ms.",
     "evidence": [
       {
         "finding": "The role and output are clear. Two identities compete for space in the main promise.",
@@ -1020,20 +1014,20 @@
     "seo": [true, true, true, true, true, true, true, true, true, true],
     "headers": [true, true, false, false, true, true, true, true, false, false],
     "consent": [
-      "An Analytics collection request preceded any choice. POST www.google-analytics.com/g/collect · 14.9s · HTTP 204",
-      "No refusal control seen in this viewport. No dedicated notice link identified in the reviewed homepage controls. Further availability unverified.",
-      "No visible refusal was available in this sample. The choice outcome remains unverified."
+      "First matching request attempt: www.google-analytics.com/g/collect at 10.07s.",
+      "No notice verified in the sample.",
+      "No visible refusal was verified. The result after a choice is unknown."
     ],
-    "seconds": 29.4,
+    "seconds": 27.3,
     "actions": [
       {
         "priority": "P2",
         "url": "https://shajeelafzal.com/",
-        "criterion": 2,
-        "change": "Give app buyers and learners separate entry links with one outcome for each. Preserve the services and training destinations.",
+        "criterion": "H07",
+        "change": "Keep one focusable link for View my Services.",
         "impact": "Medium",
         "effort": "Low",
-        "check": "Improve self-selection. Compare service visits from commercial traffic."
+        "check": "Check that Enter opens /services and Tab moves to a different action."
       }
     ]
   },
@@ -1043,8 +1037,12 @@
     "url": "https://shahmeerdesign.com/",
     "model": "LinkedIn design",
     "summary": "Clearly priced packages and a fast-turnaround offer need an easier way to compare their scope.",
-    "page": 30,
+    "page": 36,
     "scores": [9.1, 8.6, 8.7, 9.2, 8, 9.4, 9, 8.1, 9, 8.5, 8.2, 7.7, 7.2, 9, 2, null],
+    "heuristics": [10, 7.5, 10, 5, 5, 7.5, 7.5, 7.5, null, 10],
+    "task": "Compare an express profile build with the standard route.",
+    "probe": "Check Out My Premium Offer · y = 6 px · 5/5 hits · /72hrs-offer/.",
+    "keyboard": "12/12 at 120 ms.",
     "evidence": [
       {
         "finding": "Profile and content design are named directly. The promised benefit is high-level visibility.",
@@ -1102,29 +1100,20 @@
     "seo": [true, true, true, true, true, false, true, true, true, true],
     "headers": [true, false, true, false, false, false, false, false, false, false],
     "consent": [
-      "An Analytics collection request preceded any choice. POST www.google-analytics.com/g/collect · 24.4s · HTTP 204",
-      "No refusal control seen in this viewport. No dedicated notice link identified in the reviewed homepage controls. Further availability unverified.",
-      "No visible refusal was available in this sample. The choice outcome remains unverified."
+      "First matching request attempt: www.google-analytics.com/g/collect at 20.84s.",
+      "No notice verified in the sample.",
+      "No visible refusal was verified. The result after a choice is unknown."
     ],
-    "seconds": 39.4,
+    "seconds": 34,
     "actions": [
       {
         "priority": "P1",
         "url": "https://shahmeerdesign.com/",
-        "criterion": 15,
-        "change": "Check HTTPS coverage before enabling HSTS. Test nosniff and a framing policy against the portfolio and external forms.",
-        "impact": "Medium",
+        "criterion": "H04",
+        "change": "Distinguish a standard project application from a 72-hour profile booking.",
+        "impact": "High",
         "effort": "Medium",
-        "check": "Add browser safeguards. Confirm the headers and required integrations after deployment."
-      },
-      {
-        "priority": "P2",
-        "url": "https://shahmeerdesign.com/72hrs-offer/",
-        "criterion": 5,
-        "change": "Compare the express scope with the standard premium profile. Label the booking form with what happens after clicking.",
-        "impact": "Medium",
-        "effort": "Low",
-        "check": "Clarify the price difference. Check form starts by offer."
+        "check": "Show scope, price and channel together before either handoff."
       }
     ]
   },
@@ -1134,8 +1123,12 @@
     "url": "https://nehashafiq.com/",
     "model": "B2B SaaS writing",
     "summary": "A distinctive introduction and a worked writing example lead to a LinkedIn conversation.",
-    "page": 32,
+    "page": 66,
     "scores": [7.5, 9, 7.6, 6.9, 6.7, 3.9, 6.1, 7.2, 4.7, 6.8, 9.2, 7.2, 8.1, 10, 2, null],
+    "heuristics": [10, 7.5, 10, 7.5, 5, 5, 10, 7.5, null, 5],
+    "task": "Reach the enquiry section and return to the introduction.",
+    "probe": "Have something in mind? · y = 685 px · 5/5 hits · #contact · mobile Back unverified.",
+    "keyboard": "12/12 at 120 ms.",
     "evidence": [
       {
         "finding": "The greeting is memorable. The supporting sentence and later service line do more to identify the business.",
@@ -1193,20 +1186,20 @@
     "seo": [true, true, true, true, true, true, true, true, true, true],
     "headers": [true, false, true, false, false, false, false, false, false, false],
     "consent": [
-      "No matching collection attempt in this sample. A cookie name alone cannot identify a purpose.",
-      "No refusal control seen in this viewport. No dedicated notice link identified in the reviewed homepage controls. Further availability unverified.",
-      "No visible refusal was available in this sample. The choice outcome remains unverified."
+      "No matching request attempt in this sample.",
+      "No notice verified in the sample.",
+      "No visible refusal was verified. The result after a choice is unknown."
     ],
-    "seconds": 36.2,
+    "seconds": 28.8,
     "actions": [
       {
         "priority": "P1",
-        "url": "https://nehashafiq.com/#contact",
-        "criterion": 6,
-        "change": "Describe a paid SaaS writing engagement, a budget range or how a quote is produced, and the expected response time.",
+        "url": "https://nehashafiq.com/",
+        "criterion": "H06",
+        "change": "Summarise the paid scope and name LinkedIn as the place to discuss the writing project.",
         "impact": "High",
         "effort": "Low",
-        "check": "Give commercial visitors a concrete first step and monitor relevant briefs."
+        "check": "Check whether readers can identify the deliverable and channel before leaving."
       }
     ]
   },
@@ -1216,8 +1209,9 @@
     "url": "https://hbaservices.com/",
     "model": "AI business education",
     "summary": "Hosting and community pricing are clearer on the linked offer page than in the entry CTA.",
-    "page": 34,
+    "page": 69,
     "scores": [7.6, 7.5, null, 8.1, 6.4, 8.4, 8.5, 6.8, 8.3, 7.4, null, 8, 6.6, null, null, null],
+    "heuristics": [null, null, null, null, null, null, null, null, null, null],
     "evidence": [
       {
         "finding": "The opening identifies an online-business objective. The next paragraphs narrow the path to AI tools and services.",
@@ -1275,20 +1269,20 @@
     "seo": [null, null, null, null, null, null, null, null, false, false],
     "headers": [true, null, null, null, null, null, null, null, null, null],
     "consent": [
-      "The challenge page was excluded. Its controls and requests cannot describe HBA’s site.",
-      "Challenge only. Site controls unverified. Public reader found /privacy-policy. Browser access unverified.",
-      "No interaction with the verification challenge."
+      "No browser results. The verification page was excluded.",
+      "The site’s own controls and notice could not be verified.",
+      "No refusal was attempted."
     ],
-    "seconds": 26.1,
+    "seconds": null,
     "actions": [
       {
         "priority": "P1",
         "url": "https://hbaservices.com/",
-        "criterion": 5,
-        "change": "State the qualifying hosting purchase beside the entry CTA. Link annual and lifetime alternatives on /ai.",
-        "impact": "High",
+        "criterion": "05",
+        "change": "Put the hosting purchase condition beside “Claim Your Free Access”.",
+        "impact": "Medium",
         "effort": "Low",
-        "check": "Make the free-access condition clear before referral. Check onward clicks by option."
+        "check": "Check that buyers can name the required purchase before opening /ai."
       }
     ]
   },
@@ -1298,8 +1292,12 @@
     "url": "https://zeesy.pk/",
     "model": "Jewellery retail",
     "summary": "The product journey combines price, fit, delivery and customer evidence.",
-    "page": 36,
+    "page": 21,
     "scores": [8.7, 8, 9, 9.4, 8.7, 9.5, 9, 8.7, 9.3, 9.1, 9.2, 9.5, 9.5, 10, 5, null],
+    "heuristics": [10, 7.5, 10, 7.5, 10, 10, 5, 5, null, 10],
+    "task": "Find order instructions before choosing jewellery.",
+    "probe": "Cash on delivery · y = 728 px · 5/5 hits · /pages/how-to-order.",
+    "keyboard": "9/12 at 120 ms, 10/12 at 950 ms.",
     "evidence": [
       {
         "finding": "The brand and supporting line clarify the category quickly. The main headline is emotional and broadly applicable.",
@@ -1357,20 +1355,20 @@
     "seo": [true, true, true, true, true, true, true, true, true, true],
     "headers": [true, true, true, false, true, true, false, false, false, false],
     "consent": [
-      "A TikTok pixel endpoint and a Google collection request appeared before choice. POST zeesy.pk/api/collect · 13.1s · HTTP 204 POST analytics.tiktok.com/api/v2/shopify_pixel · 28.9s · HTTP 200 · ×2 POST analytics.google.com/g/collect · 31.3s · attempt",
-      "No refusal control seen in this viewport. No dedicated notice link identified in the reviewed homepage controls. Further availability unverified.",
-      "No visible refusal was available in this sample. The choice outcome remains unverified."
+      "First matching request attempt: zeesy.pk/api/collect at 13.51s.",
+      "/policies/privacy-policy returned HTTP 200. The policy was fetched separately. A homepage link was not confirmed.",
+      "No visible refusal was verified. The result after a choice is unknown."
     ],
-    "seconds": 33.1,
+    "seconds": 33.6,
     "actions": [
       {
         "priority": "P1",
         "url": "https://zeesy.pk/",
-        "criterion": 15,
-        "change": "Review platform controls for referrer and permissions policies. Test a script policy in report-only mode against checkout, payments and apps.",
-        "impact": "Medium",
+        "criterion": "H07",
+        "change": "Put Skip to content before the promotion and remove the duplicate category stop.",
+        "impact": "High",
         "effort": "Medium",
-        "check": "Improve browser policy coverage while preserving retail functions. Validate returned headers and checkout tests."
+        "check": "Check shortcut and cart focus against the fixed header with and without the sale bar."
       }
     ]
   },
@@ -1379,127 +1377,106 @@
     "name": "Ghufran Hasan",
     "url": "https://ghufranhasan.com/",
     "model": "LinkedIn conversion and community growth",
-    "summary": "The free review is easier to reach and the case examples are easier to inspect. The broader hero weakens the previous agency-specific promise.",
-    "page": 38,
-    "reviewed": "2027-01-01",
-    "scores": [9.2, 8.4, 9.1, 9.6, 9.4, 9.5, 4.5, 8, 9.4, 9.3, 9, 9.6, 9.3, 10, 8, 10],
+    "summary": "Two Tab presses now reach the free review. The form works with a profile alone. Pricing actions still require scrolling before a privacy choice.",
+    "page": 15,
+    "reviewed": "2027-01-02",
+    "scores": [9.4, 8.4, 9.5, 9.6, 9.6, 9.5, 4.5, 8, 9.4, 9.5, 9.3, 9.6, 9.3, 10, 8, 10],
+    "heuristics": [10, 10, 10, 10, 10, 10, 10, 10, 10, 10],
+    "task": "Request a free review with a LinkedIn profile and no website.",
+    "probe": "Get my free review · y = 473 px · 5/5 hits · /free-audit.",
+    "keyboard": "12/12 at 120 ms.",
     "evidence": [
       {
-        "finding": "The homepage covers enquiries, free sign-ups and paid memberships. The headline groups these outcomes under “conversions.”",
-        "source": "/ · “Turn LinkedIn visits into conversions.”"
+        "finding": "The headline now names the outcome: qualified enquiries from LinkedIn attention.",
+        "source": "/ · “Turn LinkedIn attention into qualified enquiries.”"
       },
       {
-        "finding": "The audience now includes founders and community builders. The LinkedIn example on the proof page still addresses B2B agencies.",
-        "source": "/ · “For founders and community builders” · /proof#linkedin"
+        "finding": "The page names founders and community builders without specifying company size or stage.",
+        "source": "/ · “For founders and community builders”"
       },
       {
-        "finding": "The hero explains the email deliverable and profile-only option. Both links passed the mobile hit tests. Ten examples rotate.",
-        "source": "/#home · “Get my free review” · “See a sample review”"
+        "finding": "One emailed fix, no call and no website required. Both links share the first screen with the static headline.",
+        "source": "/ · “Get my free review” · “See a sample review”"
       },
       {
-        "finding": "Buyer questions and delivery windows distinguish one observation, a recorded diagnosis and a page build.",
-        "source": "/pricing · 2–3 business days · about 10 business days"
+        "finding": "Three choices separate an emailed fix, a recorded diagnosis and a page build. The Starter Audit excludes implementation.",
+        "source": "/pricing"
       },
       {
-        "finding": "The hero, sample and Work review links led to the free review. The software brief has its own route.",
-        "source": "/free-audit · /#audit-examples · /work · /contact#development"
+        "finding": "The homepage and Work link to the same intake. The menu, heading and “Request my free review” button name the same offer.",
+        "source": "/ · /work · /free-audit"
       },
       {
-        "finding": "The audit costs $300. The sprint starts at $1,200. Membership support beyond the page is priced separately.",
-        "source": "/pricing#review · #audit · #sprint"
+        "finding": "The $300 Starter Audit usually takes 2–3 business days after inputs. The Conversion Sprint starts at $1,200 and takes about ten business days after readiness.",
+        "source": "/pricing"
       },
       {
-        "finding": "The previous 24K+ audience signal was absent from the sampled homepage text. Personal examples do not establish client outcomes.",
-        "source": "/work · /proof · personal work only"
+        "finding": "The personal rebuild is labelled as personal work. No verified client result was scored.",
+        "source": "/proof · “Personal project / not a client result”"
       },
       {
-        "finding": "Six labelled scenarios, a mobile diagnosis and seven accessible screenshots show the decisions and limitations behind the work.",
-        "source": "/#audit-examples · /work · /proof#website"
+        "finding": "Six proposed examples and the dated mobile check illustrate the reasoning, not a controlled sales comparison.",
+        "source": "/work"
       },
       {
-        "finding": "Three FAQ answers opened on mobile, covering Skool, required inputs and limits on promised outcomes.",
-        "source": "/#faq-question-5 · #faq-question-4 · #faq-question-2"
+        "finding": "Four answers opened, covering a profile-only review, inputs, scope and whether Skool is needed.",
+        "source": "/#faq-question-2"
       },
       {
-        "finding": "The free review went from 14 required indicators to two. Selecting a paid service brought back the longer form. No enquiry was submitted.",
-        "source": "/free-audit · email · linkedinUrl · websiteUrl optional"
+        "finding": "Email and LinkedIn are required. The website is optional. Both paid routes retained the selected service. Visitors still need to scroll to the pricing actions.",
+        "source": "/free-audit · /pricing"
       },
       {
-        "finding": "The primary button and outlined sample link stayed clear of the privacy controls. The desktop navigation remains dense.",
-        "source": "360 × 800 · 390 × 844 · 430 × 932 · 1440 × 900"
+        "finding": "Visitors control the examples below the hero. At 390 px the privacy row was partly below the fold.",
+        "source": "/ · 390 × 844"
       },
       {
-        "finding": "Visitors can request a review or join the newsletter on the website without relying on social platforms. Delivery was not tested.",
-        "source": "/free-audit · /#newsletters · /pricing"
+        "finding": "Visitors can request a review or join Conversion Notes on the site. Email delivery was not tested.",
+        "source": "/free-audit · /#newsletters"
       },
       {
-        "finding": "The resource index linked to the checklist and comparison study. Both public pages returned HTTP 200.",
-        "source": "/resources · /resources/linkedin-website-funnel-checklist · /linkedin-website-examples"
+        "finding": "The resource index links to the study and a 10-point checklist. Both the index and checklist returned HTTP 200.",
+        "source": "/resources · /resources/linkedin-website-funnel-checklist"
       }
     ],
     "seo": [true, true, true, true, true, true, true, true, true, true],
     "headers": [true, true, true, true, true, true, true, true, false, false],
     "consent": [
-      "No matching collection attempt or cookie appeared in 42.71 seconds. All 23 requests went to ghufranhasan.com.",
-      "Reject / Accept / Customize · privacy notice and footer policy · /privacy · HTTP 200",
-      "Reject at 31.31s closed the panel. The only cookie stored was gh_consent. No further request appeared in the next 11.41 seconds."
+      "No matching request attempt in this sample.",
+      "/privacy returned HTTP 200. Reject, Accept and Customize were available.",
+      "Reject at 29.05s dismissed the panel. No matching request attempt followed in 11 seconds. Only gh_consent was observed afterward."
     ],
-    "seconds": 42.71,
+    "seconds": 28.7,
     "actions": [
       {
         "priority": "P1",
-        "url": "https://ghufranhasan.com/",
-        "criterion": 2,
-        "change": "Give agency visitors a headline about qualified enquiries and community builders a separate path to the Skool offer.",
-        "impact": "High",
-        "effort": "Low",
-        "check": "Compare qualified agency requests per eligible LinkedIn visit. Track community sign-ups separately."
-      },
-      {
-        "priority": "P1",
-        "url": "https://ghufranhasan.com/work",
-        "criterion": 8,
-        "change": "Replace the proposed layout on the Work page with the dated production retest, the three phone sizes and both links tested.",
-        "impact": "High",
-        "effort": "Low",
-        "check": "Report link reachability only. Keep personal work separate from client outcomes."
-      },
-      {
-        "priority": "P1",
-        "url": "https://ghufranhasan.com/free-audit",
-        "criterion": 10,
-        "change": "Keep the two-field path. Verify saving, confirmation, retries and paid-service routing on staging.",
-        "impact": "High",
-        "effort": "Medium",
-        "check": "Check delivery and compare confirmed requests and qualified enquiries over matched periods."
-      },
-      {
-        "priority": "P1",
         "url": "https://ghufranhasan.com/pricing",
-        "criterion": 1,
-        "related": [2, 3],
-        "change": "Test an agency-specific headline alongside the sample review. Keep community growth separate and preserve the $300 audit and $1,200 sprint starting price.",
+        "criterion": "10",
+        "change": "Reduce space above the plans, keeping privacy choices and the $300 and $1,200 prices visible.",
         "impact": "High",
-        "effort": "Low",
-        "check": "Track qualified agency enquiries per LinkedIn visitor separately from membership sign-ups."
+        "effort": "Medium",
+        "check": "Before any privacy choice, fit all three buttons at 1440 × 900 and the first at 390 × 844.",
+        "related": [
+          "11"
+        ]
       },
       {
         "priority": "P2",
         "url": "https://ghufranhasan.com/",
-        "criterion": 3,
-        "change": "Test one static agency example against the rotating desktop examples. Keep the same two links and email promise.",
+        "criterion": "11",
+        "change": "Keep all three 44 px privacy buttons in view without covering either hero action.",
         "impact": "Medium",
         "effort": "Low",
-        "check": "Check whether agency readers understand the offer and can find the sample within five seconds."
+        "check": "Check the first screen at 360 × 800 and 390 × 844."
       },
       {
         "priority": "P2",
-        "url": "https://ghufranhasan.com/resources",
-        "criterion": 13,
-        "change": "Publish a guide that walks agency owners through a LinkedIn-to-enquiry diagnosis. Label any illustrative work and link to the sample and free review.",
+        "url": "https://ghufranhasan.com/",
+        "criterion": "02",
+        "change": "Test naming B2B agency founders alongside community builders.",
         "impact": "Medium",
-        "effort": "Medium",
-        "check": "Track visits from the guide to the sample and completed review requests."
+        "effort": "Low",
+        "check": "Compare relevant enquiries per visit."
       }
     ]
   },
@@ -1509,10 +1486,13 @@
     "url": "https://www.jannat.digital/",
     "model": "LinkedIn management",
     "summary": "The paid options are easy to distinguish. The free audit covers profile details more narrowly than the homepage promise suggests.",
-    "page": 46,
-    "endPage": 50,
+    "page": 33,
     "reviewed": "2027-01-01",
     "scores": [9.3, 8.8, 9.2, 9.2, 8.8, 9.6, 8.6, 7.6, 9.1, 8.8, 9, 8.8, 7.2, 9, 2, null],
+    "heuristics": [10, 7.5, 10, 5, 5, 7.5, 7.5, 7.5, 10, 10],
+    "task": "Inspect the free pipeline audit and its input requirements.",
+    "probe": "GET A FREE PIPELINE AUDIT → · y = 497 px · 5/5 hits · /linkedin-audit.",
+    "keyboard": "3/12 at 120 ms, 12/12 at 950 ms.",
     "evidence": [
       {
         "finding": "The headline names LinkedIn and qualified deals. The supporting line explains capture, outreach and email.",
@@ -1570,69 +1550,20 @@
     "seo": [true, true, true, true, true, true, false, true, true, true],
     "headers": [true, false, false, false, false, true, false, false, false, false],
     "consent": [
-      "At 18.19 seconds the browser attempted requests to analytics.google.com/g/collect, stats.g.doubleclick.net/g/collect and www.google.com.pk/ads/ga-audiences.",
-      "The footer linked to a cookie notice at /privacy (HTTP 200). No refusal control was visible at the sampled times. Dismissing a promotion was not a consent decision.",
-      "At 430 × 932, the same paths appeared at 18.33 seconds. No refusal control appeared in the 53.34-second session, so post-refusal behaviour remains unverified. The requests alone do not establish ad use or legal compliance."
+      "First matching request attempt: analytics.google.com/g/collect at 12.77s.",
+      "/privacy returned HTTP 200.",
+      "No visible refusal was verified. The result after a choice is unknown."
     ],
-    "seconds": 53.13,
+    "seconds": 39.8,
     "actions": [
       {
         "priority": "P1",
         "url": "https://www.jannat.digital/linkedin-audit",
-        "criterion": 4,
-        "related": [10],
-        "change": "Align the audit link with what the checklist covers. State that the visitor gets 15 LinkedIn profile checks by email in 24–48 hours.",
+        "criterion": "H04",
+        "change": "Use the same scope label on the homepage and audit. Keep all three field labels after typing.",
         "impact": "High",
         "effort": "Low",
-        "check": "Compare qualified requests and scope questions per 100 visits."
-      },
-      {
-        "priority": "P1",
-        "url": "https://www.jannat.digital/#offer",
-        "criterion": 4,
-        "related": [9],
-        "change": "Show posting frequency and reply coverage for each plan. Put the seven-day cancellation deadline beside recurring prices and link to the refund policy.",
-        "impact": "High",
-        "effort": "Low",
-        "check": "Check whether buyers can find the deadline and choose a suitable plan."
-      },
-      {
-        "priority": "P1",
-        "url": "https://www.jannat.digital/",
-        "criterion": 8,
-        "change": "Pair one analytics chart with a permissioned example covering the starting point, intervention, period, source and limits.",
-        "impact": "High",
-        "effort": "Medium",
-        "check": "Distinguish engagement from verified sales opportunities."
-      },
-      {
-        "priority": "P1",
-        "url": "https://www.jannat.digital/",
-        "criterion": 15,
-        "change": "Review browser policy support with the hosting provider. Stage changes before enforcing them on the final document.",
-        "impact": "High",
-        "effort": "Medium",
-        "check": "Retest the embedded form and Whop handoff alongside the final response."
-      },
-      {
-        "priority": "P2",
-        "url": "https://www.jannat.digital/resources",
-        "criterion": 13,
-        "related": [14],
-        "change": "Host a worked profile checklist, connect it to the free audit and add structured data that matches visible service information.",
-        "impact": "Medium",
-        "effort": "Medium",
-        "check": "Check discovery files, parsed markup and clicks through to the audit."
-      },
-      {
-        "priority": "P2",
-        "url": "https://www.jannat.digital/#offer",
-        "criterion": 5,
-        "related": [11],
-        "change": "Summarise the three monthly plans above the stacked mobile cards with prices, differences and links. Keep the $297 upgrade separate.",
-        "impact": "Medium",
-        "effort": "Low",
-        "check": "At 360px, check whether readers can compare fees without losing context."
+        "check": "Ask visitors to describe the scope and identify each completed field."
       }
     ]
   },
@@ -1643,9 +1574,12 @@
     "model": "Branding agency",
     "summary": "The agency explains what it builds and leads readers from its guides to relevant services. The enquiry form loses the selected service, and the case-study link opens reviews rather than a project.",
     "page": 51,
-    "endPage": 55,
     "reviewed": "2027-01-02",
     "scores": [9.1, 7.8, 9, 8.3, 7.4, 5.4, 8.2, 5.8, 8.2, 7.2, 8.7, 8.3, 9.4, 10, 3, null],
+    "heuristics": [10, 10, 10, 2.5, 5, 5, 7.5, 7.5, 10, 7.5],
+    "task": "Explore services and inspect the LinkedIn enquiry path.",
+    "probe": "EXPLORE OUR SERVICES · y = 448 px · 5/5 hits · /services/.",
+    "keyboard": "10/12 at 120 ms.",
     "evidence": [
       {
         "finding": "The headline explains that the agency builds brands from scratch. Existing businesses learn about rebranding further down.",
@@ -1703,79 +1637,20 @@
     "seo": [true, true, true, true, true, true, true, true, true, true],
     "headers": [true, false, true, false, false, false, false, true, false, false],
     "consent": [
-      "The desktop browser requested the Google tag at 7.93 seconds and sent a Google Analytics collection request at 24.33 seconds, before any choice.",
-      "The privacy label was plain text on five pages. No refusal control was visible, so a post-refusal test was not possible. Calendly showed separate controls in a booking session.",
-      "At 430 × 932 an analytics request appeared at 24.32 seconds without interaction. Both sessions ended with _ga and _ga_FCSXB79CKR cookies. These observations alone do not establish compliance."
+      "First matching request attempt: www.google-analytics.com/g/collect at 20.59s.",
+      "No notice verified in the sample.",
+      "No visible refusal was verified. The result after a choice is unknown."
     ],
-    "seconds": 46.9,
+    "seconds": 33.8,
     "actions": [
       {
         "priority": "P0",
-        "url": "https://highfivegemsofficial.com/",
-        "criterion": 5,
-        "related": [10],
-        "change": "Link the brand strategy button to the contact form with the topic selected. Use “Discuss my brand strategy” and keep booking separate.",
-        "impact": "High",
-        "effort": "Low",
-        "check": "Verify the destination on desktop and all three phone sizes."
-      },
-      {
-        "priority": "P0",
-        "url": "https://highfivegemsofficial.com/contact-us/",
-        "criterion": 5,
-        "related": [12],
-        "change": "Point the footer to the local About and Contact pages. Verify the intended recipients, then use mailto: and wa.me for direct contact.",
-        "impact": "High",
-        "effort": "Low",
-        "check": "Check where each link opens without sending a message."
-      },
-      {
-        "priority": "P1",
         "url": "https://highfivegemsofficial.com/services/",
-        "criterion": 4,
-        "related": [10],
-        "change": "Carry each service into an editable topic field. Allow visitors who open Contact directly to start without a selection.",
-        "impact": "High",
-        "effort": "Medium",
-        "check": "Test all 12 cards and direct entry. Compare starts and completions by service."
-      },
-      {
-        "priority": "P1",
-        "url": "https://highfivegemsofficial.com/#case-studies",
-        "criterion": 7,
-        "related": [8],
-        "change": "Label the slider “Client reviews” until buyers can inspect a project shared with permission. Explain or remove the aggregate growth claim.",
-        "impact": "High",
-        "effort": "Medium",
-        "check": "Confirm that each project documents the brief, work, timeframe and source of every result."
-      },
-      {
-        "priority": "P1",
-        "url": "https://highfivegemsofficial.com/services/",
-        "criterion": 6,
-        "related": [9],
-        "change": "Show a confirmed starting fee or range, what changes it and when a buyer can expect a quote.",
+        "criterion": "H04",
+        "change": "Replace the empty strategy link with /contact-us/ and carry each selected service into an editable field.",
         "impact": "High",
         "effort": "Low",
-        "check": "Ask buyers to find the price basis and timing before making contact."
-      },
-      {
-        "priority": "P1",
-        "url": "https://highfivegemsofficial.com/",
-        "criterion": 15,
-        "change": "Review transport, content type, framing and referrer policies with the host. Trial script restrictions in report-only mode and check integration requirements.",
-        "impact": "Medium",
-        "effort": "Medium",
-        "check": "Retest the final page, form, carousel and calendar before enforcement."
-      },
-      {
-        "priority": "P2",
-        "url": "https://highfivegemsofficial.com/",
-        "criterion": 11,
-        "change": "Constrain the two wide phone sections, limit clipping to the slider and replace the unrelated footer text with an agency summary.",
-        "impact": "Medium",
-        "effort": "Low",
-        "check": "Compare body and screen widths and recheck the navigation, slider and hero buttons."
+        "check": "Verify all service links and the strategy button reach the intended enquiry."
       }
     ]
   }

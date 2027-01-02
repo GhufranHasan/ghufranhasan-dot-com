@@ -265,7 +265,7 @@ export const resourceTools: ResourceCard[] = [
     href: '/linkedin-website-examples',
     category: 'Comparison study',
     title: 'Website Comparison Study',
-    description: 'Compare 19 websites across 16 criteria, from offer clarity and proof to technical SEO, security headers and cookie consent.',
+    description: 'Compare 19 websites on buyer experience, SEO, security headers and usability. Explore the 24 shared checks, consent evidence and mobile tests.',
     image: '/images/resources/website-comparison-cover-3d.webp',
     headerImage: '/images/resources/website-comparison-cover-header.webp',
     imageAlt: 'Realistic 3D website panels and magnifying glass illustrating a review of different page layouts.',
