@@ -23,8 +23,10 @@ import {
   isSameOriginRequest,
 } from '@/lib/security/request'
 
-import { isEnquiryRateLimited } from '@/lib/security/enquiry'
-import { cleanEnvValue, escapeHtml, sendEmail } from '@/lib/auditMail'
+import { isEnquiryRateLimited, intakeRetryAfter } from '@/lib/security/enquiry'
+import { validate } from '@/lib/freeReview'
+import { deliverQualifiedRequest } from '@/lib/supabase/qualifiedMail'
+import { randomUUID } from 'node:crypto'
 
 const validBusinessTypes = new Set<string>(businessTypes)
 const validAverageClientValues = new Set<string>(averageClientValues)
@@ -40,18 +42,22 @@ const validEngagementIntents = new Set<string>([
   ...enquiryOptions.map((option) => option.storageLabel),
 ])
 
-const isValidEmail = (email: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
-
-const cleanText = (value: unknown, maxLength: number) =>
-  typeof value === 'string' ? value.trim().slice(0, maxLength) : ''
-
-const parseHttpUrl = (value: string) => {
-  try {
-    const url = new URL(value)
-    return url.protocol === 'http:' || url.protocol === 'https:' ? url : null
-  } catch {
-    return null
-  }
+const lengths: Record<string, number> = {
+  name: 100, email: 254, linkedinUrl: 512, websiteUrl: 2048, agencyService: 180,
+  businessType: 80, averageClientValue: 80, currentLeadSource: 120, trafficSnapshot: 120,
+  desiredWebsiteAction: 120, mainProblem: 160, desiredOutcome: 160, timeline: 80,
+  implementationBudget: 80, engagementIntent: 120, whatTried: 700, company: 200,
+}
+function invalid([key, value]: [string, unknown]) {
+  if (key === 'signals') return !value || typeof value !== 'object' || Array.isArray(value) ||
+    Object.keys(value).some(k => !['intentScores', 'attribution'].includes(k))
+  return !Object.hasOwn(lengths, key) || typeof value !== 'string' || value.length > lengths[key] ||
+    /\p{Cc}/u.test(key === 'whatTried' ? value.replace(/[\r\n\t]/g, '') : value)
+}
+const cleanText = (value: unknown) => typeof value === 'string' ? value.trim() : ''
+function limited(seconds: number) {
+  return NextResponse.json({ error: `Too many requests. Retry in ${Math.ceil(seconds / 60)} min. Your entries are still here.` },
+    { status: 429, headers: { 'Retry-After': String(seconds) } })
 }
 
 export async function POST(request: NextRequest) {
@@ -65,54 +71,36 @@ export async function POST(request: NextRequest) {
     }
 
     const ip = getClientIp(request)
-    if (isEnquiryRateLimited(ip)) {
-      return NextResponse.json(
-        { error: 'Too many applications. Please wait a minute and try again.' },
-        { status: 429 }
-      )
-    }
+    if (isEnquiryRateLimited(ip)) return limited(60)
+    const body = await readJsonObject(request, 16_384)
+    if (!body || Object.entries(body).some(invalid))
+      return NextResponse.json({ error: 'Check the length and format of your entries.' }, { status: 400 })
+    if (body.company)
+      return NextResponse.json({ error: 'Please disable autofill for the hidden company field and retry.' }, { status: 400 })
+    const key = request.headers.get('idempotency-key')?.toLowerCase() ?? randomUUID()
+    if (!/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/.test(key))
+      return NextResponse.json({ error: 'Invalid request reference.' }, { status: 400 })
 
-    let body: Record<string, unknown>
-
-    try {
-      const parsedBody = await readJsonObject(request, 16_384)
-      if (!parsedBody) {
-        return NextResponse.json({ error: 'Invalid enquiry request.' }, { status: 400 })
-      }
-      body = parsedBody
-    } catch {
-      return NextResponse.json({ error: 'Invalid enquiry request.' }, { status: 400 })
-    }
-
-    const honeypot = cleanText(body.company, 200)
-
-    if (honeypot) {
-      return NextResponse.json(
-        { message: 'Your request has been received.' },
-        { status: 201 }
-      )
-    }
-
-    const name = cleanText(body.name, 100).replace(/\s+/g, ' ')
-    const email = cleanText(body.email, 254).toLowerCase()
-    const linkedinUrl = cleanText(body.linkedinUrl, 500)
-    const websiteUrl = cleanText(body.websiteUrl, 500)
-    const agencyService = cleanText(body.agencyService, 180)
-    const businessType = cleanText(body.businessType, 80)
-    const averageClientValue = cleanText(body.averageClientValue, 80)
-    const currentLeadSource = cleanText(body.currentLeadSource, 120)
-    const trafficSnapshot = cleanText(body.trafficSnapshot, 120)
-    const desiredWebsiteAction = cleanText(body.desiredWebsiteAction, 120)
-    const mainProblem = cleanText(body.mainProblem, 160)
-    const desiredOutcome = cleanText(body.desiredOutcome, 160)
-    const timeline = cleanText(body.timeline, 80)
-    const implementationBudget = cleanText(body.implementationBudget, 80)
-    const engagementIntent = cleanText(body.engagementIntent, 120)
-    const whatTried = cleanText(body.whatTried, 700)
+    const name = cleanText(body.name).replace(/\s+/g, ' ')
+    const email = cleanText(body.email).toLowerCase()
+    const linkedinUrl = cleanText(body.linkedinUrl)
+    const websiteUrl = cleanText(body.websiteUrl)
+    const agencyService = cleanText(body.agencyService)
+    const businessType = cleanText(body.businessType)
+    const averageClientValue = cleanText(body.averageClientValue)
+    const currentLeadSource = cleanText(body.currentLeadSource)
+    const trafficSnapshot = cleanText(body.trafficSnapshot)
+    const desiredWebsiteAction = cleanText(body.desiredWebsiteAction)
+    const mainProblem = cleanText(body.mainProblem)
+    const desiredOutcome = cleanText(body.desiredOutcome)
+    const timeline = cleanText(body.timeline)
+    const implementationBudget = cleanText(body.implementationBudget)
+    const engagementIntent = cleanText(body.engagementIntent)
+    const whatTried = cleanText(body.whatTried)
 
     if (
       !name ||
-      !isValidEmail(email) ||
+      !email ||
       !linkedinUrl ||
       !agencyService ||
       !validBusinessTypes.has(businessType) ||
@@ -133,27 +121,9 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    const parsedLinkedinUrl = parseHttpUrl(linkedinUrl)
-    const parsedWebsiteUrl = parseHttpUrl(websiteUrl)
-    const linkedinHostname = parsedLinkedinUrl?.hostname.replace(/^www\./, '')
-
-    if (
-      !parsedLinkedinUrl ||
-      !linkedinHostname ||
-      !(linkedinHostname === 'linkedin.com' || linkedinHostname.endsWith('.linkedin.com'))
-    ) {
-      return NextResponse.json(
-        { error: 'Please provide a valid LinkedIn profile URL.' },
-        { status: 400 }
-      )
-    }
-
-    if (websiteUrl && !parsedWebsiteUrl) {
-      return NextResponse.json(
-        { error: 'Please provide a valid website URL, including https://.' },
-        { status: 400 }
-      )
-    }
+    const { fields, data } = validate({ email, linkedinUrl, websiteUrl })
+    if (Object.keys(fields).length)
+      return NextResponse.json({ error: Object.values(fields)[0] }, { status: 400 })
 
     const explicitOffer = enquiryOptions.find((option) => option.storageLabel === engagementIntent)
     if (explicitOffer && !budgetsForIntent(explicitOffer.value).includes(implementationBudget)) {
@@ -166,11 +136,13 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    const savedRequest = await createAuditRequest({
+    const wait = await intakeRetryAfter(ip, email, key)
+    if (wait) return limited(wait)
+    const saved = await createAuditRequest({
       name,
       email,
-      linkedinUrl: parsedLinkedinUrl.toString(),
-      websiteUrl: parsedWebsiteUrl?.toString() ?? '',
+      linkedinUrl: data.linkedinUrl,
+      websiteUrl: data.websiteUrl ?? '',
       agencyService,
       businessType,
       averageClientValue,
@@ -183,81 +155,17 @@ export async function POST(request: NextRequest) {
       implementationBudget,
       engagementIntent,
       whatTried,
-    })
-
+    }, key)
+    if (!saved) return NextResponse.json({ error: 'Changed request. Please retry with a new reference.' }, { status: 409 })
     const requestedOffer = explicitOffer ?? enquiryOptions[0]
-    const leadContext = buildLeadContext(body.signals, request.headers)
-    const fromEmail = cleanEnvValue(process.env.RESEND_FROM_EMAIL)
-    let emailsSent = false
-
-    if (fromEmail) {
-      const safeName = escapeHtml(name)
-      const safeEmail = escapeHtml(email)
-      const safeLinkedinUrl = escapeHtml(parsedLinkedinUrl.toString())
-      const safeWebsiteUrl = parsedWebsiteUrl ? escapeHtml(parsedWebsiteUrl.toString()) : ''
-      const websiteHtml = safeWebsiteUrl
-        ? `<a href="${safeWebsiteUrl}">${safeWebsiteUrl}</a>`
-        : 'Not provided (profile-only request)'
-      const safeAgencyService = escapeHtml(agencyService)
-      const safeBusinessType = escapeHtml(businessType)
-      const safeAverageClientValue = escapeHtml(averageClientValue)
-      const safeCurrentLeadSource = escapeHtml(currentLeadSource)
-      const safeTrafficSnapshot = escapeHtml(trafficSnapshot)
-      const safeDesiredWebsiteAction = escapeHtml(desiredWebsiteAction)
-      const safeMainProblem = escapeHtml(mainProblem)
-      const safeDesiredOutcome = escapeHtml(desiredOutcome)
-      const safeTimeline = escapeHtml(timeline)
-      const safeImplementationBudget = escapeHtml(implementationBudget)
-      const safeEngagementIntent = escapeHtml(engagementIntent)
-      const safeWhatTried = escapeHtml(whatTried)
-      const notificationEmail =
-        cleanEnvValue(process.env.AUDIT_NOTIFICATION_EMAIL) || 'ghufran@ghufranhasan.com'
-
-      const [notificationSent, confirmationSent] = await Promise.all([
-        sendEmail({
-          from: fromEmail,
-          to: notificationEmail,
-          subject: `New ${requestedOffer.label} request from ${name}`,
-          html: `
-            <h1>New ${requestedOffer.label} request</h1>
-            <p><strong>Name:</strong> ${safeName}</p>
-            <p><strong>Email:</strong> <a href="mailto:${safeEmail}">${safeEmail}</a></p>
-            <p><strong>LinkedIn:</strong> <a href="${safeLinkedinUrl}">${safeLinkedinUrl}</a></p>
-            <p><strong>Website:</strong> ${websiteHtml}</p>
-            <p><strong>Core service:</strong> ${safeAgencyService}</p>
-            <p><strong>Business type:</strong> ${safeBusinessType}</p>
-            <p><strong>Average client value:</strong> ${safeAverageClientValue}</p>
-            <p><strong>Current lead source:</strong> ${safeCurrentLeadSource}</p>
-            <p><strong>Traffic/profile-view signal:</strong> ${safeTrafficSnapshot}</p>
-            <p><strong>Desired website action:</strong> ${safeDesiredWebsiteAction}</p>
-            <p><strong>Main problem:</strong> ${safeMainProblem}</p>
-            <p><strong>Desired outcome:</strong> ${safeDesiredOutcome}</p>
-            <p><strong>Timeline:</strong> ${safeTimeline}</p>
-            <p><strong>Implementation budget:</strong> ${safeImplementationBudget}</p>
-            <p><strong>Intent:</strong> ${safeEngagementIntent}</p>
-            <p><strong>Already tried:</strong> ${safeWhatTried}</p>
-            <p><strong>Request ID:</strong> ${escapeHtml(savedRequest.id)}</p>
-            ${leadContext ? `<h2>Optional consented browser context</h2><p>Self-reported interest only; not verified lead qualification.</p><pre>${escapeHtml(JSON.stringify(leadContext, null, 2))}</pre>` : ''}
-          `,
-        }),
-        sendEmail({
-          from: fromEmail,
-          to: email,
-          subject: `Your ${requestedOffer.label} request has been received`,
-          html: `
-            <h1>Your ${requestedOffer.label} request is in, ${safeName}.</h1>
-            <p>Thank you for sharing your LinkedIn profile and business context.</p>
-            <p>${requestedOffer.value === 'review' ? 'I will review the context you supplied and recommend a practical next step.' : 'I will confirm scope, availability and payment arrangements with you before paid work begins.'}</p>
-            <p>No generic advice. No pressure. Just clear conversion feedback.</p>
-            <p><a href="https://calendly.com/ghufranhasan/1-1-consultation-call">Book an optional free clarity call</a> if you would like to discuss your request.</p>
-            <p>Ghufran Hasan<br><a href="https://ghufranhasan.com">ghufranhasan.com</a></p>
-          `,
-        }),
-      ])
-
-      emailsSent = notificationSent && confirmationSent
-    } else {
-      console.error('RESEND_FROM_EMAIL is not configured')
+    const savedRequest = saved.row
+    let emailsSent = savedRequest.review_owner_pending === false && savedRequest.review_confirmation_pending === false
+    if (saved.inserted) {
+      try {
+        emailsSent = await deliverQualifiedRequest(savedRequest, buildLeadContext(body.signals, request.headers))
+      } catch {
+        console.error('Enquiry saved. Check pending mail in Leads.')
+      }
     }
 
     return NextResponse.json(
@@ -268,17 +176,8 @@ export async function POST(request: NextRequest) {
       },
       { status: 201 }
     )
-  } catch (error) {
-    console.error('Funnel Review application submission error:', error)
-    const isDevelopment = process.env.NODE_ENV !== 'production'
-    return NextResponse.json(
-      {
-        error:
-          isDevelopment && error instanceof Error
-            ? error.message
-            : 'Your request could not be saved right now. Please try again in a moment.',
-      },
-      { status: 500 }
-    )
+  } catch {
+    console.error('Unable to confirm enquiry storage.')
+    return NextResponse.json({ error: 'Your request could not be saved right now. Please try again in a moment.' }, { status: 500 })
   }
 }

@@ -6,6 +6,7 @@ import Breadcrumbs from '@/components/ui/Breadcrumbs'
 import { linkedinViews, personalRebuild, websiteViews } from '@/data/personalRebuild'
 import { socialLinks } from '@/data/socialLinks'
 import { createPageMetadata, personId, siteUrl } from '@/lib/seo/metadata'
+import ProfileProposal from './ProfileProposal'
 import ProofGallery from './ProofGallery'
 
 export const metadata = createPageMetadata({
@@ -70,7 +71,7 @@ function PersonalRebuildStudy({ number }: { number?: number }) {
             qualitative: it is not an A/B test, a promised outcome or measured client growth.
           </p>
           <p className="mt-4 text-sm text-white/60">
-            Screenshots updated{' '}
+            Website captures updated{' '}
             <time dateTime={personalRebuild.updated}>
               {new Date(personalRebuild.updated).toLocaleDateString('en-GB', { dateStyle: 'long', timeZone: 'UTC' })}
             </time>.{' '}
@@ -115,7 +116,7 @@ function PersonalRebuildStudy({ number }: { number?: number }) {
             One homepage, four screen sizes
           </h2>
           <p className="mt-4 max-w-3xl leading-7 text-white/75">
-            These screenshots document an earlier version of the homepage at four browser widths.
+            These are actual browser captures of the published homepage, not four different designs.
             The visitor examples now sit below the main offer on every screen.
           </p>
           <ProofGallery source="website" />
@@ -127,9 +128,8 @@ function PersonalRebuildStudy({ number }: { number?: number }) {
             Where the journey starts on LinkedIn
           </h2>
           <p className="mt-4 max-w-3xl leading-7 text-white/75">
-            My headline names the buyer and the problem. Featured pairs the review with a
-            practical lead magnet: my 10-point checklist. About explains how I connect a
-            LinkedIn profile to a website enquiry.
+            Historical profile captures, 1 January 2027. The “free audit” shown here is now called
+            a free review: one practical fix by email. The $300 Starter Audit is a separate paid service.
           </p>
           <a
             href={socialLinks.find(({ id }) => id === 'linkedin')?.href}
@@ -144,6 +144,7 @@ function PersonalRebuildStudy({ number }: { number?: number }) {
             These screenshots document my own profile and its wording at the time of capture.
             They are not independent verification of client outcomes.
           </p>
+          <ProfileProposal />
         </div>
       </section>
       <section id="implementation" className="neon-deep scroll-mt-28 py-14">
@@ -155,7 +156,7 @@ function PersonalRebuildStudy({ number }: { number?: number }) {
             {[
               [
                 'Public intake',
-                'The selected free review, $300 audit or sprint intent is visible before submission. A website is optional for profile-only requests.',
+                'The selected free review, $300 Starter Audit or Conversion Sprint intent is visible before submission. A website is optional for profile-only requests.',
               ],
               [
                 'Validation and storage',

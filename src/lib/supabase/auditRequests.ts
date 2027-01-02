@@ -52,97 +52,38 @@ export type CreateAuditRequestInput = {
   whatTried: string
 }
 
-export async function createAuditRequest(
-  input: CreateAuditRequestInput
-): Promise<AuditRequestRecord> {
-  try {
-    const [savedRequest] = await supabaseAdminRequest<AuditRequestRecord[]>(
-      'audit_requests',
-      {
-        method: 'POST',
-        prefer: 'return=representation',
-        body: {
-          name: input.name,
-          email: input.email,
-          linkedin_url: input.linkedinUrl,
-          website_url: input.websiteUrl,
-          agency_service: input.agencyService,
-          business_type: input.businessType,
-          average_client_value: input.averageClientValue,
-          current_lead_source: input.currentLeadSource,
-          traffic_snapshot: input.trafficSnapshot,
-          desired_website_action: input.desiredWebsiteAction,
-          main_problem: input.mainProblem,
-          desired_outcome: input.desiredOutcome,
-          timeline: input.timeline,
-          implementation_budget: input.implementationBudget,
-          engagement_intent: input.engagementIntent,
-          what_tried: input.whatTried,
-          status: 'new',
-        },
-      }
-    )
-
-    if (savedRequest?.id) {
-      return savedRequest
-    }
-
-    throw new Error('The database did not confirm the saved audit request.')
-  } catch (error) {
-    if (!canUseLocalStorage()) throw error
-    console.warn(
-      '[Audit Requests] Full Supabase insert failed:',
-      error instanceof Error ? error.message : error
-    )
-
-    // If Supabase table is missing newer diagnostic columns (error 42703), retry with base schema
-    if (
-      error instanceof Error &&
-      (error.message.includes('42703') || error.message.includes('traffic_snapshot'))
-    ) {
-      try {
-        const [savedBase] = await supabaseAdminRequest<AuditRequestRecord[]>(
-          'audit_requests',
-          {
-            method: 'POST',
-            prefer: 'return=representation',
-            body: {
-              name: input.name,
-              email: input.email,
-              linkedin_url: input.linkedinUrl,
-              website_url: input.websiteUrl,
-              agency_service: input.agencyService,
-              business_type: input.businessType,
-              average_client_value: input.averageClientValue,
-              current_lead_source: input.currentLeadSource,
-              main_problem: input.mainProblem,
-              desired_outcome: input.desiredOutcome,
-              timeline: input.timeline,
-              implementation_budget: input.implementationBudget,
-              engagement_intent: input.engagementIntent,
-              status: 'new',
-            },
-          }
-        )
-
-        if (savedBase?.id) {
-          // Preserve full diagnostic fields in local storage
-          saveLocalAuditRequest(input)
-          return {
-            ...savedBase,
-            traffic_snapshot: input.trafficSnapshot,
-            desired_website_action: input.desiredWebsiteAction,
-            what_tried: input.whatTried,
-          }
-        }
-      } catch (retryError) {
-        console.warn('[Audit Requests] Retry with base columns failed:', retryError)
-      }
-    }
+export async function createAuditRequest(input: CreateAuditRequestInput, id: string) {
+  const fields = {
+    name: input.name,
+    email: input.email,
+    linkedin_url: input.linkedinUrl,
+    website_url: input.websiteUrl,
+    agency_service: input.agencyService,
+    business_type: input.businessType,
+    average_client_value: input.averageClientValue,
+    current_lead_source: input.currentLeadSource,
+    traffic_snapshot: input.trafficSnapshot,
+    desired_website_action: input.desiredWebsiteAction,
+    main_problem: input.mainProblem,
+    desired_outcome: input.desiredOutcome,
+    timeline: input.timeline,
+    implementation_budget: input.implementationBudget,
+    engagement_intent: input.engagementIntent,
+    what_tried: input.whatTried,
   }
-
-  // Local-only fallback for development; deployed leads require durable storage.
-  return saveLocalAuditRequest(input)
+  if (canUseLocalStorage() && !process.env.NEXT_PUBLIC_SUPABASE_URL) {
+    return { row: saveLocalAuditRequest(input), inserted: true }
+  }
+  const [inserted] = await supabaseAdminRequest<AuditRequestRecord[]>('audit_requests', {
+    method: 'POST', query: 'on_conflict=id',
+    prefer: 'resolution=ignore-duplicates,return=representation',
+    body: { id, ...fields, status: 'new', review_owner_pending: true, review_confirmation_pending: true },
+  })
+  if (inserted?.id === id) return { row: inserted, inserted: true }
+  const [row] = await supabaseAdminRequest<AuditRequestRecord[]>('audit_requests', { query: `id=eq.${id}` })
+  if (!row) throw new Error('Unconfirmed save')
+  if (Object.entries(fields).some(([k, value]) => row[k as keyof typeof fields] !== value)) return null
+  return { row, inserted: false }
 }
 
 export const auditRequestStatuses = [

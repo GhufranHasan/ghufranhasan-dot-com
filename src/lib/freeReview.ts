@@ -6,7 +6,7 @@ export type Review = {
   linkedinUrl: string
   websiteUrl: string | null
 }
-export type ReviewResult = { status: 'saved' | 'error'; fields?: Issues }
+export type ReviewResult = { status: 'saved' | 'error'; fields?: Issues; retryAfter?: number }
 
 export const empty: Fields = { email: '', linkedinUrl: '', websiteUrl: '' }
 export const fieldNames = ['email', 'linkedinUrl', 'websiteUrl'] as const
@@ -90,6 +90,7 @@ export async function sendReview(
     body: JSON.stringify(data),
     signal,
   })
+  if (response.status === 429) return { status: 'error', retryAfter: Number(response.headers.get('retry-after')) || 60 }
   const result = await response.json()
   if (response.status === 200 && result.status === 'saved') return { status: 'saved' }
   return { status: 'error', fields: response.status === 422 ? result.fields : undefined }

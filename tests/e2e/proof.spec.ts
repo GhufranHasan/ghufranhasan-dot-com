@@ -5,7 +5,7 @@ test('original screenshots remain linked without JavaScript', async ({ browser, 
   const page = await browser.newPage({ javaScriptEnabled: false, baseURL })
   try {
     await page.goto('/proof', { waitUntil: 'domcontentloaded' })
-    const urls = await page.locator('main a[aria-haspopup="dialog"]').evaluateAll(links =>
+    const urls = await page.locator('main noscript a, #linkedin a[aria-haspopup="dialog"]').evaluateAll(links =>
       links.map(link => link.getAttribute('href'))
     )
     expect(urls).toEqual([...websiteViews, ...linkedinViews].map(view => view.src))
@@ -30,7 +30,7 @@ test('the personal study shows seven readable, keyboard-accessible captures', as
     for (const [id, views] of [['website', websiteViews], ['linkedin', linkedinViews]] as const) {
       const section = page.locator('#' + id)
       const links = section.getByRole('link', { name: /^Enlarge/ })
-      await expect(links).toHaveCount(id === 'website' ? 4 : 3)
+      await expect(links).toHaveCount(id === 'website' ? 1 : 3)
       if (id === 'linkedin') {
         const cards = await links.evaluateAll(items => items.map(item => {
           const { left, right, top, bottom } = item.getBoundingClientRect()
@@ -55,17 +55,20 @@ test('the personal study shows seven readable, keyboard-accessible captures', as
         }
       }
       for (const [index, view] of views.entries()) {
-        const link = links.nth(index)
+        if (id === 'website') await section.getByRole('button', { name: view.title }).click()
+        const link = links.nth(id === 'website' ? 0 : index)
         await link.scrollIntoViewIfNeeded()
         await expect(link).toHaveAttribute('href', view.src)
         await expect(link.locator('img')).toHaveCount(1)
         const size = await link.locator('img').evaluate(async (node: HTMLImageElement) => {
           await node.decode()
           const { width, height } = node.getBoundingClientRect()
+          const frame = getComputedStyle(node.parentElement!)
+          const bezel = parseFloat(frame.paddingTop) + parseFloat(frame.paddingBottom)
           return {
             natural: [node.naturalWidth, node.naturalHeight],
             distortion: Math.abs(height - width * node.naturalHeight / node.naturalWidth),
-            unusedHeight: Math.abs(node.parentElement!.clientHeight - height),
+            unusedHeight: Math.abs(node.parentElement!.clientHeight - bezel - height),
           }
         })
         expect(size.natural).toEqual([view.width, view.height])
@@ -77,6 +80,7 @@ test('the personal study shows seven readable, keyboard-accessible captures', as
         style: 'nextjs-portal, .site-navigation { visibility: hidden !important; }',
       })
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width)
+      if (id === 'website') await section.getByRole('button', { name: 'Desktop' }).click()
       await links.first().click()
       const viewer = page.getByRole('dialog')
       await expect(viewer).toBeVisible()

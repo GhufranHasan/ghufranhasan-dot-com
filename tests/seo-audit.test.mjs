@@ -37,7 +37,18 @@ function routeWithStorage(save, env = {}, fetch) {
       '@/data/enquiries': enquiries,
       '@/lib/lead-scoring': { buildLeadContext: () => null },
       '@/lib/security/request': security,
-      '@/lib/supabase/auditRequests': { createAuditRequest: save },
+      '@/lib/freeReview': loadServerModule('src/lib/freeReview.ts'),
+      '@/lib/supabase/qualifiedMail': loadServerModule('src/lib/supabase/qualifiedMail.ts', {
+        env, mocks: {
+          '@/data/enquiries': enquiries,
+          '@/lib/auditMail': loadServerModule('src/lib/auditMail.ts', { env, globals: { fetch } }),
+          '@/lib/supabase/admin': { supabaseAdminRequest: async () => [] },
+        },
+      }),
+      '@/lib/supabase/auditRequests': { createAuditRequest: async (input) => ({
+        inserted: true, row: { ...await save(input), ...input, linkedin_url: input.linkedinUrl,
+          engagement_intent: input.engagementIntent, review_owner_pending: true, review_confirmation_pending: true },
+      }) },
     },
   })
 }
@@ -145,6 +156,54 @@ test('legacy intake clients remain accepted, and database failures never become 
     throw new Error('Database unavailable')
   })
   assert.equal((await failedRoute.POST(request(application()))).status, 500)
+})
+
+test('qualified applications reject oversized and unrecognised values without storage', async () => {
+  let writes = 0
+  for (const invalid of [{ name: 'a'.repeat(101) }, { name: 'a\nb' }, { company: 'autofilled' },
+    { linkedinUrl: 'https://www.linkedin.com/company/example' }, { extra: 'value' }, { signals: [] }]) {
+    const route = routeWithStorage(async () => { writes++ })
+    assert.equal((await route.POST(request(application(invalid)))).status, 400)
+  }
+  assert.equal(writes, 0)
+})
+
+test('paid idempotency returns the same receipt and retries only outstanding mail', async () => {
+  const id = crypto.randomUUID()
+  const messages = []
+  let stored
+  const admin = { supabaseAdminRequest: async (table, options) => {
+    assert.equal(table, 'audit_requests')
+    if (options.method === 'POST') {
+      assert.match(options.prefer, /ignore-duplicates/)
+      if (stored) return []
+      stored = { ...options.body }
+    } else if (options.method === 'PATCH') Object.assign(stored, options.body)
+    return [{ ...stored }]
+  } }
+  const { createAuditRequest } = loadServerModule('src/lib/supabase/auditRequests.ts', {
+    mocks: { '@/lib/supabase/admin': admin, '@/lib/storage/localStore': { canUseLocalStorage: () => false } },
+  })
+  const { deliverQualifiedRequest } = loadServerModule('src/lib/supabase/qualifiedMail.ts', {
+    env: { RESEND_FROM_EMAIL: 'sender@example.test' },
+    mocks: {
+      '@/lib/supabase/admin': admin, '@/data/enquiries': enquiries,
+      '@/lib/auditMail': { cleanEnvValue: v => v || '', escapeHtml: v => v, sendEmail: async (_message, key) => {
+        messages.push(key)
+        return messages.length !== 2
+      } },
+    },
+  })
+  const input = application({ engagementIntent: 'Conversion Audit', implementationBudget: '$300-$1,000' })
+  const first = await createAuditRequest(input, id)
+  assert.ok(first.inserted)
+  assert.equal(await deliverQualifiedRequest(first.row), false)
+  const second = await createAuditRequest(input, id)
+  assert.equal(second.inserted, false)
+  assert.equal(second.row.review_owner_pending, false)
+  assert.equal(await createAuditRequest({ ...input, name: 'Changed' }, id), null)
+  assert.equal(await deliverQualifiedRequest(second.row), true)
+  assert.deepEqual(messages, ['intake-owner/' + id, 'intake-confirmation/' + id, 'intake-confirmation/' + id])
 })
 
 test('JSON-LD escapes markup while preserving the original data and stable entity IDs', () => {

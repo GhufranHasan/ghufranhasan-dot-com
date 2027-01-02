@@ -8,6 +8,81 @@ const form = loadServerModule('src/lib/freeReview.ts')
 const { intakeIntent } = loadServerModule('src/data/enquiries.ts', {
   mocks: { '@/config/cta': loadServerModule('src/config/cta.ts') },
 })
+
+test('rejects duplicate decoded keys and invalid request types before storage', async () => {
+  const read = (text, type = 'application/json') => security.readJsonObject(
+    new Request(origin, { method: 'POST', headers: { 'Content-Type': type }, body: text }), 1024)
+  assert.equal(await read('{"a":{"b":1,"\\u0062":2}}'), null)
+  assert.equal(await read('{"a":1,"a":2}'), null)
+  assert.equal(await read('{"a":1}', 'text/plain;application/json'), null)
+  assert.equal((await read('{"a":{"a":1},"b":"🙂"}')).a.a, 1)
+})
+
+test('privacy migration: durable limits, receipts, expiry and reviewed deletion only', async t => {
+  const db = new PGlite()
+  t.after(() => db.close())
+  const migration = name => db.exec(readFileSync('supabase/migrations/' + name + '.sql', 'utf8')
+    .replace('create extension if not exists pgcrypto;', ''))
+  await db.exec(`
+    create role service_role bypassrls; create role anon; create role authenticated;
+    create table public.newsletter_subscribers(
+      email text unique not null, source text, status text default 'active', updated_at timestamptz
+    );`)
+  for (const script of ['20260714010000_ensure_audit_requests_table','20260720000000_add_audit_diagnostic_fields',
+    '20261228000000_free_review_intake','20261230000000_conversion_notes','20270102000000_privacy_and_intake'])
+    await migration(script)
+  const query = async (sql, params = []) => (await db.query(sql, params)).rows
+  const scalar = async (sql, params) => Object.values((await query(sql, params))[0])[0]
+  await db.exec('set role service_role')
+  const limit = (id, recipient = 'b') => scalar('select public.gh_intake_limit($1,$2,$3)', ['a'.repeat(64), recipient.repeat(64), id])
+  assert.equal(await limit(key), 0)
+  assert.equal(await limit(key), 0)
+  assert.equal(await limit(crypto.randomUUID()), 0)
+  assert.ok(await limit(crypto.randomUUID()) > 3500)
+  for (const c of '01234567') assert.equal(await limit(crypto.randomUUID(), c), 0)
+  assert.ok(await limit(crypto.randomUUID(), '8') > 500)
+  const tables = 'notice_version,source,action,signal,analytics,attribution'
+  assert.ok(await scalar(`insert into consent_receipts(${tables}) values(current_date,'banner','choose','none',true,false) returning id`))
+  await assert.rejects(query('select * from consent_receipts'))
+  await db.exec('reset role; set role anon')
+  await assert.rejects(limit(key))
+  await assert.rejects(query('select * from gh_privacy.review_due'))
+  await db.exec('reset role')
+  await assert.rejects(query(`insert into consent_receipts(${tables}) values(current_date,'signal','withdraw','gpc',true,false)`))
+  await db.exec(`
+    insert into consent_receipts(${tables},recorded_at)
+      values(current_date,'preferences','withdraw','none',false,false,now()-interval '181 days');
+    insert into gh_reader.pending(digest,email,source_hash,created_at)
+      values('old','old@example.test','test',now()-interval '25 hours'),('fresh','fresh@example.test','test',now());
+    insert into audit_requests(email,linkedin_url,engagement_intent,review_owner_pending,review_confirmation_pending,status,created_at,updated_at)
+      select kind||'@example.test','test','Free Funnel Review',false,kind='pending',
+        case when kind='client' then 'converted' else 'new' end, now()-interval '101 days',now()-interval '100 days'
+      from unnest(array['candidate','client','pending','hold','recent']) kind;
+    insert into gh_privacy.lead_controls(lead_id,on_hold,last_contact)
+      select id,email like 'hold%',case when email like 'recent%' then now() end
+      from audit_requests where email like 'hold%' or email like 'recent%';
+    insert into audit_requests(name,email,linkedin_url,website_url,business_type,main_problem,desired_outcome,timeline,
+      engagement_intent,what_tried,implementation_budget,review_owner_pending,review_confirmation_pending)
+      values('Test','paid@example.test','test','','agency','b','c','d','Conversion Audit','example','budget',true,true);
+    update gh_privacy.intake set at_time=now()-interval '2 hours';
+    select gh_privacy.cleanup();`)
+  assert.equal(await scalar('select count(*)::int from public.audit_requests'), 6)
+  assert.equal(await scalar('select count(*)::int from public.consent_receipts'), 1)
+  assert.equal(await scalar('select count(*)::int from gh_privacy.intake'), 0)
+  assert.deepEqual(await query('select digest from gh_reader.pending'), [{ digest: 'fresh' }])
+  const candidates = await query('select id,last_activity::text from gh_privacy.review_due')
+  assert.equal(candidates.length, 1)
+  const [{ id, last_activity }] = candidates
+  const ticket = await scalar("insert into gh_privacy.cases(lead_id,reason,due_at) values($1,'expiry',now()+interval '7 days') returning id",[id])
+  const remove = time => scalar('select gh_privacy.remove_lead($1,$2)',[ticket,time])
+  assert.equal(await remove(last_activity),false)
+  await query('update gh_privacy.cases set verified_at=now() where id=$1',[ticket])
+  assert.equal(await remove(new Date()),false)
+  assert.equal(await remove(last_activity),true)
+  assert.equal(await remove(last_activity),false)
+  await assert.rejects(query('update gh_privacy.cases set completed_at=now()'))
+  assert.equal(await scalar('select count(*)::int from audit_requests'),5)
+})
 const security = loadServerModule('src/lib/security/request.ts', {
   env: { NODE_ENV: 'production' },
 })

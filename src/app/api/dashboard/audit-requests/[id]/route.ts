@@ -49,7 +49,10 @@ export async function PATCH(
     try {
       const row = await pendingReview(id)
       if (!row) return NextResponse.json({ error: 'Review not found.' }, { status: 404 })
-      if (await deliverFreeReview(row)) return NextResponse.json({ accepted: true })
+      if (row.name) {
+        const { deliverQualifiedRequest } = await import('@/lib/supabase/qualifiedMail')
+        if (await deliverQualifiedRequest(row)) return NextResponse.json({ accepted: true })
+      } else if (await deliverFreeReview(row)) return NextResponse.json({ accepted: true })
     } catch {
       console.error('Could not confirm review email delivery.')
     }

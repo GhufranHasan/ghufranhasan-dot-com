@@ -1,6 +1,6 @@
 import { CTA } from '@/config/cta'
 import Link from 'next/link'
-import Image from 'next/image'
+import BrandLogo from './BrandLogo'
 import LeadMagnet from '@/components/sections/LeadMagnet'
 import BrandBackdrop from '@/components/visuals/BrandBackdrop'
 import SocialLinks from '@/components/layout/SocialLinks'
@@ -44,11 +44,7 @@ export default async function Footer() {
         <div className="mb-10 grid items-start gap-8 sm:grid-cols-2 lg:grid-cols-[1.2fr_0.7fr_1fr_1.25fr]">
           <div>
             <Link href="/#home" prefetch={false} className="mb-4 inline-flex items-center gap-3 text-3xl font-bebas">
-              <Image
-                src="/images/brand-logo.png"
-                alt="Ghufran Hasan logo"
-                width={46}
-                height={46}
+              <BrandLogo size={46}
                 className="h-11 w-11 rounded-full border border-orange-500/40 object-cover"
               />
               <span>Ghufran<span className="text-orange-500">.</span></span>

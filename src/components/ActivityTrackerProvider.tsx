@@ -12,7 +12,10 @@ import {
 } from 'react'
 import { usePathname } from 'next/navigation'
 import {
-  browserPrivacySignal,
+  cookieText,
+  privacyState,
+  rememberSignal,
+  resolvePrivacyPolicy,
   clearOptionalStorage,
   CONSENT_CHANGED,
   CONSENT_COOKIE,
@@ -41,6 +44,7 @@ const context = createContext<{
   ready: boolean
   consent: Consent | null
   restricted: boolean
+  unavailable: boolean
   profile: VisitorSignal | null
   preferencesOpen: boolean
   openPreferences: () => void
@@ -49,6 +53,7 @@ const context = createContext<{
   ready: false,
   consent: null,
   restricted: false,
+  unavailable: false,
   profile: null,
   preferencesOpen: false,
   openPreferences: () => {},
@@ -57,17 +62,22 @@ const context = createContext<{
 export const useActivity = () => useContext(context)
 const serverSnapshot = () => ''
 function consentSnapshot() {
-  return `${document.cookie.split(';').find((entry) => entry.trim().startsWith(`${CONSENT_COOKIE}=`)) || ''}|${browserPrivacySignal()}`
+  return `${privacyState()}|${cookieText().split(';').find((entry) => entry.trim().startsWith(`${CONSENT_COOKIE}=`)) || ''}`
 }
 function subscribeConsent(notify: () => void) {
   window.addEventListener(CONSENT_CHANGED, notify)
   window.addEventListener('focus', notify)
+  window.addEventListener('pageshow', notify)
   document.addEventListener('visibilitychange', notify)
-  const channel = 'BroadcastChannel' in window ? new BroadcastChannel(CONSENT_COOKIE) : null
-  if (channel) channel.onmessage = notify
+  let channel: BroadcastChannel | undefined
+  try {
+    channel = new BroadcastChannel(CONSENT_COOKIE)
+    channel.onmessage = notify
+  } catch { /* Storage-restricted browsers still check on focus. */ }
   return () => {
     window.removeEventListener(CONSENT_CHANGED, notify)
     window.removeEventListener('focus', notify)
+    window.removeEventListener('pageshow', notify)
     document.removeEventListener('visibilitychange', notify)
     channel?.close()
   }
@@ -94,11 +104,11 @@ function subscribeSignal(notify: () => void) {
 export default function ActivityTrackerProvider({ children }: { children: ReactNode }) {
   const pathname = usePathname()
   const snapshot = useSyncExternalStore(subscribeConsent, consentSnapshot, serverSnapshot)
-  const ready = snapshot !== ''
+  const ready = snapshot !== '' && !snapshot.startsWith('pending|')
   const raw = useSyncExternalStore(subscribeSignal, signalSnapshot, serverSnapshot)
-  const restricted = snapshot.endsWith('|true')
+  const restricted = !snapshot.startsWith('none|')
   const consent = useMemo(() => {
-    const value = parseConsent(snapshot.split('|')[0])
+    const value = parseConsent(snapshot.slice(snapshot.indexOf('|') + 1))
     return value && restricted ? { ...value, analytics: false, marketing: false } : value
   }, [snapshot, restricted])
   const profile = useMemo(() => (consent?.analytics ? parseSignal(raw) : null), [consent, raw])
@@ -106,6 +116,16 @@ export default function ActivityTrackerProvider({ children }: { children: ReactN
   const marketing = !!consent?.marketing
   const [preferencesOpen, setPreferencesOpen] = useState(false)
   const lastRoute = useRef('')
+
+  useEffect(() => {
+    const controller = new AbortController()
+    void resolvePrivacyPolicy(controller.signal)
+    return () => controller.abort()
+  }, [])
+
+  useEffect(() => {
+    if (restricted) rememberSignal()
+  }, [restricted, snapshot])
 
   useEffect(() => {
     if (!ready) return
@@ -201,7 +221,8 @@ export default function ActivityTrackerProvider({ children }: { children: ReactN
   return (
     <context.Provider
       value={{
-        ready: snapshot !== '',
+        ready,
+        unavailable: snapshot.startsWith('unavailable|'),
         consent,
         restricted,
         profile,

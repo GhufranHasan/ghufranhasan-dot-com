@@ -20,8 +20,8 @@ type StoredReview = Pick<
 >
 
 export async function pendingReview(id: string) {
-  const [row] = await supabaseAdminRequest<StoredReview[]>('audit_requests', {
-    query: `select=${columns}&id=eq.${id}&review_owner_pending=not.is.null`,
+  const [row] = await supabaseAdminRequest<AuditRequestRecord[]>('audit_requests', {
+    query: `select=*&id=eq.${id}&review_owner_pending=not.is.null`,
   })
   return row
 }
@@ -53,6 +53,7 @@ export async function saveFreeReview(input: Review, id: string) {
   )
     throw new Error('Unconfirmed save')
   if (
+    ('name' in row && row.name != null) ||
     row.email !== input.email ||
     row.linkedin_url !== input.linkedinUrl ||
     row.website_url !== input.websiteUrl ||

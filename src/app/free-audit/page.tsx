@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { headers } from 'next/headers'
 import { CTA } from '@/config/cta'
 import { redirect } from 'next/navigation'
 import CookieBanner from '@/components/CookieBanner'
@@ -22,6 +23,8 @@ type Props = { searchParams: Promise<Record<string, string | string[] | undefine
 export default async function FreeAuditPage({ searchParams }: Props) {
   const intent = intakeIntent((await searchParams).intent)
   if (intent === 'dev') redirect('/contact#development')
+  const nonce = process.env.CSP_NONCE_PILOT === 'report-only' && process.env.VERCEL_ENV !== 'production'
+    ? (await headers()).get('x-nonce') || undefined : undefined
   const offer = enquiryOptions.find((option) => option.value === intent)
   const services = enquiryOptions.map((option) => ({
     '@type': 'Service',
@@ -48,13 +51,14 @@ export default async function FreeAuditPage({ searchParams }: Props) {
   }))
   return (
     <article className="pt-20">
-      <JsonLd data={{ '@context': 'https://schema.org', '@graph': services }} />
+      <JsonLd nonce={nonce} data={{ '@context': 'https://schema.org', '@graph': services }} />
       <section
         id="request-audit"
         className="texture-grid neon-deep scroll-mt-20 border-b border-white/10 pb-10 pt-4 md:pt-12"
       >
         <div className="container-custom max-w-5xl [&>nav[aria-label=Breadcrumb]]:mb-2">
           <Breadcrumbs
+            nonce={nonce}
             items={[
               { label: 'Home', href: '/' },
               { label: 'Enquiry intake', href: '/free-audit' },

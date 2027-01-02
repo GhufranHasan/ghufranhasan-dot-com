@@ -13,6 +13,7 @@ export type SiteEventPayload = {
   metadata?: Record<string, string | number | boolean | null | undefined>
 }
 
+let pending: AbortController | undefined
 export function trackSiteEvent(payload: SiteEventPayload) {
   if (
     typeof window === 'undefined' ||
@@ -68,7 +69,15 @@ export function trackSiteEvent(payload: SiteEventPayload) {
   )
   window.dispatchEvent(new CustomEvent('gh:analytics-event', { detail: safe }))
   const attribution = currentConsent()?.marketing ? profile?.attribution : undefined
+  if (!pending) {
+    pending = new AbortController()
+    window.addEventListener('gh:stop-analytics', () => {
+      pending?.abort()
+      pending = undefined
+    }, { once: true })
+  }
   void fetch('/api/site-events', {
+    signal: pending.signal,
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ ...safe, ...(attribution ? { attribution } : {}) }),

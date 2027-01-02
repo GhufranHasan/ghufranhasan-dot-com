@@ -6,6 +6,38 @@ const consent = loadServerModule('src/lib/consent.ts')
 const enquiries = loadServerModule('src/data/enquiries.ts', {
   mocks: { '@/config/cta': loadServerModule('src/config/cta.ts') },
 })
+
+test('privacy resolver is not cached and receipts never copy identifying headers', async () => {
+  const saved = []
+  const route = loadServerModule('src/app/api/privacy/consent/route.ts', {
+    globals: { Response },
+    mocks: {
+      '@/lib/consent': consent,
+      '@/lib/security/request': loadServerModule('src/lib/security/request.ts'),
+      '@/lib/security/enquiry': loadServerModule('src/lib/security/enquiry.ts'),
+      '@/lib/supabase/admin': { supabaseAdminRequest: async (table, opts) => {
+        assert.equal(table, 'consent_receipts')
+        saved.push(opts.body)
+      } },
+    },
+  })
+  const url = new URL('https://example.test/api/privacy/consent')
+  const send = (extra = {}) => Object.assign(new Request(url, {
+    headers: { 'sec-gpc': '1', origin: url.origin, cookie: cookie(true, true),
+      'x-forwarded-for': '192.0.2.1', 'content-type': 'application/json' },
+    method: 'POST',
+    body: JSON.stringify({ source: 'signal', action: 'withdraw', version: consent.NOTICE_VERSION, signal: 'none', ...extra }),
+  }), { nextUrl: url })
+  const response = route.GET(send())
+  assert.match(response.headers.get('cache-control'), /no-store/)
+  assert.equal((await response.json()).signal, 'gpc')
+  assert.equal((await route.POST(send({ email: 'example@example.test' }))).status, 400)
+  assert.equal((await route.POST(send())).status, 204)
+  assert.deepEqual(JSON.parse(JSON.stringify(saved)), [{
+    notice_version: consent.NOTICE_VERSION, source: 'signal', action: 'withdraw',
+    signal: 'gpc', analytics: false, attribution: false,
+  }])
+})
 const activity = loadServerModule('src/lib/activity-tracker.ts', {
   mocks: {
     '@/lib/consent': consent,

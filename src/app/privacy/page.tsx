@@ -1,3 +1,4 @@
+import { NOTICE_VERSION } from '@/lib/consent'
 import Link from 'next/link'
 import Breadcrumbs from '@/components/ui/Breadcrumbs'
 import { contactEmail } from '@/data/enquiries'
@@ -14,6 +15,10 @@ const sections = [
   [
     'Cookie choices and withdrawal',
     'Necessary storage remembers your choice in the versioned gh_consent cookie for up to 180 days. Analytics and marketing are off before an explicit choice. Use Cookie settings in the footer to change or withdraw permission. Do Not Track and Global Privacy Control keep both optional categories off. Rejecting optional categories does not prevent an enquiry or project brief.',
+  ],
+  [
+    'Privacy checks and choice records',
+    'Before analytics can start, this site checks browser privacy signals and asks its own server about request headers. If the check fails, optional processing stays off. A signal overrides a saved grant. A choice or withdrawal can create a receipt with its time, notice version, control used, signal category and effective settings. Receipts contain no IP address, email, page URL or visitor ID and are scheduled for removal after 180 days. A logging failure does not cancel your choice.',
   ],
   [
     'Consented activity and recommendations',
@@ -33,7 +38,7 @@ const sections = [
   ],
   [
     'Conversion Notes and DevHacks',
-    'When you request Conversion Notes, Supabase stores your email, a hashed confirmation token and a pseudonymous request identifier for abuse prevention. Links expire after one hour. Pending records older than 24 hours are cleared on subsequent requests. Resend sends the confirmation email. Only after you confirm do we record your subscription and add you to the Conversion Notes segment for the welcome email and twice-monthly issues. Use the unsubscribe link in those emails to stop delivery. DevHacks is separate: LinkedIn manages that subscription and this form never sends your address to LinkedIn.',
+    'When you request Conversion Notes, Supabase stores your email, a hashed confirmation token and a pseudonymous request identifier for abuse prevention. Links expire after one hour. Pending records are eligible for hourly cleanup after 24 hours, even without a new signup. Resend sends the confirmation email. Only after you confirm do we record your subscription and add you to the Conversion Notes segment for the welcome email and twice-monthly issues. Use the unsubscribe link in those emails to stop delivery. DevHacks is separate: LinkedIn manages that subscription and this form never sends your address to LinkedIn.',
   ],
   [
     'Scheduling a call',
@@ -49,11 +54,11 @@ const sections = [
   ],
   [
     'Access and retention',
-    'Record-management routes require owner authentication. There is currently no automatic expiry period configured for enquiry records. You can request correction or deletion by emailing the address below; provider backups and operational email copies may have separate retention. Do not assume that closing the page deletes a submitted application.',
+    'Record-management routes require owner authentication. Unconverted enquiries are reviewed for deletion after 90 days without meaningful contact. Active conversations, client work, pending mail and records that must be retained are reviewed separately. To protect these forms, short-lived counters use keyed references to your network address and email, with a one-hour window and hourly cleanup.',
   ],
   [
     'Contact and changes',
-    'Contact Ghufran Hasan at the email below for a question, correction or deletion request. This notice describes the current implementation; provider settings and data-processing arrangements should be reviewed when they change.',
+    'Email Ghufran Hasan from the address you used. Specify which enquiry or subscription you want to access, correct or delete. I verify your request, review any exceptions and check relevant mail, exports and providers separately. Backups may expire on a different schedule. A minimal case record is retained for 180 days after completion. This notice describes the current implementation; provider settings and data-processing arrangements should be reviewed when they change.',
   ],
 ]
 
@@ -70,7 +75,7 @@ export default function PrivacyPage() {
           />
           <h1 className="text-4xl font-bebas text-white md:text-5xl">Privacy and data handling</h1>
           <p className="mt-4 leading-7 text-white/70">
-            Updated <time dateTime="2026-12-27">27 December 2026</time>. This notice covers the
+            Updated <time dateTime={NOTICE_VERSION}>2 January 2027</time>. This notice covers the
             enquiry, email and analytics flows on this website.
           </p>
         </div>
@@ -85,10 +90,10 @@ export default function PrivacyPage() {
           ))}
           <div className="py-7">
             <a
-              href={`mailto:${contactEmail}`}
+              href={`mailto:${contactEmail}?subject=Privacy%20request`}
               className="break-all text-orange-300 hover:underline"
             >
-              {contactEmail}
+              Request access, correction or deletion: {contactEmail}
             </a>
             <Link href="/contact" className="mt-4 block min-h-11 text-orange-300 hover:underline">
               Contact options

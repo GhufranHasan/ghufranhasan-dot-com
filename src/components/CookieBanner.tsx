@@ -18,7 +18,7 @@ export default function CookieBanner({
   contained?: boolean
   compact?: boolean
 }) {
-  const { ready, consent, restricted, preferencesOpen, openPreferences, closePreferences } =
+  const { ready, consent, restricted, unavailable, preferencesOpen, openPreferences, closePreferences } =
     useActivity()
   const [failed, setFailed] = useState(false)
   const preferences = useRef<HTMLFieldSetElement>(null)
@@ -40,7 +40,7 @@ export default function CookieBanner({
 
   function save(choices: typeof off) {
     try {
-      saveConsent(choices)
+      saveConsent(choices, preferencesOpen ? 'preferences' : 'banner')
       setFailed(false)
       if (preferencesOpen) close()
     } catch {
@@ -79,7 +79,7 @@ export default function CookieBanner({
             </p>
             {restricted && (
               <p className="mt-1 text-sm text-orange-200">
-                Your browser privacy signal keeps optional tracking off.
+                {unavailable ? 'Privacy check unavailable. Optional tracking stays off.' : 'Your browser privacy signal keeps optional tracking off.'}
               </p>
             )}
           </div>

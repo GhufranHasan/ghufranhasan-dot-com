@@ -18,22 +18,24 @@ export default function GoogleAnalytics() {
     if (!measurementId || !/^G-[A-Z0-9]+$/.test(measurementId)) return
     const globals = window as unknown as Record<string, unknown>
     globals[`ga-disable-${measurementId}`] = !enabled
-    if (!enabled) return
+    if (!enabled || !currentConsent()?.analytics) return
     const target = window as AnalyticsWindow
     target.dataLayer ||= []
-    target.gtag = function () {
-      if (currentConsent()?.analytics && !location.pathname.startsWith('/dashboard'))
+    target.gtag = function (command) {
+      if (command === 'consent' || (currentConsent()?.analytics && !location.pathname.startsWith('/dashboard')))
         // Preserve the command format documented by Google's gtag API.
         // eslint-disable-next-line prefer-rest-params
         target.dataLayer!.push(arguments)
     }
     const gtag = target.gtag
-    gtag('consent', 'default', {
-      analytics_storage: 'granted',
+    const denied = {
+      analytics_storage: 'denied',
       ad_storage: 'denied',
       ad_user_data: 'denied',
       ad_personalization: 'denied',
-    })
+    }
+    gtag('consent', 'default', denied)
+    gtag('consent', 'update', { ...denied, analytics_storage: 'granted' })
     gtag('set', {
       allow_google_signals: false,
       allow_ad_personalization_signals: false,
@@ -52,6 +54,7 @@ export default function GoogleAnalytics() {
     if (!document.getElementById('gh-google-tag')) {
       const script = document.createElement('script')
       script.id = 'gh-google-tag'
+      script.nonce = document.querySelector<HTMLScriptElement>('script[nonce]')?.nonce || ''
       script.async = true
       script.referrerPolicy = 'no-referrer'
       script.src = `https://www.googletagmanager.com/gtag/js?id=${measurementId}`
@@ -72,10 +75,17 @@ export default function GoogleAnalytics() {
       if (detail.eventName === 'service_view') gtag('event', 'page_view', parameters)
       gtag('event', detail.eventName, parameters)
     }
-    window.addEventListener('gh:analytics-event', sendEvent)
-    return () => {
+    const stop = () => {
       globals[`ga-disable-${measurementId}`] = true
+      gtag('consent', 'update', denied)
+      document.getElementById('gh-google-tag')?.remove()
       window.removeEventListener('gh:analytics-event', sendEvent)
+      window.removeEventListener('gh:stop-analytics', stop)
+    }
+    window.addEventListener('gh:analytics-event', sendEvent)
+    window.addEventListener('gh:stop-analytics', stop)
+    return () => {
+      if (enabled && !globals[`ga-disable-${measurementId}`]) stop()
     }
   }, [enabled])
   return null

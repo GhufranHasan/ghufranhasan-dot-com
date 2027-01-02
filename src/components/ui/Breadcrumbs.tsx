@@ -8,6 +8,7 @@ type BreadcrumbItem = {
 }
 
 type BreadcrumbsProps = {
+  nonce?: string
   items: BreadcrumbItem[]
 }
 
@@ -18,7 +19,7 @@ function toAbsoluteUrl(href: string) {
   return new URL(path, siteUrl).toString()
 }
 
-export default function Breadcrumbs({ items }: BreadcrumbsProps) {
+export default function Breadcrumbs({ items, nonce }: BreadcrumbsProps) {
   const breadcrumbSchema = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
@@ -32,7 +33,7 @@ export default function Breadcrumbs({ items }: BreadcrumbsProps) {
 
   return (
     <>
-      <JsonLd data={breadcrumbSchema} />
+      <JsonLd data={breadcrumbSchema} nonce={nonce} />
       <nav aria-label="Breadcrumb" className="mb-8">
         <ol className="flex flex-wrap items-center gap-x-2 gap-y-2 text-sm text-white/55">
           {items.map((item, index) => {

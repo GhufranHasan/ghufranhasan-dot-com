@@ -91,7 +91,7 @@ async function joinSegment(config: Config, email: string, digest: string) {
 }
 
 function result(status: number, state: string) {
-  return Response.json({ state }, { status, headers: { 'Cache-Control': 'no-store' } })
+  return Response.json({ state }, { status, headers: { 'Cache-Control': 'no-store', ...(status === 429 ? { 'Retry-After': '60' } : {}) } })
 }
 
 const digestOf = (token: string) => createHash('sha256').update(token).digest('hex')
@@ -152,6 +152,9 @@ export async function handleNewsletter(request: NextRequest) {
   const source = request.headers.get('x-vercel-forwarded-for')?.split(',')[0].trim() || 'shared'
   const action = body.action ?? 'subscribe'
   if (action !== 'subscribe' && action !== 'confirm') return result(400, 'invalid')
+  const allowed = action === 'confirm' ? ['action', 'token'] : ['action', 'email', 'website']
+  if (Object.entries(body).some(([key, value]) => !allowed.includes(key) || typeof value !== 'string'))
+    return result(400, 'invalid')
   if (isEnquiryRateLimited('newsletter:' + action + ':' + source)) return result(429, 'limited')
   const email = typeof body.email === 'string' ? body.email.trim().toLowerCase() : ''
   const token = typeof body.token === 'string' ? body.token : ''
@@ -162,7 +165,7 @@ export async function handleNewsletter(request: NextRequest) {
   }
   const config = configuration()
   if (!config) return result(503, 'unavailable')
-  if (request.headers.get('origin') !== config.origin) return result(403, 'forbidden')
+  if ((request.headers.get('origin') || request.nextUrl.origin) !== config.origin) return result(403, 'forbidden')
   try {
     return action === 'confirm' ? await confirm(config, token) : await subscribe(config, email, source)
   } catch {

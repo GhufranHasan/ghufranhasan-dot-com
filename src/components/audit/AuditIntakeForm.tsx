@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, type FormEvent } from 'react'
+import { useRef, useState, type FormEvent } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { AnimatePresence, motion } from 'framer-motion'
@@ -31,6 +31,7 @@ const fieldVariants = {
 
 export default function AuditIntakeForm({ intent }: { intent: Exclude<EnquiryIntent, 'review'> }) {
   const router = useRouter()
+  const attempt = useRef({ value: '', key: '' })
   const selectedOffer = enquiryOptions.find((option) => option.value === intent)!
   const [error, setError] = useState('')
   const [isSubmitting, setIsSubmitting] = useState(false)
@@ -62,29 +63,31 @@ export default function AuditIntakeForm({ intent }: { intent: Exclude<EnquiryInt
     }
 
     try {
+      const payload = {
+        name: formData.get('name'),
+        email: formData.get('email'),
+        linkedinUrl: formData.get('linkedinUrl'),
+        websiteUrl: formData.get('websiteUrl'),
+        agencyService: formData.get('agencyService'),
+        businessType: formData.get('businessType'),
+        averageClientValue: formData.get('averageClientValue'),
+        currentLeadSource: formData.get('currentLeadSource'),
+        trafficSnapshot: formData.get('trafficSnapshot'),
+        desiredWebsiteAction: formData.get('desiredWebsiteAction'),
+        mainProblem: formData.get('mainProblem'),
+        desiredOutcome: formData.get('desiredOutcome'),
+        timeline: formData.get('timeline'),
+        implementationBudget: formData.get('implementationBudget'),
+        engagementIntent: selectedOffer.storageLabel,
+        whatTried: formData.get('whatTried'),
+        company: formData.get('company'),
+      }
+      const value = JSON.stringify(payload)
+      if (attempt.current.value !== value) attempt.current = { value, key: crypto.randomUUID() }
       const response = await fetch('/api/audit-requests', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: formData.get('name'),
-          email: formData.get('email'),
-          linkedinUrl: formData.get('linkedinUrl'),
-          websiteUrl: formData.get('websiteUrl'),
-          agencyService: formData.get('agencyService'),
-          businessType: formData.get('businessType'),
-          averageClientValue: formData.get('averageClientValue'),
-          currentLeadSource: formData.get('currentLeadSource'),
-          trafficSnapshot: formData.get('trafficSnapshot'),
-          desiredWebsiteAction: formData.get('desiredWebsiteAction'),
-          mainProblem: formData.get('mainProblem'),
-          desiredOutcome: formData.get('desiredOutcome'),
-          timeline: formData.get('timeline'),
-          implementationBudget: formData.get('implementationBudget'),
-          engagementIntent: selectedOffer.storageLabel,
-          whatTried: formData.get('whatTried'),
-          company: formData.get('company'),
-          signals: consentedLeadContext(),
-        }),
+        method: 'POST', mode: 'same-origin', redirect: 'error',
+        headers: { 'Content-Type': 'application/json', 'Idempotency-Key': attempt.current.key },
+        body: JSON.stringify({ ...payload, signals: consentedLeadContext() }),
       })
 
       const result = await response.json()
@@ -179,7 +182,7 @@ export default function AuditIntakeForm({ intent }: { intent: Exclude<EnquiryInt
             inputMode="url"
             autoComplete="url"
             placeholder="https://linkedin.com/in/..."
-            maxLength={500}
+            maxLength={512}
             required
           />
         </motion.label>
@@ -197,7 +200,7 @@ export default function AuditIntakeForm({ intent }: { intent: Exclude<EnquiryInt
             name="websiteUrl"
             inputMode="url"
             placeholder="https://yourwebsite.com"
-            maxLength={500}
+            maxLength={2048}
           />
           <p id="audit-website-help" className="mt-2 text-xs font-normal leading-6 text-white/65">
             Optional. Leave blank if you want profile-only help or your website is not ready.

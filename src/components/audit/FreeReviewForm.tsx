@@ -17,6 +17,7 @@ import { trackSiteEvent } from '@/lib/siteEventClient'
 
 export default function FreeReviewForm() {
   const [values, change] = useState<Fields>(empty)
+  const [wait, setWait] = useState(0)
   const [issues, setIssues] = useState<Issues>({})
   const [state, setState] = useState<'idle' | 'saving' | 'saved' | 'error'>('idle')
   const inflight = useRef<AbortController | null>(null)
@@ -41,6 +42,7 @@ export default function FreeReviewForm() {
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
     if (inflight.current || state === 'saved') return
+    setWait(0)
     const form = e.currentTarget
     function mark(fields: Issues) {
       setIssues(fields)
@@ -81,7 +83,10 @@ export default function FreeReviewForm() {
           sectionId: 'request-audit',
           metadata: { form: 'audit_request', intent: 'review' },
         })
-      } else mark(result.fields ?? {})
+      } else {
+        setWait(result.retryAfter || 0)
+        mark(result.fields ?? {})
+      }
     } catch {
       if (!controller.signal.aborted) setState('error')
     } finally {
@@ -160,7 +165,7 @@ export default function FreeReviewForm() {
       })}
       {state === 'error' && (
         <p className="mt-2 text-sm text-red-200" role="alert">
-          {Object.values(issues).some(Boolean) ? intake.invalid : intake.fail}
+          {wait ? `Too many requests. Try again in ${Math.ceil(wait / 60)} min. Your details are still here.` : Object.values(issues).some(Boolean) ? intake.invalid : intake.fail}
         </p>
       )}
       <button

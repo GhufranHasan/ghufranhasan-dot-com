@@ -3,6 +3,8 @@ import 'server-only'
 import type { NextRequest } from 'next/server'
 
 export function getClientIp(request: NextRequest) {
+  if (process.env.VERCEL === '1')
+    return request.headers.get('x-vercel-forwarded-for')?.split(',')[0].trim() || 'shared'
   const forwarded = request.headers.get('x-forwarded-for')
   if (forwarded) return forwarded.split(',')[0]?.trim() || 'unknown'
 
@@ -11,7 +13,7 @@ export function getClientIp(request: NextRequest) {
 
 export function hasJsonContentType(request: NextRequest) {
   const contentType = request.headers.get('content-type')
-  return Boolean(contentType?.toLowerCase().includes('application/json'))
+  return contentType?.split(';')[0].trim().toLowerCase() === 'application/json'
 }
 
 export function isPayloadTooLarge(request: NextRequest, maxBytes: number) {
@@ -25,8 +27,11 @@ export function isPayloadTooLarge(request: NextRequest, maxBytes: number) {
 export async function readJsonObject(
   request: NextRequest,
   maxBytes: number,
+  mediaType = 'application/json',
 ): Promise<Record<string, unknown> | null> {
-  if (!hasJsonContentType(request) || isPayloadTooLarge(request, maxBytes)) return null
+  if (request.headers.get('content-type')?.split(';')[0].trim().toLowerCase() !== mediaType ||
+      (request.headers.get('content-encoding') || 'identity') !== 'identity' ||
+      isPayloadTooLarge(request, maxBytes)) return null
 
   const reader = request.body?.getReader()
   if (!reader) return null
@@ -47,7 +52,21 @@ export async function readJsonObject(
       text += decoder.decode(value, { stream: true })
     }
 
-    const body: unknown = JSON.parse(text + decoder.decode())
+    text += decoder.decode()
+    const body: unknown = JSON.parse(text)
+    // JSON.parse keeps only the last occurrence. Check decoded keys per object.
+    const scopes: Set<string>[] = []
+    for (const match of text.matchAll(/"(?:\\.|[^"\\])*"\s*:?|[{}]/g)) {
+      const token = match[0]
+      if (token === '{') scopes.push(new Set())
+      else if (token === '}') scopes.pop()
+      else if (token.endsWith(':')) {
+        const key = JSON.parse(token.slice(0, -1))
+        const keys = scopes.at(-1)!
+        if (keys.has(key)) return null
+        keys.add(key)
+      }
+    }
     return body !== null && typeof body === 'object' && !Array.isArray(body)
       ? body as Record<string, unknown>
       : null
@@ -60,7 +79,9 @@ export async function readJsonObject(
 
 export function isSameOriginRequest(request: NextRequest) {
   const host = request.headers.get('host') || request.nextUrl.host
-  const expectedOrigin = `${request.nextUrl.protocol}//${host}`
+  const expectedOrigin = process.env.VERCEL_ENV === 'production'
+    ? 'https://ghufranhasan.com' : `${request.nextUrl.protocol}//${host}`
+  if (request.headers.get('sec-fetch-site') === 'cross-site') return false
   const origin = request.headers.get('origin')
 
   if (origin) return origin === expectedOrigin

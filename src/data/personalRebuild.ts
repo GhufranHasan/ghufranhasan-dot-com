@@ -1,11 +1,11 @@
 export const personalRebuild = {
-  updated: '2027-01-01',
+  updated: '2027-01-02',
   title: 'How I rebuilt my own website path',
   before:
     'The site behaved like a portfolio: skills, sections, resources, and visuals, but no single buyer decision path.',
   problem:
     'It showed what I could create, but did not consistently explain the LinkedIn-active service business gap I diagnose.',
-  fix: 'I repositioned the page around diagnosis, a sample audit, one primary conversion offer, and one application path. A separate development brief now serves software buyers.',
+  fix: 'I repositioned the page around diagnosis, a sample review, one primary conversion offer, and one application path. A separate development brief now serves software buyers.',
   after:
     'The current site presents the conversion offer, inspectable work, explicit pricing choices and a distinct development enquiry route.',
 }
@@ -13,19 +13,19 @@ export const personalRebuild = {
 export const websiteViews = [
   {
     title: 'Desktop', src: '/images/work/personal-rebuild-desktop.webp', width: 1920, height: 1080,
-    alt: 'The homepage pairs the LinkedIn conversion offer with a graphic designer’s visitor path.',
+    alt: 'The full navigation sits above a single offer and two review options.',
   },
   {
     title: 'Laptop', src: '/images/work/personal-rebuild-laptop.webp', width: 1366, height: 768,
-    alt: 'The laptop layout keeps both review buttons beside the personal branding strategist example.',
+    alt: 'The laptop layout keeps the free review and sample review together.',
   },
   {
     title: 'Tablet', src: '/images/work/personal-rebuild-tablet.webp', width: 768, height: 1024,
-    alt: 'The video editor example moves below the headline and review options on a portrait tablet.',
+    alt: 'The tablet layout keeps the offer above the visitor examples.',
   },
   {
     title: 'Mobile', src: '/images/work/personal-rebuild-mobile.webp', width: 375, height: 812,
-    alt: 'On a phone, the free review and sample review buttons stack above the copywriter example.',
+    alt: 'On a phone, the two review buttons stack above the privacy choices.',
   },
 ]
 

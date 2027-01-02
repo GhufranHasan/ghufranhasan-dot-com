@@ -6,10 +6,10 @@ import {
   isSameOriginRequest,
   readJsonObject,
 } from '@/lib/security/request'
-import { isEnquiryRateLimited } from '@/lib/security/enquiry'
+import { intakeRetryAfter, isEnquiryRateLimited } from '@/lib/security/enquiry'
 import { deliverFreeReview, saveFreeReview } from '@/lib/supabase/freeReviews'
 
-const allowed = new Set(['engagementIntent', 'email', 'linkedinUrl', 'websiteUrl'])
+const allowed = new Set(['engagementIntent', 'email', 'linkedinUrl', 'websiteUrl', 'company'])
 const keyFormat = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
 const reject = (status: number) => Response.json({ status: 'error' }, { status })
 
@@ -20,14 +20,17 @@ export async function POST(request: NextRequest) {
   )
     return reject(415)
   if (isPayloadTooLarge(request, 16_384)) return reject(413)
-  if (isEnquiryRateLimited(getClientIp(request))) return reject(429)
+  const limited = (wait: number) => Response.json({ status: 'error' },
+    { status: 429, headers: { 'Retry-After': String(wait) } })
+  const ip = getClientIp(request)
+  if (isEnquiryRateLimited(ip)) return limited(60)
 
   const key = request.headers.get('idempotency-key')?.toLowerCase() ?? ''
   if (!keyFormat.test(key)) return reject(400)
   const body = await readJsonObject(request, 16_384)
   if (
     !body ||
-    body.company ||
+    (body.company !== undefined && body.company !== '') ||
     body.engagementIntent !== 'Free Funnel Review' ||
     Object.keys(body).some((k) => !allowed.has(k)) ||
     typeof body.email !== 'string' ||
@@ -43,6 +46,8 @@ export async function POST(request: NextRequest) {
   })
   if (Object.keys(fields).length) return Response.json({ status: 'error', fields }, { status: 422 })
   try {
+    const wait = await intakeRetryAfter(ip, data.email, key)
+    if (wait) return limited(wait)
     const receipt = await saveFreeReview(data, key)
     if (!receipt) return reject(409)
     if (receipt.inserted) {

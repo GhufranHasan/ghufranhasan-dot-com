@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from 'react'
 import Link from 'next/link'
-import Image from 'next/image'
+import BrandLogo from './BrandLogo'
 import { usePathname } from 'next/navigation'
 import { ChevronDown, Menu, X } from 'lucide-react'
 import { CTA } from '@/config/cta'
@@ -202,11 +202,7 @@ export default function Navigation() {
         >
           {/* Logo */}
           <Link href="/#home" onClick={() => setIsOpen(false)} className="inline-flex shrink-0 items-center gap-2 font-bebas text-xl lg:gap-3 lg:text-2xl">
-            <Image
-              src="/images/brand-logo.png"
-              alt="Ghufran Hasan logo"
-              width={38}
-              height={38}
+            <BrandLogo size={38}
               className="h-9 w-9 rounded-full border border-orange-500/40 object-cover"
             />
             <span>Ghufran<span className="text-orange-500">.</span></span>
